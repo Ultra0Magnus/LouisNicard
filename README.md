@@ -13,7 +13,7 @@ Static bilingual (EN/FR) portfolio website built with HTML + Tailwind CDN.
 
 ## Run locally
 
-From `/tmp/workspace/Ultra0Magnus/LouisNicard`:
+From the project root directory:
 
 ```bash
 python -m http.server 8080
