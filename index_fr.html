@@ -3,195 +3,192 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Louis Nicard - Ingénieur Transport & Génie Civil</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Louis Nicard | Ingénieur Transport & Génie Civil</title>
+    <meta name="description" content="Portfolio de Louis Nicard, ingénieur transport et génie civil. Découvrez son parcours, ses projets, sa formation et ses coordonnées.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Louis Nicard">
+    <meta name="analytics-endpoint" content="">
+
+    <link rel="canonical" href="https://ultra0magnus.github.io/LouisNicard/index_fr.html">
+    <link rel="alternate" hreflang="fr" href="https://ultra0magnus.github.io/LouisNicard/index_fr.html">
+    <link rel="alternate" hreflang="en" href="https://ultra0magnus.github.io/LouisNicard/">
+    <link rel="alternate" hreflang="x-default" href="https://ultra0magnus.github.io/LouisNicard/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Louis Nicard | Ingénieur Transport & Génie Civil">
+    <meta property="og:description" content="Portfolio professionnel : expérience, projets, formation et contact.">
+    <meta property="og:url" content="https://ultra0magnus.github.io/LouisNicard/index_fr.html">
+    <meta property="og:image" content="https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -30px;
-            top: 0;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background-color: #4f46e5; /* indigo-600 */
-            border: 4px solid #f3f4f6; /* gray-100 */
-        }
-    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/styles.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Louis Nicard",
+      "jobTitle": "Ingénieur Transport & Génie Civil",
+      "url": "https://ultra0magnus.github.io/LouisNicard/index_fr.html",
+      "image": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/louis-n-86918b134/"
+      ]
+    }
+    </script>
 </head>
 <body class="bg-gray-100 text-gray-800">
+    <a class="skip-link" href="#main-content">Aller au contenu principal</a>
 
-    <!-- En-tête -->
-    <header class="bg-white shadow-md sticky top-0 z-10">
-        <div class="container mx-auto px-6 py-5 flex justify-between items-center">
+    <header class="bg-white shadow-md sticky top-0 z-10" role="banner">
+        <div class="container mx-auto px-6 py-5 flex justify-between items-center gap-4">
             <div>
                 <h1 class="text-3xl font-bold text-gray-900">Louis Nicard</h1>
-                <p class="text-lg text-indigo-600">Ingénieur Transport & Génie Civil</p>
+                <p class="text-lg text-indigo-700">Ingénieur Transport & Génie Civil</p>
             </div>
-            <nav class="hidden md:block">
-                <a href="#profil" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md">Profil</a>
-                <a href="#experience" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md">Expérience</a>
-                <a href="#projets" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md">Projets</a>
-                <a href="#formation" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md">Formation</a>
-                <a href="#contact" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md">Contact</a>
+            <nav class="hidden md:block" aria-label="Navigation principale">
+                <a href="#profile" class="text-gray-700 hover:text-indigo-700 px-3 py-2 rounded-md">Profil</a>
+                <a href="#experience" class="text-gray-700 hover:text-indigo-700 px-3 py-2 rounded-md">Expérience</a>
+                <a href="#projects" class="text-gray-700 hover:text-indigo-700 px-3 py-2 rounded-md">Projets</a>
+                <a href="#education" class="text-gray-700 hover:text-indigo-700 px-3 py-2 rounded-md">Formation & compétences</a>
+                <a href="#contact" class="text-gray-700 hover:text-indigo-700 px-3 py-2 rounded-md">Contact</a>
             </nav>
-            <!-- Sélecteur de langue -->
-            <div class="text-sm">
-                <a href="index.html" class="text-gray-600 hover:text-indigo-600">EN</a> | <span class="font-bold">FR</span>
+            <div class="text-sm" aria-label="Sélecteur de langue">
+                <a href="index.html" class="text-gray-700 hover:text-indigo-700" lang="en">EN</a>
+                <span aria-hidden="true"> | </span>
+                <span class="font-bold" aria-current="page">FR</span>
             </div>
         </div>
     </header>
 
-    <!-- Contenu Principal -->
-    <main class="container mx-auto px-6 py-12">
-
-        <!-- Profile Section -->
-        <section id="profile" class="relative text-white p-8 rounded-lg shadow-lg mb-12 overflow-hidden">
-            <!-- Background Image -->
+    <main id="main-content" class="container mx-auto px-6 py-12">
+        <section id="profile" aria-labelledby="profile-title" class="relative text-white p-8 rounded-lg shadow-lg mb-12 overflow-hidden">
             <div class="absolute inset-0">
-                <img src="background.jpg" alt="Description de l'image de fond" class="w-full h-full object-cover">
-    <!-- Overlay pour la lisibilité -->
-                <div class="absolute inset-0 bg-black opacity-50"></div>
+                <img src="background.jpg" alt="Image de fond ville et infrastructures" class="w-full h-full object-cover" fetchpriority="high" decoding="sync" width="1920" height="1080">
+                <div class="absolute inset-0 hero-overlay"></div>
             </div>
-
-<!-- Contenu de la section -->
-            <div class="relative z-10 flex flex-col md:flex-row items-center">
-
-            <div class="md:w-1/4 flex justify-center mb-6 md:mb-0">
-                <!-- You can replace this placeholder with a real photo -->
-                <img src="photo_louis.jpg" alt="Photo of Louis Nicard" class="rounded-full shadow-md">
-            </div>
-            <div class="md:w-3/4 md:pl-8">
-                <h2 class="text-3xl font-bold mb-4 text-white">A propos de moi</h2>
-                <p class="text-lg leading-relaxed">
-                   Ayant tout juste terminé mon master en Ingénierie des Transports à l'Imperial College de Londres, en double-diplôme avec l'ESTP Paris, je recherche actuellement un poste dans le domaine des transports.
-                </p>
+            <div class="relative z-10 flex flex-col md:flex-row items-center gap-6">
+                <div class="md:w-1/4 flex justify-center">
+                    <img src="photo_louis.jpg" alt="Portrait de Louis Nicard" class="rounded-full shadow-md max-w-60" loading="eager" decoding="sync" width="240" height="240">
+                </div>
+                <div class="md:w-3/4 md:pl-8">
+                    <h2 id="profile-title" class="text-3xl font-bold mb-4 text-white">À propos</h2>
+                    <p class="text-lg leading-relaxed">
+                        J'ai récemment terminé un MSc en Transport à l'Imperial College London, dans le cadre d'un double diplôme avec l'ESTP Paris. Je recherche un poste à temps plein dans les domaines du transport, du génie civil ou de l'énergie.
+                    </p>
+                </div>
             </div>
         </section>
 
-        <!-- Section Expérience -->
-        <section id="experience" class="mb-12">
-            <h2 class="text-3xl font-bold text-center mb-10 text-indigo-700">Expérience Professionnelle</h2>
+        <section id="experience" aria-labelledby="experience-title" class="mb-12">
+            <h2 id="experience-title" class="text-3xl font-bold text-center mb-10 text-indigo-800">Expérience professionnelle</h2>
             <div class="relative pl-8">
-                <!-- Ligne de temps verticale -->
-                <div class="absolute left-0 h-full border-l-2 border-indigo-200" style="margin-left: -21px;"></div>
+                <div class="absolute left-0 h-full border-l-2 border-indigo-300" style="margin-left: -21px;"></div>
 
-                <!-- Item 1 -->
-                <div class="mb-8 pl-4 relative timeline-item">
-                    <p class="text-sm text-gray-500">Mai 2025 - Juillet 2025</p>
+                <article class="mb-8 pl-4 timeline-item">
+                    <p class="text-sm text-gray-600">Mai 2025 - Juillet 2025</p>
                     <h3 class="text-xl font-bold">Imperial College London & World Bank</h3>
-                    <p class="font-semibold text-indigo-600">Projet de recherche en groupe</p>
-                    <p class="mt-2">Étude de faisabilité (analyse technique avec ArcGIS et analyse de coûts) pour un projet d'installation de panneaux photovoltaïques dans l'emprise des autoroutes au Bangladesh.</p>
-                </div>
+                    <p class="font-semibold text-indigo-700">Projet de recherche en groupe</p>
+                    <p class="mt-2">Étude de faisabilité associant une analyse technique ArcGIS et une estimation des coûts pour l'installation de panneaux photovoltaïques dans l'emprise autoroutière au Bangladesh.</p>
+                </article>
 
-                <!-- Item 2 -->
-                <div class="mb-8 pl-4 relative timeline-item">
-                    <p class="text-sm text-gray-500">Juin 2024 - Août 2024</p>
+                <article class="mb-8 pl-4 timeline-item">
+                    <p class="text-sm text-gray-600">Juin 2024 - Août 2024</p>
                     <h3 class="text-xl font-bold">ITAS</h3>
-                    <p class="font-semibold text-indigo-600">Stagiaire Avant-vente</p>
-                    <p class="mt-2">Assistance à l'équipe Programmes. Utilisation de VBA et PowerQuery, rédaction d'un mémoire technique pour un appel d'offre de pylônes (Bouygues Telecom) et réalisation de l'analyse de cycle de vie et bilan carbone.</p>
-                </div>
+                    <p class="font-semibold text-indigo-700">Stagiaire avant-vente</p>
+                    <p class="mt-2">Appui à l'équipe Programmes avec VBA et PowerQuery, rédaction d'un mémoire technique pour un appel d'offres télécom et contribution à une analyse de cycle de vie avec bilan carbone.</p>
+                </article>
 
-                <!-- Item 3 -->
-                <div class="mb-8 pl-4 relative timeline-item">
-                    <p class="text-sm text-gray-500">Juillet 2023 - Août 2023</p>
+                <article class="mb-8 pl-4 timeline-item">
+                    <p class="text-sm text-gray-600">Juillet 2023 - Août 2023</p>
                     <h3 class="text-xl font-bold">Systra France</h3>
-                    <p class="font-semibold text-indigo-600">Stagiaire Assistant Appel d'offre</p>
-                    <p class="mt-2">Aide à la revue de Dossier de Consultation des Entreprises (DCE) sur le projet de métro automatique AMOS à Toulouse.</p>
-                </div>
-
+                    <p class="font-semibold text-indigo-700">Stagiaire assistant appel d'offres</p>
+                    <p class="mt-2">Participation à la revue des dossiers de consultation des entreprises pour le projet de métro automatique AMOS à Toulouse.</p>
+                </article>
             </div>
         </section>
 
-        <!-- Section Projets -->
-        <section id="projets" class="mb-12">
-            <h2 class="text-3xl font-bold text-center mb-10 text-indigo-700">Projets Notables</h2>
+        <section id="projects" aria-labelledby="projects-title" class="mb-12">
+            <h2 id="projects-title" class="text-3xl font-bold text-center mb-10 text-indigo-800">Projets marquants</h2>
             <div class="grid md:grid-cols-2 gap-8">
-                <!-- Projet 1 -->
-                 <div class="bg-white p-8 rounded-lg shadow-lg transform hover:scale-105 transition-transform duration-300">
+                <article class="bg-white p-8 rounded-lg shadow-lg transform hover:scale-105 transition-transform duration-300">
                     <h3 class="text-2xl font-bold mb-3">Production d'énergie durable dans l'emprise autoroutière au Bangladesh</h3>
-                    <p class="text-gray-600 mb-4">Étude de faisabilité technique et économique pour le déploiement de l'énergie solaire le long des autoroutes au Bangladesh.</p>
-                    <a href="methodology_en.html" class="inline-block text-indigo-600 font-bold hover:underline">Voir les détails &rarr;</a>
-                </div>
-                <!-- Projet 2 -->
-                 <div class="bg-white p-8 rounded-lg shadow-lg transform hover:scale-105 transition-transform duration-300">
-                    <h3 class="text-2xl font-bold mb-3">Projet de recherche - L'impact des véhicules autonomes (EN)</h3>
-                    <p class="text-gray-600 mb-4">Etude de l'impact de différents niveaux de pénétration de véhicules autonomes sur une rocade</p>
-                    <a href="research.html" class="inline-block text-indigo-600 font-bold hover:underline">View details &rarr;</a>
+                    <p class="text-gray-700 mb-4">Étude de faisabilité technique et économique pour le déploiement de l'énergie solaire sur des sections de routes nationales.</p>
+                    <a href="methodology_en.html" data-track="project_open" class="inline-block text-indigo-700 font-bold hover:underline">Voir les détails &rarr;</a>
+                </article>
+                <article class="bg-white p-8 rounded-lg shadow-lg transform hover:scale-105 transition-transform duration-300">
+                    <h3 class="text-2xl font-bold mb-3">Impact des CAV sur les rocades urbaines</h3>
+                    <p class="text-gray-700 mb-4">Étude de l'effet de différents taux de pénétration des véhicules connectés et autonomes sur le périphérique parisien.</p>
+                    <a href="research.html" data-track="project_open" class="inline-block text-indigo-700 font-bold hover:underline">Voir les détails &rarr;</a>
+                </article>
             </div>
         </section>
 
-        <!-- Section Formation & Compétences -->
-        <section id="formation" class="grid md:grid-cols-2 gap-8 mb-12">
-            <!-- Formation -->
+        <section id="education" aria-labelledby="education-title" class="grid md:grid-cols-2 gap-8 mb-12">
             <div>
-                <h2 class="text-3xl font-bold text-center mb-10 text-indigo-700">Formation</h2>
+                <h2 id="education-title" class="text-3xl font-bold text-center mb-10 text-indigo-800">Formation</h2>
                 <div class="bg-white p-8 rounded-lg shadow-lg">
                     <div class="mb-4">
-                        <p class="font-bold">Imperial College London, Londres, UK</p>
-                        <p class="text-sm text-gray-600">2024 - 2025 | MSc Transport</p>
+                        <p class="font-bold">Imperial College London, Royaume-Uni</p>
+                        <p class="text-sm text-gray-700">2024 - 2025 | MSc Transport</p>
                     </div>
                     <div class="mb-4">
-                        <p class="font-bold">ESTP (École Spéciale des Travaux Publics), Paris, France</p>
-                        <p class="text-sm text-gray-600">2022 - 2025 | Diplôme d'ingénieur en Génie Civil</p>
+                        <p class="font-bold">ESTP, Paris, France</p>
+                        <p class="text-sm text-gray-700">2022 - 2025 | Diplôme d'ingénieur en génie civil</p>
                     </div>
                     <div>
                         <p class="font-bold">Lycée Fénelon Sainte Marie, Paris, France</p>
-                        <p class="text-sm text-gray-600">2020 - 2022 | Classes préparatoires MPSI - MP</p>
+                        <p class="text-sm text-gray-700">2020 - 2022 | Classes préparatoires MPSI - MP</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Compétences -->
             <div>
-                <h2 class="text-3xl font-bold text-center mb-10 text-indigo-700">Compétences</h2>
+                <h2 class="text-3xl font-bold text-center mb-10 text-indigo-800">Compétences</h2>
                 <div class="bg-white p-8 rounded-lg shadow-lg">
-                    <h3 class="font-bold text-lg mb-2">Informatique</h3>
+                    <h3 class="font-bold text-lg mb-2">Logiciels</h3>
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="bg-indigo-100 text-indigo-800 py-1 px-3 rounded-full">Python</span>
-                        <span class="bg-indigo-100 text-indigo-800 py-1 px-3 rounded-full">Revit</span>
-                        <span class="bg-indigo-100 text-indigo-800 py-1 px-3 rounded-full">ArcGIS</span>
-                        <span class="bg-indigo-100 text-indigo-800 py-1 px-3 rounded-full">VBA</span>
-                        <span class="bg-indigo-100 text-indigo-800 py-1 px-3 rounded-full">PowerQuery</span>
-                        <span class="bg-indigo-100 text-indigo-800 py-1 px-3 rounded-full">Pack Office</span>
-                         <span class="bg-indigo-100 text-indigo-800 py-1 px-3 rounded-full">Bases de Linux</span>
+                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full">Python</span>
+                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full">Revit</span>
+                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full">ArcGIS</span>
+                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full">VBA</span>
+                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full">PowerQuery</span>
+                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full">Pack Office</span>
+                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full">Bases de Linux</span>
                     </div>
                     <h3 class="font-bold text-lg mb-2">Langues</h3>
                     <div class="flex flex-wrap gap-2">
-                        <span class="bg-green-100 text-green-800 py-1 px-3 rounded-full">Français (Natif)</span>
-                        <span class="bg-green-100 text-green-800 py-1 px-3 rounded-full">Anglais (Courant, TOEIC 980)</span>
+                        <span class="bg-green-100 text-green-900 py-1 px-3 rounded-full">Français (natif)</span>
+                        <span class="bg-green-100 text-green-900 py-1 px-3 rounded-full">Anglais (courant, TOEIC 980)</span>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Pied de page -->
-    <footer id="contact" class="bg-gray-800 text-white py-10">
+    <footer id="contact" class="bg-gray-900 text-white py-10 pro-footer" role="contentinfo">
         <div class="container mx-auto px-6 text-center">
-            <h2 class="text-2xl font-bold mb-4">Contactez-moi</h2>
+            <h2 class="text-2xl font-bold mb-4">Contact</h2>
             <p class="mb-4">N'hésitez pas à me contacter pour toute opportunité ou collaboration.</p>
-            <div class="flex justify-center gap-6 mb-4">
-                <a href="mailto:louis.nicard@estp.fr" class="flex items-center gap-2 hover:text-indigo-300">
-                    <i class="fas fa-envelope"></i> louis.nicard@estp.fr
-                </a>
-                <a href="tel:+33656707126" class="flex items-center gap-2 hover:text-indigo-300">
-                    <i class="fas fa-phone"></i> +33 6 56 70 71 26
-                </a>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 mb-4">
+                <a href="mailto:louis.nicard@estp.fr" data-track="contact_email" aria-label="Envoyer un e-mail à Louis Nicard">E-mail : louis.nicard@estp.fr</a>
+                <a href="tel:+33656707126" data-track="contact_phone" aria-label="Appeler Louis Nicard">Téléphone : +33 6 56 70 71 26</a>
+                <a href="https://www.linkedin.com/in/louis-n-86918b134/" data-track="contact_linkedin" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le profil LinkedIn">LinkedIn</a>
             </div>
-            <div class="flex justify-center gap-6 text-2xl">
-                <!-- Ajoutez vos vrais liens ici -->
-                <a href="#" class="hover:text-indigo-300"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/louis-n-86918b134/" class="hover:text-indigo-300"><i class="fab fa-linkedin"></i></a>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 mb-4">
+                <a href="research.html" data-track="footer_project_link">Projet CAV</a>
+                <a href="methodology_en.html" data-track="footer_project_link">Projet Bangladesh</a>
+                <a href="CID06025197-Research-Paper-Quddus.pdf" data-track="footer_download" download>Télécharger le rapport CAV</a>
+                <a href="project-report.pdf" data-track="footer_download" download>Télécharger le rapport Bangladesh</a>
             </div>
-            <p class="mt-6 text-sm text-gray-400">&copy; 2025 Louis Nicard. Tous droits réservés.</p>
+            <p class="mt-6 text-sm text-gray-300">&copy; <span id="current-year">2025</span> Louis Nicard. Tous droits réservés.</p>
         </div>
     </footer>
 
+    <script src="assets/site.js" defer></script>
 </body>
 </html>

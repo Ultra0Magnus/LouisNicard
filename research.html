@@ -3,51 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Research Project Details - Louis Nicard</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Impact of CAVs | Research Project Details</title>
+    <meta name="description" content="Research details and report viewer for the CAV impact case study on Paris's ring road.">
+    <meta name="robots" content="index, follow">
+    <meta name="analytics-endpoint" content="">
+
+    <link rel="canonical" href="https://ultra0magnus.github.io/LouisNicard/research.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Impact of CAVs | Research Project">
+    <meta property="og:description" content="Read the project report about CAV penetration rates and their effects on Paris's ring road.">
+    <meta property="og:url" content="https://ultra0magnus.github.io/LouisNicard/research.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        /* Style for the embedded PDF to take up most of the screen */
-        .pdf-container {
-            width: 100%;
-            height: 80vh; /* 80% of the viewport height */
-        }
-    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body class="bg-gray-100 text-gray-800">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header class="bg-white shadow-md sticky top-0 z-10">
+    <header class="bg-white shadow-md sticky top-0 z-10" role="banner">
         <div class="container mx-auto px-6 py-5 flex justify-between items-center">
             <div>
-                <h1 class="text-3xl font-bold text-gray-900">Louis Nicard</h1>
-                <p class="text-lg text-indigo-600">Transport & Civil Engineer</p>
+                <h1 class="text-3xl font-bold text-gray-900">CAV Research Project</h1>
+                <p class="text-lg text-indigo-700">Paris Ring Road Case Study</p>
             </div>
-            <nav>
-                <a href="index.html#profile" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md">Back to Main Page</a>
+            <nav aria-label="Back navigation">
+                <a href="index.html#projects" data-track="back_home" class="text-gray-700 hover:text-indigo-700 px-3 py-2 rounded-md">Back to Main Page</a>
             </nav>
         </div>
     </header>
 
-    <main class="container mx-auto px-6 py-12">
-        <section id="project-details">
-            <h2 class="text-3xl font-bold text-center mb-4 text-indigo-700">Project Report</h2>
-            <p class="text-xl text-center mb-10">The Impact of CAVs : A case study of Paris's ring road</p>
+    <main id="main-content" class="container mx-auto px-6 py-12">
+        <section id="project-details" aria-labelledby="project-title">
+            <h2 id="project-title" class="text-3xl font-bold text-center mb-4 text-indigo-800">Project Report</h2>
+            <p class="text-xl text-center mb-10">The Impact of CAVs: A case study of Paris's ring road.</p>
 
             <div class="bg-white p-4 rounded-lg shadow-lg">
-                <embed src="CID06025197-Research Paper-Quddus.pdf" type="application/pdf" class="pdf-container"/>
+                <div class="deferred-panel" id="research-panel">
+                    <p>The PDF report is loaded on demand to improve page speed and reduce unnecessary data usage.</p>
+                    <button class="deferred-load-btn" data-load-target="research-report-frame" data-track="load_report">Load report</button>
+                </div>
+                <iframe id="research-report-frame" class="embed-frame" title="Research report PDF" hidden></iframe>
             </div>
         </section>
     </main>
 
-    <footer id="contact" class="bg-gray-800 text-white py-10">
+    <footer class="bg-gray-900 text-white py-8 pro-footer" role="contentinfo">
         <div class="container mx-auto px-6 text-center">
-            <p class="mt-6 text-sm text-gray-400">&copy; 2025 Louis Nicard. All Rights Reserved.</p>
+            <a href="CID06025197-Research-Paper-Quddus.pdf" download data-track="download_report">Download PDF</a>
+            <p class="mt-4 text-sm text-gray-300">&copy; <span id="current-year">2025</span> Louis Nicard. All rights reserved.</p>
         </div>
     </footer>
 
+    <script src="assets/site.js" defer></script>
 </body>
 </html>
