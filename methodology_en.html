@@ -3,77 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Report - Bangladesh: National Highways Solar Power Potential in Right-Of-Way</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        html, body {
-            margin: 0;
-            padding: 0;
-            height: 100vh; /* Full viewport height */
-            overflow: hidden;
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            display: flex;
-            flex-direction: column;
-        }
-        main {
-            flex-grow: 1; /* Main takes remaining height */
-            display: flex;
-            gap: 1rem; /* Space between columns */
-            padding: 1rem;
-            background-color: #f3f4f6; /* gray-200 */
-        }
-        .content-column {
-            flex: 1; /* Each column takes half the space */
-            display: flex;
-            flex-direction: column;
-            background-color: white;
-            border-radius: 0.5rem;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-            overflow: hidden; /* Hide anything that spills out */
-        }
-        .content-column h2 {
-            padding: 0.75rem 1rem;
-            font-weight: bold;
-            color: #374151; /* gray-700 */
-            border-bottom: 1px solid #e5e7eb; /* gray-200 */
-        }
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            flex-grow: 1;
-        }
-    </style>
-</head>
-<body class="bg-gray-100">
+    <title>Bangladesh Solar Highway Project | Report & Map</title>
+    <meta name="description" content="Project page with the Bangladesh highway solar report and interactive ArcGIS map.">
+    <meta name="robots" content="index, follow">
+    <meta name="analytics-endpoint" content="">
 
-    <!-- Header -->
-    <header class="bg-white shadow-md w-full z-10 flex-shrink-0">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+    <link rel="canonical" href="https://ultra0magnus.github.io/LouisNicard/methodology_en.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Bangladesh Solar Highway Project">
+    <meta property="og:description" content="Explore the project report and interactive map for the highway right-of-way solar feasibility study.">
+    <meta property="og:url" content="https://ultra0magnus.github.io/LouisNicard/methodology_en.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="bg-gray-100 text-gray-800 project-split-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="bg-white shadow-md w-full z-10 flex-shrink-0" role="banner">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center gap-4">
             <div>
-                <h1 class="text-2xl font-bold text-gray-900">Project Report - Bangladesh: National Highways Solar Power Potential in Right-Of-Way</h1>
+                <h1 class="text-2xl font-bold text-gray-900">Bangladesh Solar Highway Right-Of-Way Project</h1>
             </div>
-            <a href="index.html" class="bg-indigo-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-indigo-700 transition duration-300">&larr; Back to Home</a>
+            <a href="index.html#projects" data-track="back_home" class="bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-indigo-800 transition duration-300">&larr; Back to Home</a>
         </div>
     </header>
 
-    <!-- PDF Viewer & Map -->
-    <main>
-        <!-- Column for the PDF -->
-        <div class="content-column">
-            <h2 class="text-xl">Project Report (PDF)</h2>
-            <iframe src="project-report.pdf" title="Project Report PDF"></iframe>
-        </div>
-        
-        <!-- Column for the ArcGIS Map -->
-        <div class="content-column">
-            <h2 class="text-xl">Interactive Project Map</h2>
-            <iframe src="https://imperialcollege.maps.arcgis.com/apps/instant/atlas/index.html?appid=b4583745aeb949bb82099ee1c5dc8469" width="400" height="600" frameborder="0" style="border:0" allowfullscreen title="Interactive Project Map" ></iframe> 
-        </div>
+    <main id="main-content" class="project-split-main">
+        <section class="content-column" aria-labelledby="report-col-title">
+            <h2 id="report-col-title" class="text-xl">Project Report (PDF)</h2>
+            <div class="deferred-panel" id="bangladesh-report-panel">
+                <p>The report loads only when requested to improve initial performance.</p>
+                <button class="deferred-load-btn" data-load-target="bangladesh-report-frame" data-track="load_report">Load report</button>
+            </div>
+            <iframe id="bangladesh-report-frame" class="embed-frame" title="Bangladesh project report PDF" data-deferred-src="project-report.pdf" hidden loading="lazy"></iframe>
+        </section>
+
+        <section class="content-column" aria-labelledby="map-col-title">
+            <h2 id="map-col-title" class="text-xl">Interactive Project Map</h2>
+            <div class="deferred-panel" id="bangladesh-map-panel">
+                <p>The interactive ArcGIS map is loaded on demand for better speed and resilience on slower networks.</p>
+                <button class="deferred-load-btn" data-load-target="bangladesh-map-frame" data-track="load_map">Load map</button>
+            </div>
+            <iframe id="bangladesh-map-frame" class="embed-frame" title="Interactive ArcGIS project map" data-deferred-src="https://imperialcollege.maps.arcgis.com/apps/instant/atlas/index.html?appid=b4583745aeb949bb82099ee1c5dc8469" hidden loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </section>
     </main>
 
+    <footer class="bg-gray-900 text-white py-8 pro-footer" role="contentinfo">
+        <div class="container mx-auto px-6 text-center">
+            <a href="project-report.pdf" download data-track="download_report">Download PDF report</a>
+            <p class="mt-4 text-sm text-gray-300">&copy; <span id="current-year">2025</span> Louis Nicard. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/site.js" defer></script>
 </body>
 </html>
