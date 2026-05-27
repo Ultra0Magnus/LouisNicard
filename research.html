@@ -23,24 +23,27 @@
 <body class="bg-gray-100 text-gray-800">
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header class="bg-white shadow-md sticky top-0 z-10" role="banner">
+    <header class="site-header shadow-md sticky top-0 z-10" role="banner">
         <div class="container mx-auto px-6 py-5 flex justify-between items-center">
             <div>
                 <h1 class="text-3xl font-bold text-gray-900">CAV Research Project</h1>
                 <p class="text-lg text-indigo-700">Paris Ring Road Case Study</p>
             </div>
             <nav aria-label="Back navigation">
-                <a href="index.html#projects" data-track="back_home" class="text-gray-700 hover:text-indigo-700 px-3 py-2 rounded-md">Back to Main Page</a>
+                <a href="index.html#projects" data-track="back_home" class="text-gray-700 hover:text-indigo-700 px-3 py-2 rounded-md font-semibold">Back to Main Page</a>
             </nav>
         </div>
     </header>
 
     <main id="main-content" class="container mx-auto px-6 py-12">
         <section id="project-details" aria-labelledby="project-title">
-            <h2 id="project-title" class="text-3xl font-bold text-center mb-4 text-indigo-800">Project Report</h2>
-            <p class="text-xl text-center mb-10">The Impact of CAVs: A case study of Paris's ring road.</p>
+            <div class="text-center mb-10">
+                <span class="section-subtitle" aria-hidden="true">Research project</span>
+                <h2 id="project-title" class="section-title mb-4">Project Report</h2>
+                <p class="text-xl">The Impact of CAVs: A case study of Paris's ring road.</p>
+            </div>
 
-            <div class="bg-white p-4 rounded-lg shadow-lg">
+            <div class="site-section p-4">
                 <div class="deferred-panel" id="research-panel">
                     <p>The PDF report is loaded on demand to improve page speed and reduce unnecessary data usage.</p>
                     <button class="deferred-load-btn" data-load-target="research-report-frame" data-track="load_report">Load report</button>

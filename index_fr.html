@@ -44,13 +44,13 @@
 <body class="bg-gray-100 text-gray-800">
     <a class="skip-link" href="#main-content">Aller au contenu principal</a>
 
-    <header class="bg-white shadow-md sticky top-0 z-10" role="banner">
+    <header class="site-header shadow-md sticky top-0 z-10" role="banner">
         <div class="container mx-auto px-6 py-5 flex justify-between items-center gap-4">
             <div>
                 <h1 class="text-3xl font-bold text-gray-900">Louis Nicard</h1>
                 <p class="text-lg text-indigo-700">Ingénieur Transport & Génie Civil</p>
             </div>
-            <nav class="hidden md:block" aria-label="Navigation principale">
+            <nav class="site-nav" aria-label="Navigation principale">
                 <a href="#profile" class="text-gray-700 hover:text-indigo-700 px-3 py-2 rounded-md">Profil</a>
                 <a href="#experience" class="text-gray-700 hover:text-indigo-700 px-3 py-2 rounded-md">Expérience</a>
                 <a href="#projects" class="text-gray-700 hover:text-indigo-700 px-3 py-2 rounded-md">Projets</a>
@@ -66,7 +66,7 @@
     </header>
 
     <main id="main-content" class="container mx-auto px-6 py-12">
-        <section id="profile" aria-labelledby="profile-title" class="relative text-white p-8 rounded-lg shadow-lg mb-12 overflow-hidden">
+        <section id="profile" aria-labelledby="profile-title" class="site-section relative text-white p-8 mb-12 overflow-hidden">
             <div class="absolute inset-0">
                 <img src="background.jpg" alt="Image de fond ville et infrastructures" class="w-full h-full object-cover" fetchpriority="high" decoding="sync" width="1920" height="1080">
                 <div class="absolute inset-0 hero-overlay"></div>
@@ -76,51 +76,59 @@
                     <img src="photo_louis.jpg" alt="Portrait de Louis Nicard" class="rounded-full shadow-md max-w-60" loading="eager" decoding="sync" width="240" height="240">
                 </div>
                 <div class="md:w-3/4 md:pl-8">
-                    <h2 id="profile-title" class="text-3xl font-bold mb-4 text-white">À propos</h2>
+                    <span class="section-subtitle" aria-hidden="true">Profil</span>
+                    <h2 id="profile-title" class="text-3xl font-bold mb-4 text-white">Jeune ingénieur transport prêt à rejoindre une équipe projet</h2>
                     <p class="text-lg leading-relaxed">
                         J'ai récemment terminé un MSc en Transport à l'Imperial College London, dans le cadre d'un double diplôme avec l'ESTP Paris. Je recherche un poste à temps plein dans les domaines du transport, du génie civil ou de l'énergie.
                     </p>
+                    <div class="hero-cta-row">
+                        <a href="#contact" class="btn-primary">Me contacter</a>
+                        <a href="#projects" class="btn-secondary">Voir les projets</a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="experience" aria-labelledby="experience-title" class="mb-12">
-            <h2 id="experience-title" class="text-3xl font-bold text-center mb-10 text-indigo-800">Expérience professionnelle</h2>
-            <div class="relative pl-8">
-                <div class="absolute left-0 h-full border-l-2 border-indigo-300" style="margin-left: -21px;"></div>
+        <section id="experience" aria-labelledby="experience-title" class="site-section mb-12">
+            <span class="section-subtitle" aria-hidden="true">Expérience</span>
+            <h2 id="experience-title" class="section-title mb-10">Expérience professionnelle</h2>
+            <div class="timeline-wrap pl-8">
 
                 <article class="mb-8 pl-4 timeline-item">
                     <p class="text-sm text-gray-600">Mai 2025 - Juillet 2025</p>
                     <h3 class="text-xl font-bold">Imperial College London & World Bank</h3>
-                    <p class="font-semibold text-indigo-700">Projet de recherche en groupe</p>
+                    <p class="role-badge">Projet de recherche en groupe</p>
                     <p class="mt-2">Étude de faisabilité associant une analyse technique ArcGIS et une estimation des coûts pour l'installation de panneaux photovoltaïques dans l'emprise autoroutière au Bangladesh.</p>
                 </article>
 
                 <article class="mb-8 pl-4 timeline-item">
                     <p class="text-sm text-gray-600">Juin 2024 - Août 2024</p>
                     <h3 class="text-xl font-bold">ITAS</h3>
-                    <p class="font-semibold text-indigo-700">Stagiaire avant-vente</p>
+                    <p class="role-badge">Stagiaire avant-vente</p>
                     <p class="mt-2">Appui à l'équipe Programmes avec VBA et PowerQuery, rédaction d'un mémoire technique pour un appel d'offres télécom et contribution à une analyse de cycle de vie avec bilan carbone.</p>
                 </article>
 
-                <article class="mb-8 pl-4 timeline-item">
+                <article class="pl-4 timeline-item">
                     <p class="text-sm text-gray-600">Juillet 2023 - Août 2023</p>
                     <h3 class="text-xl font-bold">Systra France</h3>
-                    <p class="font-semibold text-indigo-700">Stagiaire assistant appel d'offres</p>
+                    <p class="role-badge">Stagiaire assistant appel d'offres</p>
                     <p class="mt-2">Participation à la revue des dossiers de consultation des entreprises pour le projet de métro automatique AMOS à Toulouse.</p>
                 </article>
             </div>
         </section>
 
-        <section id="projects" aria-labelledby="projects-title" class="mb-12">
-            <h2 id="projects-title" class="text-3xl font-bold text-center mb-10 text-indigo-800">Projets marquants</h2>
+        <section id="projects" aria-labelledby="projects-title" class="site-section mb-12">
+            <span class="section-subtitle" aria-hidden="true">Portfolio</span>
+            <h2 id="projects-title" class="section-title mb-10">Projets marquants</h2>
             <div class="grid md:grid-cols-2 gap-8">
-                <article class="bg-white p-8 rounded-lg shadow-lg transform hover:scale-105 transition-transform duration-300">
+                <article class="project-card p-8">
+                    <p class="text-sm font-semibold text-blue-700 mb-3">⚡ Énergie & infrastructure</p>
                     <h3 class="text-2xl font-bold mb-3">Production d'énergie durable dans l'emprise autoroutière au Bangladesh</h3>
                     <p class="text-gray-700 mb-4">Étude de faisabilité technique et économique pour le déploiement de l'énergie solaire sur des sections de routes nationales.</p>
                     <a href="methodology_en.html" data-track="project_open" class="inline-block text-indigo-700 font-bold hover:underline">Voir les détails &rarr;</a>
                 </article>
-                <article class="bg-white p-8 rounded-lg shadow-lg transform hover:scale-105 transition-transform duration-300">
+                <article class="project-card p-8">
+                    <p class="text-sm font-semibold text-blue-700 mb-3">🚗 Systèmes de mobilité</p>
                     <h3 class="text-2xl font-bold mb-3">Impact des CAV sur les rocades urbaines</h3>
                     <p class="text-gray-700 mb-4">Étude de l'effet de différents taux de pénétration des véhicules connectés et autonomes sur le périphérique parisien.</p>
                     <a href="research.html" data-track="project_open" class="inline-block text-indigo-700 font-bold hover:underline">Voir les détails &rarr;</a>
@@ -130,8 +138,9 @@
 
         <section id="education" aria-labelledby="education-title" class="grid md:grid-cols-2 gap-8 mb-12">
             <div>
-                <h2 id="education-title" class="text-3xl font-bold text-center mb-10 text-indigo-800">Formation</h2>
-                <div class="bg-white p-8 rounded-lg shadow-lg">
+                <span class="section-subtitle" aria-hidden="true">Formation</span>
+                <h2 id="education-title" class="section-title mb-6">Formation</h2>
+                <div class="site-section p-8">
                     <div class="mb-4">
                         <p class="font-bold">Imperial College London, Royaume-Uni</p>
                         <p class="text-sm text-gray-700">2024 - 2025 | MSc Transport</p>
@@ -148,22 +157,23 @@
             </div>
 
             <div>
-                <h2 class="text-3xl font-bold text-center mb-10 text-indigo-800">Compétences</h2>
-                <div class="bg-white p-8 rounded-lg shadow-lg">
+                <span class="section-subtitle" aria-hidden="true">Expertise</span>
+                <h2 class="section-title mb-6">Compétences</h2>
+                <div class="site-section p-8">
                     <h3 class="font-bold text-lg mb-2">Logiciels</h3>
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full">Python</span>
-                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full">Revit</span>
-                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full">ArcGIS</span>
-                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full">VBA</span>
-                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full">PowerQuery</span>
-                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full">Pack Office</span>
-                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full">Bases de Linux</span>
+                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full skill-pill">Python</span>
+                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full skill-pill">Revit</span>
+                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full skill-pill">ArcGIS</span>
+                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full skill-pill">VBA</span>
+                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full skill-pill">PowerQuery</span>
+                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full skill-pill">Pack Office</span>
+                        <span class="bg-indigo-100 text-indigo-900 py-1 px-3 rounded-full skill-pill">Bases de Linux</span>
                     </div>
                     <h3 class="font-bold text-lg mb-2">Langues</h3>
                     <div class="flex flex-wrap gap-2">
-                        <span class="bg-green-100 text-green-900 py-1 px-3 rounded-full">Français (natif)</span>
-                        <span class="bg-green-100 text-green-900 py-1 px-3 rounded-full">Anglais (courant, TOEIC 980)</span>
+                        <span class="bg-green-100 text-green-900 py-1 px-3 rounded-full skill-pill">Français (natif)</span>
+                        <span class="bg-green-100 text-green-900 py-1 px-3 rounded-full skill-pill">Anglais (courant, TOEIC 980)</span>
                     </div>
                 </div>
             </div>
