@@ -118,7 +118,7 @@
     if (projectsGrid) renderProjects(data.projects, projectsGrid);
   }
 
-  fetch(DATA_URL)
+  fetch(DATA_URL, { cache: 'no-cache' })
     .then(function (res) {
       if (!res.ok) throw new Error('Failed to load portfolio data: ' + res.status);
       return res.json();
