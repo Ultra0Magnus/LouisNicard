@@ -260,6 +260,12 @@
           "fr": "World Bank",
           "nb": "World Bank",
           "sv": "World Bank"
+        },
+        {
+          "en": "Project Management",
+          "fr": "Gestion de projet",
+          "nb": "Prosjekthåndtering",
+          "sv": "Project Management"
         }
       ],
       "link": {
