@@ -1,0 +1,228 @@
+{
+  "experience": [
+    {
+      "id": "exp-qlower",
+      "dateRange": {
+        "en": "January 2026 – May 2026",
+        "fr": "Janvier 2026 – Mai 2026",
+        "nb": "Januar 2026 – Mai 2026",
+        "sv": "Januari 2026 – Maj 2026"
+      },
+      "org": "Qlower",
+      "role": {
+        "en": "Customer Success Intern",
+        "fr": "Stagiaire service client",
+        "nb": "Praksiskandidat – kundeservice",
+        "sv": "Praktikant – kundservice"
+      },
+      "description": {
+        "en": "B2B2C customer service for 4 partners.",
+        "fr": "Service client B2B2C pour 4 partenaires.",
+        "nb": "B2B2C-kundeservice for 4 partnere.",
+        "sv": "B2B2C-kundservice för 4 partners."
+      }
+    },
+    {
+      "id": "exp-icl-worldbank",
+      "dateRange": {
+        "en": "May 2025 – July 2025",
+        "fr": "Mai 2025 – Juillet 2025",
+        "nb": "Mai 2025 – Juli 2025",
+        "sv": "Maj 2025 – Juli 2025"
+      },
+      "org": "Imperial College London & World Bank",
+      "role": {
+        "en": "Group Research Project",
+        "fr": "Projet de recherche en groupe",
+        "nb": "Gruppeforskningsprosjekt",
+        "sv": "Gruppforskningsprojekt"
+      },
+      "description": {
+        "en": "Feasibility study combining ArcGIS-based technical analysis and cost assessment for photovoltaic installations in highway right-of-way areas in Bangladesh.",
+        "fr": "Étude de faisabilité associant une analyse technique ArcGIS et une estimation des coûts pour l'installation de panneaux photovoltaïques dans l'emprise autoroutière au Bangladesh.",
+        "nb": "Gjennomførbarhetsstudie med ArcGIS-basert teknisk analyse og kostnadsestimering for installasjon av solcellepaneler i motorveiers rettighetskorridorer i Bangladesh.",
+        "sv": "Genomförbarhetsstudie med ArcGIS-baserad teknisk analys och kostnadsuppskattning för installation av solcellspaneler i motorvägarnas vägområden i Bangladesh."
+      }
+    },
+    {
+      "id": "exp-itas",
+      "dateRange": {
+        "en": "June 2024 – August 2024",
+        "fr": "Juin 2024 – Août 2024",
+        "nb": "Juni 2024 – August 2024",
+        "sv": "Juni 2024 – Augusti 2024"
+      },
+      "org": "ITAS",
+      "role": {
+        "en": "Pre-Sales Intern",
+        "fr": "Stagiaire avant-vente",
+        "nb": "Praktikant – forsalg",
+        "sv": "Praktikant – försäljningsstöd"
+      },
+      "description": {
+        "en": "Supported the Programs team using VBA and PowerQuery, drafted a technical brief for a telecom tower tender, and contributed to life-cycle and carbon footprint assessment.",
+        "fr": "Appui à l'équipe Programmes avec VBA et PowerQuery, rédaction d'un mémoire technique pour un appel d'offres télécom et contribution à une analyse de cycle de vie avec bilan carbone.",
+        "nb": "Støttet Programmer-teamet med VBA og PowerQuery, utarbeidet teknisk notat for en telekommunikasjonstender og bidro til livssyklus- og karbonfotavtrykkanalyse.",
+        "sv": "Stöttade programteamet med VBA och PowerQuery, utarbetade teknisk PM för en telekommunikationsupphandling och bidrog till livscykel- och koldioxidavtrycksanalys."
+      }
+    },
+    {
+      "id": "exp-systra",
+      "dateRange": {
+        "en": "July 2023 – August 2023",
+        "fr": "Juillet 2023 – Août 2023",
+        "nb": "Juli 2023 – August 2023",
+        "sv": "Juli 2023 – Augusti 2023"
+      },
+      "org": "Systra France",
+      "role": {
+        "en": "Tender Assistant Intern",
+        "fr": "Stagiaire assistant appel d'offres",
+        "nb": "Praktikant – anbudsstøtte",
+        "sv": "Praktikant – upphandlingsstöd"
+      },
+      "description": {
+        "en": "Assisted with consultation document review for the AMOS automated metro project in Toulouse.",
+        "fr": "Participation à la revue des dossiers de consultation des entreprises pour le projet de métro automatique AMOS à Toulouse.",
+        "nb": "Deltok i gjennomgang av konsultasjonsdokumenter for det automatiserte metrosystemet AMOS i Toulouse.",
+        "sv": "Deltog i granskning av förfrågningsunderlag för det automatiserade metroprojektet AMOS i Toulouse."
+      }
+    }
+  ],
+  "skills": {
+    "software": [
+      { "id": "skill-sw-python", "label": { "en": "Python", "fr": "Python", "nb": "Python", "sv": "Python" } },
+      { "id": "skill-sw-revit", "label": { "en": "Revit", "fr": "Revit", "nb": "Revit", "sv": "Revit" } },
+      { "id": "skill-sw-arcgis", "label": { "en": "ArcGIS", "fr": "ArcGIS", "nb": "ArcGIS", "sv": "ArcGIS" } },
+      { "id": "skill-sw-vba", "label": { "en": "VBA", "fr": "VBA", "nb": "VBA", "sv": "VBA" } },
+      { "id": "skill-sw-powerquery", "label": { "en": "PowerQuery", "fr": "PowerQuery", "nb": "PowerQuery", "sv": "PowerQuery" } },
+      { "id": "skill-sw-office", "label": { "en": "MS Office Suite", "fr": "Pack Office", "nb": "MS Office Suite", "sv": "MS Office Suite" } },
+      { "id": "skill-sw-linux", "label": { "en": "Linux basics", "fr": "Bases de Linux", "nb": "Linux-grunnleggende", "sv": "Linux-grundläggande" } },
+      { "id": "skill-sw-prompt", "label": { "en": "Prompt Engineering", "fr": "Prompt Engineering", "nb": "Prompt Engineering", "sv": "Prompt Engineering" } }
+    ],
+    "languages": [
+      { "id": "skill-lang-french", "label": { "en": "French (Native)", "fr": "Français (natif)", "nb": "Fransk (morsmål)", "sv": "Franska (modersmål)" } },
+      { "id": "skill-lang-english", "label": { "en": "English (Fluent, TOEIC 980)", "fr": "Anglais (courant, TOEIC 980)", "nb": "Engelsk (flytende, TOEIC 980)", "sv": "Engelska (flytande, TOEIC 980)" } },
+      { "id": "skill-lang-norwegian", "label": { "en": "Norwegian (A2, daily learning)", "fr": "Norvégien (A2, apprentissage quotidien)", "nb": "Norsk (A2, daglig læring)", "sv": "Norska (A2, daglig inlärning)" } }
+    ]
+  },
+  "projects": [
+    {
+      "id": "proj-bangladesh-solar",
+      "categoryClass": "energy",
+      "categoryLabel": {
+        "en": "Energy & Infrastructure",
+        "fr": "Énergie & infrastructure",
+        "nb": "Energi & infrastruktur",
+        "sv": "Energi & infrastruktur"
+      },
+      "gradient": ["#2563eb", "#38bdf8"],
+      "title": {
+        "en": "Sustainable Energy Generation in Highway Right-Of-Way (Bangladesh)",
+        "fr": "Production d'énergie durable dans l'emprise autoroutière au Bangladesh",
+        "nb": "Bærekraftig energiproduksjon i motorveiers rettighetskorridorer (Bangladesh)",
+        "sv": "Hållbar energiproduktion i motorvägarnas vägområden (Bangladesh)"
+      },
+      "description": {
+        "en": "Technical and economic feasibility study for solar deployment along national highway right-of-way areas.",
+        "fr": "Étude de faisabilité technique et économique pour le déploiement de l'énergie solaire sur des sections de routes nationales.",
+        "nb": "Teknisk og økonomisk gjennomførbarhetsanalyse for solenergiutbygging langs nasjonale veiers rettighetskorridorer.",
+        "sv": "Teknisk och ekonomisk genomförbarhetsstudie för solenergiutbyggnad längs nationella vägars vägområden."
+      },
+      "techPills": [
+        { "en": "ArcGIS", "fr": "ArcGIS", "nb": "ArcGIS", "sv": "ArcGIS" },
+        { "en": "Feasibility Analysis", "fr": "Analyse de faisabilité", "nb": "Gjennomførbarhetsstudie", "sv": "Genomförbarhetsanalys" },
+        { "en": "World Bank", "fr": "World Bank", "nb": "World Bank", "sv": "World Bank" }
+      ],
+      "link": {
+        "type": "internal",
+        "href": "methodology_en.html",
+        "linkText": {
+          "en": "View details",
+          "fr": "Voir les détails",
+          "nb": "Se detaljer",
+          "sv": "Se detaljer"
+        }
+      }
+    },
+    {
+      "id": "proj-cav-sumo",
+      "categoryClass": "mobility",
+      "categoryLabel": {
+        "en": "Mobility Systems",
+        "fr": "Systèmes de mobilité",
+        "nb": "Mobilitetssystemer",
+        "sv": "Mobilitetssystem"
+      },
+      "gradient": ["#7c3aed", "#a78bfa"],
+      "title": {
+        "en": "Impact of CAVs on Urban Ring Roads",
+        "fr": "Impact des CAV sur les rocades urbaines",
+        "nb": "Effekt av KAV-er på urbane ringveier",
+        "sv": "Effekt av KAF på urbana ringleder"
+      },
+      "description": {
+        "en": "Case study on the effect of varying CAV penetration rates on Paris's ring road performance.",
+        "fr": "Étude de l'effet de différents taux de pénétration des véhicules connectés et autonomes sur le périphérique parisien.",
+        "nb": "Casestudie om effekten av varierende KAV-penetrasjonsgrader på ytelsen til Pariss ringvei.",
+        "sv": "Fallstudie om effekten av varierande KAF-penetrationsgrader på Paris ringled."
+      },
+      "techPills": [
+        { "en": "SUMO", "fr": "SUMO", "nb": "SUMO", "sv": "SUMO" },
+        { "en": "Traffic Simulation", "fr": "Simulation de trafic", "nb": "Trafikkimulering", "sv": "Trafiksimulering" },
+        { "en": "Python", "fr": "Python", "nb": "Python", "sv": "Python" },
+        { "en": "Urban Mobility", "fr": "Mobilité urbaine", "nb": "Bymobilitet", "sv": "Stadsrörlighet" }
+      ],
+      "link": {
+        "type": "internal",
+        "href": "research.html",
+        "linkText": {
+          "en": "View details",
+          "fr": "Voir les détails",
+          "nb": "Se detaljer",
+          "sv": "Se detaljer"
+        }
+      }
+    },
+    {
+      "id": "proj-musix",
+      "categoryClass": "dev",
+      "categoryLabel": {
+        "en": "Personal Dev Project",
+        "fr": "Projet perso",
+        "nb": "Personlig utviklingsprosjekt",
+        "sv": "Personligt utvecklingsprojekt"
+      },
+      "gradient": ["#059669", "#34d399"],
+      "title": {
+        "en": "Musix — Android Music Streaming App",
+        "fr": "Musix — Application Android de streaming musical",
+        "nb": "Musix — Android-app for musikkstrømming",
+        "sv": "Musix — Android-app för musikströmning"
+      },
+      "description": {
+        "en": "Personal Android app for YouTube audio streaming. Features background playback, synced lyrics (LRCLIB), Spotify import, offline downloads, and smart recommendations. Current version: v0.9.2.",
+        "fr": "Application Android personnelle pour le streaming audio YouTube. Lecture en arrière-plan, paroles synchronisées (LRCLIB), import Spotify, téléchargements hors ligne et recommandations. Version actuelle : v0.9.2.",
+        "nb": "Personlig Android-app for YouTube-lydstrømming. Bakgrunnsavspilling, synkroniserte sangtekster (LRCLIB), Spotify-import, nedlastinger og smarte anbefalinger. Gjeldende versjon: v0.9.2.",
+        "sv": "Personlig Android-app för YouTube-ljudströmning. Bakgrundsuppspelning, synkroniserade låttexter (LRCLIB), Spotify-import, nedladdningar och smarta rekommendationer. Aktuell version: v0.9.2."
+      },
+      "techPills": [
+        { "en": "Kotlin", "fr": "Kotlin", "nb": "Kotlin", "sv": "Kotlin" },
+        { "en": "Jetpack Compose", "fr": "Jetpack Compose", "nb": "Jetpack Compose", "sv": "Jetpack Compose" },
+        { "en": "Media3", "fr": "Media3", "nb": "Media3", "sv": "Media3" },
+        { "en": "NewPipeExtractor", "fr": "NewPipeExtractor", "nb": "NewPipeExtractor", "sv": "NewPipeExtractor" },
+        { "en": "Room / SQLite", "fr": "Room / SQLite", "nb": "Room / SQLite", "sv": "Room / SQLite" }
+      ],
+      "link": {
+        "type": "external",
+        "href": "https://github.com/Ultra0Magnus/Musix",
+        "linkText": {
+          "en": "View on GitHub",
+          "fr": "Voir sur GitHub",
+          "nb": "Se på GitHub",
+          "sv": "Se på GitHub"
+        }
+      }
+    }
+  ]
+}

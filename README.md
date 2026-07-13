@@ -1,15 +1,20 @@
 # Louis Nicard Portfolio Website
 
-Static bilingual (EN/FR) portfolio website built with HTML + Tailwind CDN.
+Static multilingual (EN/FR/NB/SV) portfolio website built with HTML + Tailwind CDN.
 
 ## Structure
 
 - `index.html`: English homepage
 - `index_fr.html`: French homepage
+- `index_no.html`: Norwegian (Bokmål) homepage
+- `index_sv.html`: Swedish homepage
 - `research.html`: CAV research project page
 - `methodology_en.html`: Bangladesh project page
+- `data/portfolio.json`: Editable content (experience, skills, projects) — one multilingual data file for all languages
+- `assets/render.js`: Renders the data-driven sections (experience, skills, projects) on each homepage
 - `assets/styles.css`: Shared site styles
 - `assets/site.js`: Shared behavior (year, analytics events, deferred embeds)
+- `admin.html` + `assets/admin.js` + `assets/admin.css`: In-browser content editor (see below)
 
 ## Run locally
 
@@ -20,6 +25,51 @@ python -m http.server 8080
 ```
 
 Then open `http://localhost:8080`.
+
+## Content model
+
+The experience timeline, skill pills, and project cards on all four homepages
+are rendered at page load by `assets/render.js` from `data/portfolio.json`.
+Each text field is an object keyed by language code (`en`, `fr`, `nb`, `sv`)
+matching the page's `<html lang="...">`. The Profile, Education, and Contact
+sections remain hardcoded in each HTML file and are not part of the JSON.
+
+## Admin content editor
+
+`admin.html` is a self-contained, in-browser CRUD tool for editing
+`data/portfolio.json` — add/edit/delete/reorder experiences, skills, and
+projects, filling all four languages side by side, then publish directly to
+the live site.
+
+It commits straight to the `main` branch through the GitHub REST Contents API,
+so a published change appears on the live site (GitHub Pages) within about a
+minute.
+
+### Authentication
+
+There is no backend. To write to the repo you paste a **GitHub fine-grained
+personal access token** into the page each session:
+
+1. Open `https://github.com/settings/personal-access-tokens/new`
+2. Token name: e.g. "LouisNicard admin" · Expiration: keep it short (7–30 days)
+3. Repository access → **Only select repositories** → `Ultra0Magnus/LouisNicard`
+4. Permissions → Repository permissions → **Contents: Read and write** (the only
+   permission needed)
+5. Generate the token, copy it, and paste it into the token field on `admin.html`,
+   then click **Tester la connexion**.
+
+The token is held only in the browser tab's `sessionStorage` — it is never
+written to any file in the repo, never logged, and is discarded when the tab is
+closed. It is sent only in the `Authorization` header of requests to
+`api.github.com`.
+
+### Security note
+
+`admin.html` does not need to be hidden. The GitHub Contents API enforces real
+repository permissions server-side: a visitor who opens `admin.html` cannot
+write anything unless they supply a token with push access to this specific
+private repo. Publishing goes directly to `main` with no review step, so
+double-check entries before clicking **Publier les modifications**.
 
 ## Analytics hook
 

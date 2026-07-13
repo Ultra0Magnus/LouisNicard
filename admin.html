@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Portfolio Louis Nicard</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="admin-wrap">
+        <h1 class="admin-title">Éditeur de contenu</h1>
+        <p class="admin-subtitle">Gérez les expériences, compétences et projets du portfolio, puis publiez directement en ligne.</p>
+
+        <!-- ── Token bar ─────────────────────────────── -->
+        <div class="token-bar">
+            <label for="pat-input">Token GitHub (fine-grained, permission « Contents: Read and write »)</label>
+            <div class="token-row">
+                <input type="password" id="pat-input" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+                <button class="admin-btn" id="connect-btn">Tester la connexion</button>
+                <button class="admin-btn secondary" id="forget-btn" hidden>Oublier le token</button>
+            </div>
+            <div class="status-banner" id="conn-status" role="status" aria-live="polite"></div>
+
+            <details class="pat-help">
+                <summary>Comment créer le token ?</summary>
+                <ol>
+                    <li>Ouvrez <code>github.com/settings/personal-access-tokens/new</code></li>
+                    <li>Nom : ex. « LouisNicard admin » &nbsp;·&nbsp; Expiration : courte (7–30 jours)</li>
+                    <li>Repository access → <strong>Only select repositories</strong> → <code>Ultra0Magnus/LouisNicard</code></li>
+                    <li>Permissions → Repository permissions → <strong>Contents: Read and write</strong></li>
+                    <li>Generate token, copiez-le, collez-le ci-dessus (il n'est stocké que dans cet onglet, jamais enregistré).</li>
+                </ol>
+            </details>
+        </div>
+
+        <!-- ── Editor ────────────────────────────────── -->
+        <div id="editor" class="locked">
+            <div class="tabs" role="tablist">
+                <button class="tab-btn active" data-tab="experience" role="tab">Expériences</button>
+                <button class="tab-btn" data-tab="skills" role="tab">Compétences</button>
+                <button class="tab-btn" data-tab="projects" role="tab">Projets</button>
+            </div>
+
+            <section class="tab-panel active" data-tab-panel="experience">
+                <div class="list-toolbar">
+                    <button class="admin-btn" data-add="experience">+ Ajouter une expérience</button>
+                </div>
+                <div id="list-experience"></div>
+            </section>
+
+            <section class="tab-panel" data-tab-panel="skills">
+                <h2 class="subsection-title">Logiciels</h2>
+                <div class="list-toolbar">
+                    <button class="admin-btn" data-add="skills-software">+ Ajouter un logiciel</button>
+                </div>
+                <div id="list-skills-software"></div>
+
+                <h2 class="subsection-title">Langues</h2>
+                <div class="list-toolbar">
+                    <button class="admin-btn" data-add="skills-languages">+ Ajouter une langue</button>
+                </div>
+                <div id="list-skills-languages"></div>
+            </section>
+
+            <section class="tab-panel" data-tab-panel="projects">
+                <div class="list-toolbar">
+                    <button class="admin-btn" data-add="projects">+ Ajouter un projet</button>
+                </div>
+                <div id="list-projects"></div>
+            </section>
+        </div>
+
+        <!-- ── Publish bar ───────────────────────────── -->
+        <div class="publish-bar" id="publish-bar" hidden>
+            <span class="dirty-note" id="dirty-note">Aucune modification en attente.</span>
+            <button class="admin-btn" id="publish-btn" disabled>Publier les modifications</button>
+        </div>
+    </div>
+
+    <!-- ── Modal form host ──────────────────────────── -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <h3 id="modal-title">Modifier</h3>
+            <form id="modal-form"><!-- built dynamically --></form>
+            <div class="modal-actions">
+                <button class="admin-btn secondary" type="button" id="modal-cancel">Annuler</button>
+                <button class="admin-btn" type="button" id="modal-save">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Conflict modal ───────────────────────────── -->
+    <div class="modal-overlay" id="conflict-overlay">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="conflict-title">
+            <h3 id="conflict-title">Conflit de version</h3>
+            <p style="color:var(--muted);font-size:0.9rem;line-height:1.6;">
+                Le fichier a changé sur GitHub depuis son chargement. Pour éviter d'écraser
+                ces changements, choisissez une option :
+            </p>
+            <div class="modal-actions" style="justify-content:flex-start;flex-wrap:wrap;">
+                <button class="admin-btn secondary" type="button" id="conflict-export">Exporter mes modifications (JSON)</button>
+                <button class="admin-btn danger" type="button" id="conflict-reload">Recharger la version distante (abandonner mes modifs)</button>
+                <button class="admin-btn secondary" type="button" id="conflict-close">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/admin.js" defer></script>
+</body>
+</html>
