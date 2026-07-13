@@ -4,7 +4,7 @@
   // ─── Config ──────────────────────────────────────────────────
   var OWNER = 'Ultra0Magnus';
   var REPO = 'LouisNicard';
-  var BRANCH = 'main';
+  var BRANCH = new URLSearchParams(location.search).get('branch') || 'main';
   var FILE_PATH = 'data/portfolio.json';
   var API = 'https://api.github.com';
   var LANGS = [['en', 'EN'], ['fr', 'FR'], ['nb', 'NB'], ['sv', 'SV']];
@@ -90,7 +90,7 @@
       })
       .then(function () {
         state.connected = true;
-        setStatus('ok', 'Connecté avec droits d’écriture sur ' + OWNER + '/' + REPO + '.');
+        setStatus('ok', 'Connecté avec droits d’écriture sur ' + OWNER + '/' + REPO + ' — branche : ' + BRANCH + '.');
         byId('editor').classList.remove('locked');
         byId('publish-bar').hidden = false;
         byId('forget-btn').hidden = false;
@@ -119,7 +119,7 @@
   function loadData() {
     return gh('/repos/' + OWNER + '/' + REPO + '/contents/' + FILE_PATH + '?ref=' + BRANCH)
       .then(function (res) {
-        if (!res.ok) throw new Error('Impossible de charger ' + FILE_PATH + ' (' + res.status + ').');
+        if (!res.ok) throw new Error('Impossible de charger ' + FILE_PATH + ' sur la branche "' + BRANCH + '" (' + res.status + ').');
         return res.json();
       })
       .then(function (file) {
