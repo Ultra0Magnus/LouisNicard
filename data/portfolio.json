@@ -1,12 +1,34 @@
 {
   "experience": [
     {
+      "id": "2841addd-448c-440a-bc18-148d96480485",
+      "dateRange": {
+        "en": "September 2026 - Now",
+        "fr": "Septembre 2026 - Now",
+        "nb": "September 2026 - Nå",
+        "sv": "September 2026 - Nu"
+      },
+      "org": "Qlower",
+      "role": {
+        "en": "Product Owner",
+        "fr": "Product Owner",
+        "nb": "Produkteier",
+        "sv": "Produktägare"
+      },
+      "description": {
+        "en": "",
+        "fr": "",
+        "nb": "",
+        "sv": ""
+      }
+    },
+    {
       "id": "exp-qlower",
       "dateRange": {
-        "en": "January 2026 – May 2026",
-        "fr": "Janvier 2026 – Mai 2026",
-        "nb": "Januar 2026 – Mai 2026",
-        "sv": "Januari 2026 – Maj 2026"
+        "en": "March 2026 – August 2026",
+        "fr": "Mars 2026 – Aout 2026",
+        "nb": "Mars 2026 – Augusti 2026",
+        "sv": "Mars 2026 – Augusti 2026"
       },
       "org": "Qlower",
       "role": {
@@ -91,19 +113,107 @@
   ],
   "skills": {
     "software": [
-      { "id": "skill-sw-python", "label": { "en": "Python", "fr": "Python", "nb": "Python", "sv": "Python" } },
-      { "id": "skill-sw-revit", "label": { "en": "Revit", "fr": "Revit", "nb": "Revit", "sv": "Revit" } },
-      { "id": "skill-sw-arcgis", "label": { "en": "ArcGIS", "fr": "ArcGIS", "nb": "ArcGIS", "sv": "ArcGIS" } },
-      { "id": "skill-sw-vba", "label": { "en": "VBA", "fr": "VBA", "nb": "VBA", "sv": "VBA" } },
-      { "id": "skill-sw-powerquery", "label": { "en": "PowerQuery", "fr": "PowerQuery", "nb": "PowerQuery", "sv": "PowerQuery" } },
-      { "id": "skill-sw-office", "label": { "en": "MS Office Suite", "fr": "Pack Office", "nb": "MS Office Suite", "sv": "MS Office Suite" } },
-      { "id": "skill-sw-linux", "label": { "en": "Linux basics", "fr": "Bases de Linux", "nb": "Linux-grunnleggende", "sv": "Linux-grundläggande" } },
-      { "id": "skill-sw-prompt", "label": { "en": "Prompt Engineering", "fr": "Prompt Engineering", "nb": "Prompt Engineering", "sv": "Prompt Engineering" } }
+      {
+        "id": "skill-sw-python",
+        "label": {
+          "en": "Python",
+          "fr": "Python",
+          "nb": "Python",
+          "sv": "Python"
+        }
+      },
+      {
+        "id": "skill-sw-revit",
+        "label": {
+          "en": "Revit",
+          "fr": "Revit",
+          "nb": "Revit",
+          "sv": "Revit"
+        }
+      },
+      {
+        "id": "skill-sw-arcgis",
+        "label": {
+          "en": "ArcGIS",
+          "fr": "ArcGIS",
+          "nb": "ArcGIS",
+          "sv": "ArcGIS"
+        }
+      },
+      {
+        "id": "skill-sw-vba",
+        "label": {
+          "en": "VBA",
+          "fr": "VBA",
+          "nb": "VBA",
+          "sv": "VBA"
+        }
+      },
+      {
+        "id": "skill-sw-powerquery",
+        "label": {
+          "en": "PowerQuery",
+          "fr": "PowerQuery",
+          "nb": "PowerQuery",
+          "sv": "PowerQuery"
+        }
+      },
+      {
+        "id": "skill-sw-office",
+        "label": {
+          "en": "MS Office Suite",
+          "fr": "Pack Office",
+          "nb": "MS Office Suite",
+          "sv": "MS Office Suite"
+        }
+      },
+      {
+        "id": "skill-sw-linux",
+        "label": {
+          "en": "Linux basics",
+          "fr": "Bases de Linux",
+          "nb": "Linux-grunnleggende",
+          "sv": "Linux-grundläggande"
+        }
+      },
+      {
+        "id": "skill-sw-prompt",
+        "label": {
+          "en": "Prompt Engineering",
+          "fr": "Prompt Engineering",
+          "nb": "Prompt Engineering",
+          "sv": "Prompt Engineering"
+        }
+      }
     ],
     "languages": [
-      { "id": "skill-lang-french", "label": { "en": "French (Native)", "fr": "Français (natif)", "nb": "Fransk (morsmål)", "sv": "Franska (modersmål)" } },
-      { "id": "skill-lang-english", "label": { "en": "English (Fluent, TOEIC 980)", "fr": "Anglais (courant, TOEIC 980)", "nb": "Engelsk (flytende, TOEIC 980)", "sv": "Engelska (flytande, TOEIC 980)" } },
-      { "id": "skill-lang-norwegian", "label": { "en": "Norwegian (A2, daily learning)", "fr": "Norvégien (A2, apprentissage quotidien)", "nb": "Norsk (A2, daglig læring)", "sv": "Norska (A2, daglig inlärning)" } }
+      {
+        "id": "skill-lang-french",
+        "label": {
+          "en": "French (Native)",
+          "fr": "Français (natif)",
+          "nb": "Fransk (morsmål)",
+          "sv": "Franska (modersmål)"
+        }
+      },
+      {
+        "id": "skill-lang-english",
+        "label": {
+          "en": "English (Fluent, TOEIC 980)",
+          "fr": "Anglais (courant, TOEIC 980)",
+          "nb": "Engelsk (flytende, TOEIC 980)",
+          "sv": "Engelska (flytande, TOEIC 980)"
+        }
+      },
+      {
+        "id": "skill-lang-norwegian",
+        "label": {
+          "en": "Norwegian (A2, daily learning)",
+          "fr": "Norvégien (A2, apprentissage quotidien)",
+          "nb": "Norsk (A2, daglig læring)",
+          "sv": "Norska (A2, daglig inlärning)"
+        }
+      }
     ]
   },
   "projects": [
@@ -116,7 +226,10 @@
         "nb": "Energi & infrastruktur",
         "sv": "Energi & infrastruktur"
       },
-      "gradient": ["#2563eb", "#38bdf8"],
+      "gradient": [
+        "#2563eb",
+        "#38bdf8"
+      ],
       "title": {
         "en": "Sustainable Energy Generation in Highway Right-Of-Way (Bangladesh)",
         "fr": "Production d'énergie durable dans l'emprise autoroutière au Bangladesh",
@@ -130,9 +243,24 @@
         "sv": "Teknisk och ekonomisk genomförbarhetsstudie för solenergiutbyggnad längs nationella vägars vägområden."
       },
       "techPills": [
-        { "en": "ArcGIS", "fr": "ArcGIS", "nb": "ArcGIS", "sv": "ArcGIS" },
-        { "en": "Feasibility Analysis", "fr": "Analyse de faisabilité", "nb": "Gjennomførbarhetsstudie", "sv": "Genomförbarhetsanalys" },
-        { "en": "World Bank", "fr": "World Bank", "nb": "World Bank", "sv": "World Bank" }
+        {
+          "en": "ArcGIS",
+          "fr": "ArcGIS",
+          "nb": "ArcGIS",
+          "sv": "ArcGIS"
+        },
+        {
+          "en": "Feasibility Analysis",
+          "fr": "Analyse de faisabilité",
+          "nb": "Gjennomførbarhetsstudie",
+          "sv": "Genomförbarhetsanalys"
+        },
+        {
+          "en": "World Bank",
+          "fr": "World Bank",
+          "nb": "World Bank",
+          "sv": "World Bank"
+        }
       ],
       "link": {
         "type": "internal",
@@ -154,7 +282,10 @@
         "nb": "Mobilitetssystemer",
         "sv": "Mobilitetssystem"
       },
-      "gradient": ["#7c3aed", "#a78bfa"],
+      "gradient": [
+        "#7c3aed",
+        "#a78bfa"
+      ],
       "title": {
         "en": "Impact of CAVs on Urban Ring Roads",
         "fr": "Impact des CAV sur les rocades urbaines",
@@ -168,10 +299,30 @@
         "sv": "Fallstudie om effekten av varierande KAF-penetrationsgrader på Paris ringled."
       },
       "techPills": [
-        { "en": "SUMO", "fr": "SUMO", "nb": "SUMO", "sv": "SUMO" },
-        { "en": "Traffic Simulation", "fr": "Simulation de trafic", "nb": "Trafikkimulering", "sv": "Trafiksimulering" },
-        { "en": "Python", "fr": "Python", "nb": "Python", "sv": "Python" },
-        { "en": "Urban Mobility", "fr": "Mobilité urbaine", "nb": "Bymobilitet", "sv": "Stadsrörlighet" }
+        {
+          "en": "SUMO",
+          "fr": "SUMO",
+          "nb": "SUMO",
+          "sv": "SUMO"
+        },
+        {
+          "en": "Traffic Simulation",
+          "fr": "Simulation de trafic",
+          "nb": "Trafikkimulering",
+          "sv": "Trafiksimulering"
+        },
+        {
+          "en": "Python",
+          "fr": "Python",
+          "nb": "Python",
+          "sv": "Python"
+        },
+        {
+          "en": "Urban Mobility",
+          "fr": "Mobilité urbaine",
+          "nb": "Bymobilitet",
+          "sv": "Stadsrörlighet"
+        }
       ],
       "link": {
         "type": "internal",
@@ -193,7 +344,10 @@
         "nb": "Personlig utviklingsprosjekt",
         "sv": "Personligt utvecklingsprojekt"
       },
-      "gradient": ["#059669", "#34d399"],
+      "gradient": [
+        "#059669",
+        "#34d399"
+      ],
       "title": {
         "en": "Musix — Android Music Streaming App",
         "fr": "Musix — Application Android de streaming musical",
@@ -207,11 +361,36 @@
         "sv": "Personlig Android-app för YouTube-ljudströmning. Bakgrundsuppspelning, synkroniserade låttexter (LRCLIB), Spotify-import, nedladdningar och smarta rekommendationer. Aktuell version: v0.9.2."
       },
       "techPills": [
-        { "en": "Kotlin", "fr": "Kotlin", "nb": "Kotlin", "sv": "Kotlin" },
-        { "en": "Jetpack Compose", "fr": "Jetpack Compose", "nb": "Jetpack Compose", "sv": "Jetpack Compose" },
-        { "en": "Media3", "fr": "Media3", "nb": "Media3", "sv": "Media3" },
-        { "en": "NewPipeExtractor", "fr": "NewPipeExtractor", "nb": "NewPipeExtractor", "sv": "NewPipeExtractor" },
-        { "en": "Room / SQLite", "fr": "Room / SQLite", "nb": "Room / SQLite", "sv": "Room / SQLite" }
+        {
+          "en": "Kotlin",
+          "fr": "Kotlin",
+          "nb": "Kotlin",
+          "sv": "Kotlin"
+        },
+        {
+          "en": "Jetpack Compose",
+          "fr": "Jetpack Compose",
+          "nb": "Jetpack Compose",
+          "sv": "Jetpack Compose"
+        },
+        {
+          "en": "Media3",
+          "fr": "Media3",
+          "nb": "Media3",
+          "sv": "Media3"
+        },
+        {
+          "en": "NewPipeExtractor",
+          "fr": "NewPipeExtractor",
+          "nb": "NewPipeExtractor",
+          "sv": "NewPipeExtractor"
+        },
+        {
+          "en": "Room / SQLite",
+          "fr": "Room / SQLite",
+          "nb": "Room / SQLite",
+          "sv": "Room / SQLite"
+        }
       ],
       "link": {
         "type": "external",
