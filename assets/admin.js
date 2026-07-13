@@ -10,15 +10,17 @@
   var LANGS = [['en', 'EN'], ['fr', 'FR'], ['nb', 'NB'], ['sv', 'SV']];
   var LANG_NAMES = { en: 'English', fr: 'French', nb: 'Norwegian Bokmål', sv: 'Swedish' };
 
-  // ─── AI translation config ────────────────────────────────────
-  var AI_API = 'https://api.anthropic.com/v1/messages';
-  var AI_MODEL = 'claude-haiku-4-5-20251001';
-  var AI_VERSION = '2023-06-01';
+  // ─── Translation config ────────────────────────────────────────
+  // Gemini: optional, better quality, needs a free API key. Falls back to
+  // MyMemory (no key, no signup) if no key is set or the Gemini call fails.
+  var GEMINI_API = 'https://generativelanguage.googleapis.com/v1beta/interactions';
+  var GEMINI_MODEL = 'gemini-3.5-flash';
+  var MYMEMORY_API = 'https://api.mymemory.translated.net/get';
 
   // ─── State ───────────────────────────────────────────────────
   var state = {
     token: '',
-    aiKey: '',
+    geminiKey: '',
     connected: false,
     data: null,          // working copy (mutated by CRUD)
     loadedSha: null,     // sha of file when last loaded/published
@@ -258,62 +260,80 @@
     });
   }
 
-  // ─── AI translation ────────────────────────────────────────────
-  // Calls Claude directly from the browser using the personal API key pasted
-  // into ai-key-input. Only fills fields that are currently empty; never
-  // overwrites text the admin already typed or edited.
-  function callClaudeTranslate(sourceLang, sourceText, targetLangs) {
-    if (!state.aiKey) {
-      return Promise.reject(new Error('Collez une clé API Anthropic dans le champ en haut de page.'));
-    }
+  // ─── Translation providers ─────────────────────────────────────
+
+  // Gemini: better quality (instructed to preserve proper nouns/technical
+  // terms), needs a free API key. May fail from the browser (Google's docs
+  // warn against client-side keys and don't confirm CORS support) — callers
+  // must fall back to callMyMemoryTranslate on any rejection.
+  function callGeminiTranslate(sourceLang, sourceText, targetLangs) {
+    if (!state.geminiKey) return Promise.reject(new Error('Pas de clé Gemini configurée.'));
     var schema = { type: 'object', properties: {}, required: [] };
     targetLangs.forEach(function (code) {
       schema.properties[code] = { type: 'string' };
       schema.required.push(code);
     });
     var targetNames = targetLangs.map(function (c) { return LANG_NAMES[c]; }).join(', ');
-    var body = {
-      model: AI_MODEL,
-      max_tokens: 1024,
-      system: 'You are a precise translator for a personal portfolio/CV website (English, French, ' +
-        'Norwegian Bokmål, Swedish). Preserve proper nouns, brand/product names, and technical ' +
-        'acronyms exactly as given (e.g. SUMO, ArcGIS, VBA, PowerQuery, Kotlin, Jetpack Compose, ' +
-        'Media3, NewPipeExtractor, ESTP, LRCLIB, TOEIC). Match a professional CV/resume tone. ' +
-        'Respond only by calling the provided tool.',
-      messages: [{
-        role: 'user',
-        content: 'Translate the following ' + LANG_NAMES[sourceLang] + ' text into ' + targetNames +
-          '. Text:\n\n' + sourceText
-      }],
-      tools: [{
-        name: 'provide_translations',
-        description: 'Return the translated text for each requested target language.',
-        input_schema: schema
-      }],
-      tool_choice: { type: 'tool', name: 'provide_translations' }
-    };
+    var prompt = 'You are a precise translator for a personal portfolio/CV website (English, French, ' +
+      'Norwegian Bokmål, Swedish). Preserve proper nouns, brand/product names, and technical ' +
+      'acronyms exactly as given (e.g. SUMO, ArcGIS, VBA, PowerQuery, Kotlin, Jetpack Compose, ' +
+      'Media3, NewPipeExtractor, ESTP, LRCLIB, TOEIC). Match a professional CV/resume tone.\n\n' +
+      'Translate the following ' + LANG_NAMES[sourceLang] + ' text into ' + targetNames + '. Text:\n\n' + sourceText;
 
-    return fetch(AI_API, {
+    return fetch(GEMINI_API, {
       method: 'POST',
-      headers: {
-        'x-api-key': state.aiKey,
-        'anthropic-version': AI_VERSION,
-        'content-type': 'application/json',
-        'anthropic-dangerous-direct-browser-access': 'true'
-      },
-      body: JSON.stringify(body)
+      headers: { 'x-goog-api-key': state.geminiKey, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        model: GEMINI_MODEL,
+        input: prompt,
+        response_format: { type: 'text', mime_type: 'application/json', schema: schema }
+      })
     }).then(function (res) {
-      if (res.status === 401) throw new Error('Clé API Anthropic invalide (401).');
-      if (res.status === 429) throw new Error('Limite de débit atteinte (429) — réessayez dans un instant.');
-      if (!res.ok) return res.json().catch(function () { return null; }).then(function (j) {
-        throw new Error('Erreur de traduction (' + res.status + ')' + (j && j.error ? ' — ' + j.error.message : '') + '.');
-      });
+      if (res.status === 401 || res.status === 403) throw new Error('Clé Gemini invalide.');
+      if (res.status === 429) throw new Error('Limite Gemini atteinte.');
+      if (!res.ok) throw new Error('Erreur Gemini (' + res.status + ').');
       return res.json();
     }).then(function (data) {
-      var block = (data.content || []).filter(function (b) { return b.type === 'tool_use'; })[0];
-      if (!block) throw new Error('Réponse inattendue du modèle.');
-      return block.input;
+      if (!data || !data.output_text) throw new Error('Réponse Gemini inattendue.');
+      return JSON.parse(data.output_text);
     });
+  }
+
+  // MyMemory: no key, no signup, works directly from the browser. Only
+  // translates one language pair per request, so fire one per target and
+  // combine. Lower/variable quality, no way to instruct it to preserve
+  // proper nouns or technical terms — always available as a free fallback.
+  function callMyMemoryTranslate(sourceLang, sourceText, targetLangs) {
+    return Promise.all(targetLangs.map(function (code) {
+      var url = MYMEMORY_API + '?q=' + encodeURIComponent(sourceText) + '&langpair=' + sourceLang + '|' + code;
+      return fetch(url).then(function (res) {
+        if (!res.ok) throw new Error('MyMemory erreur (' + res.status + ').');
+        return res.json();
+      }).then(function (data) {
+        var text = data && data.responseData && data.responseData.translatedText;
+        if (!text) throw new Error('MyMemory : réponse vide.');
+        return [code, text];
+      });
+    })).then(function (pairs) {
+      var out = {};
+      pairs.forEach(function (p) { out[p[0]] = p[1]; });
+      return out;
+    });
+  }
+
+  // Try Gemini first if a key is set; fall back to MyMemory on any failure
+  // (missing/invalid key, quota, or a CORS rejection from the browser).
+  function translateViaBestAvailable(sourceLang, sourceText, targetLangs) {
+    if (state.geminiKey) {
+      return callGeminiTranslate(sourceLang, sourceText, targetLangs)
+        .then(function (result) { return { result: result, provider: 'Gemini' }; })
+        .catch(function () {
+          return callMyMemoryTranslate(sourceLang, sourceText, targetLangs)
+            .then(function (result) { return { result: result, provider: 'MyMemory (secours, Gemini indisponible)' }; });
+        });
+    }
+    return callMyMemoryTranslate(sourceLang, sourceText, targetLangs)
+      .then(function (result) { return { result: result, provider: 'MyMemory' }; });
   }
 
   function translateGroup(group) {
@@ -343,14 +363,14 @@
 
     btn.disabled = true;
     status.textContent = 'Traduction en cours…';
-    callClaudeTranslate(sourceCode, inputs[sourceCode].value, targets)
-      .then(function (result) {
+    translateViaBestAvailable(sourceCode, inputs[sourceCode].value, targets)
+      .then(function (out) {
         targets.forEach(function (code) {
-          if (result[code] && !inputs[code].value.trim()) inputs[code].value = result[code];
+          if (out.result[code] && !inputs[code].value.trim()) inputs[code].value = out.result[code];
         });
-        status.textContent = 'Traduit depuis ' + LANG_NAMES[sourceCode] + '.';
+        status.textContent = 'Traduit via ' + out.provider + ' depuis ' + LANG_NAMES[sourceCode] + '.';
       })
-      .catch(function (err) { status.textContent = err.message || 'Échec de la traduction.'; })
+      .catch(function (err) { status.textContent = (err && err.message) || 'Échec de la traduction (tous les services ont échoué).'; })
       .then(function () { btn.disabled = false; });
   }
 
@@ -669,14 +689,15 @@
       setStatus('info', 'Token restauré — testez la connexion pour continuer.');
     }
 
-    // AI translation key: no "test connection" step, just persist as typed.
-    var aiInput = byId('ai-key-input');
-    var savedAiKey = sessionStorage.getItem('ai_api_key');
-    if (savedAiKey) { aiInput.value = savedAiKey; state.aiKey = savedAiKey; }
-    aiInput.addEventListener('input', function () {
-      state.aiKey = aiInput.value.trim();
-      if (state.aiKey) sessionStorage.setItem('ai_api_key', state.aiKey);
-      else sessionStorage.removeItem('ai_api_key');
+    // Gemini key: optional, no "test connection" step, just persist as typed.
+    // The Traduire button works without it (falls back to MyMemory).
+    var geminiInput = byId('ai-key-input');
+    var savedGeminiKey = sessionStorage.getItem('gemini_api_key');
+    if (savedGeminiKey) { geminiInput.value = savedGeminiKey; state.geminiKey = savedGeminiKey; }
+    geminiInput.addEventListener('input', function () {
+      state.geminiKey = geminiInput.value.trim();
+      if (state.geminiKey) sessionStorage.setItem('gemini_api_key', state.geminiKey);
+      else sessionStorage.removeItem('gemini_api_key');
     });
   }
 

@@ -78,18 +78,26 @@ modifications**.
 
 Every 4-language field in the editor (experience, skills, project text,
 tech pills) has a **Traduire** button. Click it after typing text in any one
-language — it detects which field you filled in and calls Claude (Anthropic)
-to translate into whichever of the other three are still empty, preserving
-proper nouns and technical terms (SUMO, ArcGIS, Kotlin, etc.). It never
-overwrites a field that already has text; clear a field first if you want to
-regenerate it.
+language — it detects which field you filled in and translates into
+whichever of the other three are still empty. It never overwrites a field
+that already has text; clear a field first if you want to regenerate it.
 
-This requires pasting an **Anthropic API key** into the second field at the
-top of `admin.html` (get one at `console.anthropic.com` → API Keys). Same
-security model as the GitHub token: held only in `sessionStorage`, sent only
-to `api.anthropic.com`, never written to the repo. It is optional — without
-it, everything else in the editor works normally and only the Traduire
-button shows an error when clicked.
+**Works with zero configuration**, via [MyMemory](https://mymemory.translated.net/)
+— free, no signup, no key. Quality is variable and it has no way to be told
+to leave proper nouns or technical terms untranslated, so double-check the
+result.
+
+For better quality (preserves proper nouns/technical terms like SUMO,
+ArcGIS, Kotlin), optionally paste a free **Gemini API key** (Google AI
+Studio, `aistudio.google.com` → Get API key — no credit card) into the
+second field at the top of `admin.html`. Same security model as the GitHub
+token: held only in `sessionStorage`, sent only to
+`generativelanguage.googleapis.com`, never written to the repo. If the
+Gemini call fails for any reason — including the real possibility that
+Google's API rejects direct browser requests, since their docs warn against
+client-side keys and don't confirm CORS support the way Anthropic's does —
+the button automatically falls back to MyMemory; the status message under
+each field says which service actually produced the result.
 
 ## Analytics hook
 
