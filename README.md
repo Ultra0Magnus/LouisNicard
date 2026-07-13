@@ -41,9 +41,11 @@ sections remain hardcoded in each HTML file and are not part of the JSON.
 projects, filling all four languages side by side, then publish directly to
 the live site.
 
-It commits straight to the `main` branch through the GitHub REST Contents API,
-so a published change appears on the live site (GitHub Pages) within about a
-minute.
+It commits straight to the `dev` branch through the GitHub REST Contents API
+— **`dev` is the branch GitHub Pages actually deploys** (check Settings →
+Pages if this ever changes), so a published change appears on the live site
+within about a minute. The target branch can be overridden for testing via
+a `?branch=xxx` URL parameter on `admin.html`; it defaults to `dev`.
 
 ### Authentication
 
@@ -68,8 +70,9 @@ closed. It is sent only in the `Authorization` header of requests to
 `admin.html` does not need to be hidden. The GitHub Contents API enforces real
 repository permissions server-side: a visitor who opens `admin.html` cannot
 write anything unless they supply a token with push access to this specific
-private repo. Publishing goes directly to `main` with no review step, so
-double-check entries before clicking **Publier les modifications**.
+private repo. Publishing goes directly to `dev` (the live branch) with no
+review step, so double-check entries before clicking **Publier les
+modifications**.
 
 ## Analytics hook
 

@@ -4,7 +4,7 @@
   // ─── Config ──────────────────────────────────────────────────
   var OWNER = 'Ultra0Magnus';
   var REPO = 'LouisNicard';
-  var BRANCH = new URLSearchParams(location.search).get('branch') || 'main';
+  var BRANCH = new URLSearchParams(location.search).get('branch') || 'dev';
   var FILE_PATH = 'data/portfolio.json';
   var API = 'https://api.github.com';
   var LANGS = [['en', 'EN'], ['fr', 'FR'], ['nb', 'NB'], ['sv', 'SV']];
