@@ -74,6 +74,23 @@ private repo. Publishing goes directly to `dev` (the live branch) with no
 review step, so double-check entries before clicking **Publier les
 modifications**.
 
+### Auto-translation
+
+Every 4-language field in the editor (experience, skills, project text,
+tech pills) has a **Traduire** button. Click it after typing text in any one
+language — it detects which field you filled in and calls Claude (Anthropic)
+to translate into whichever of the other three are still empty, preserving
+proper nouns and technical terms (SUMO, ArcGIS, Kotlin, etc.). It never
+overwrites a field that already has text; clear a field first if you want to
+regenerate it.
+
+This requires pasting an **Anthropic API key** into the second field at the
+top of `admin.html` (get one at `console.anthropic.com` → API Keys). Same
+security model as the GitHub token: held only in `sessionStorage`, sent only
+to `api.anthropic.com`, never written to the repo. It is optional — without
+it, everything else in the editor works normally and only the Traduire
+button shows an error when clicked.
+
 ## Analytics hook
 
 Pages include a lightweight tracking hook via `assets/site.js`.

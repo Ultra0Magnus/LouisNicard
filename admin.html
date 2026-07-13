@@ -40,6 +40,23 @@
             </details>
         </div>
 
+        <!-- ── AI translation key bar ────────────────── -->
+        <div class="token-bar">
+            <label for="ai-key-input">Clé API Anthropic (Claude) — optionnelle, pour le bouton « Traduire »</label>
+            <div class="token-row">
+                <input type="password" id="ai-key-input" placeholder="sk-ant-..." autocomplete="off" spellcheck="false">
+            </div>
+
+            <details class="pat-help">
+                <summary>Comment obtenir cette clé ?</summary>
+                <ol>
+                    <li>Ouvrez <code>console.anthropic.com</code> → API Keys → Create Key</li>
+                    <li>Copiez-la et collez-la ci-dessus (stockée uniquement dans cet onglet, jamais enregistrée).</li>
+                    <li>Sans clé, tout le reste de l'éditeur fonctionne normalement — seul le bouton « Traduire » reste inactif.</li>
+                </ol>
+            </details>
+        </div>
+
         <!-- ── Editor ────────────────────────────────── -->
         <div id="editor" class="locked">
             <div class="tabs" role="tablist">

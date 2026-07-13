@@ -134,6 +134,10 @@
 .field-group { margin-bottom: 1.1rem; }
 .field-group > label.field-label { display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 0.4rem; color: var(--text); }
 
+.lang-group-head { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
+.lang-group-head .field-label { margin-bottom: 0; }
+.translate-status { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; min-height: 1em; }
+
 .lang-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
 .lang-cell label { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.2rem; }
 .lang-cell input, .lang-cell textarea, .field-group input.plain, .field-group select {

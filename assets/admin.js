@@ -8,10 +8,17 @@
   var FILE_PATH = 'data/portfolio.json';
   var API = 'https://api.github.com';
   var LANGS = [['en', 'EN'], ['fr', 'FR'], ['nb', 'NB'], ['sv', 'SV']];
+  var LANG_NAMES = { en: 'English', fr: 'French', nb: 'Norwegian Bokmål', sv: 'Swedish' };
+
+  // ─── AI translation config ────────────────────────────────────
+  var AI_API = 'https://api.anthropic.com/v1/messages';
+  var AI_MODEL = 'claude-haiku-4-5-20251001';
+  var AI_VERSION = '2023-06-01';
 
   // ─── State ───────────────────────────────────────────────────
   var state = {
     token: '',
+    aiKey: '',
     connected: false,
     data: null,          // working copy (mutated by CRUD)
     loadedSha: null,     // sha of file when last loaded/published
@@ -251,12 +258,114 @@
     });
   }
 
+  // ─── AI translation ────────────────────────────────────────────
+  // Calls Claude directly from the browser using the personal API key pasted
+  // into ai-key-input. Only fills fields that are currently empty; never
+  // overwrites text the admin already typed or edited.
+  function callClaudeTranslate(sourceLang, sourceText, targetLangs) {
+    if (!state.aiKey) {
+      return Promise.reject(new Error('Collez une clé API Anthropic dans le champ en haut de page.'));
+    }
+    var schema = { type: 'object', properties: {}, required: [] };
+    targetLangs.forEach(function (code) {
+      schema.properties[code] = { type: 'string' };
+      schema.required.push(code);
+    });
+    var targetNames = targetLangs.map(function (c) { return LANG_NAMES[c]; }).join(', ');
+    var body = {
+      model: AI_MODEL,
+      max_tokens: 1024,
+      system: 'You are a precise translator for a personal portfolio/CV website (English, French, ' +
+        'Norwegian Bokmål, Swedish). Preserve proper nouns, brand/product names, and technical ' +
+        'acronyms exactly as given (e.g. SUMO, ArcGIS, VBA, PowerQuery, Kotlin, Jetpack Compose, ' +
+        'Media3, NewPipeExtractor, ESTP, LRCLIB, TOEIC). Match a professional CV/resume tone. ' +
+        'Respond only by calling the provided tool.',
+      messages: [{
+        role: 'user',
+        content: 'Translate the following ' + LANG_NAMES[sourceLang] + ' text into ' + targetNames +
+          '. Text:\n\n' + sourceText
+      }],
+      tools: [{
+        name: 'provide_translations',
+        description: 'Return the translated text for each requested target language.',
+        input_schema: schema
+      }],
+      tool_choice: { type: 'tool', name: 'provide_translations' }
+    };
+
+    return fetch(AI_API, {
+      method: 'POST',
+      headers: {
+        'x-api-key': state.aiKey,
+        'anthropic-version': AI_VERSION,
+        'content-type': 'application/json',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      if (res.status === 401) throw new Error('Clé API Anthropic invalide (401).');
+      if (res.status === 429) throw new Error('Limite de débit atteinte (429) — réessayez dans un instant.');
+      if (!res.ok) return res.json().catch(function () { return null; }).then(function (j) {
+        throw new Error('Erreur de traduction (' + res.status + ')' + (j && j.error ? ' — ' + j.error.message : '') + '.');
+      });
+      return res.json();
+    }).then(function (data) {
+      var block = (data.content || []).filter(function (b) { return b.type === 'tool_use'; })[0];
+      if (!block) throw new Error('Réponse inattendue du modèle.');
+      return block.input;
+    });
+  }
+
+  function translateGroup(group) {
+    var btn = group._translateBtn;
+    var status = group._translateStatus;
+    var inputs = {};
+    group.querySelectorAll('[data-lang]').forEach(function (inp) {
+      inputs[inp.getAttribute('data-lang')] = inp;
+    });
+
+    var sourceCode = null;
+    for (var i = 0; i < LANGS.length; i++) {
+      var code = LANGS[i][0];
+      if (inputs[code].value.trim()) { sourceCode = code; break; }
+    }
+    if (!sourceCode) {
+      status.textContent = 'Remplissez au moins une langue avant de traduire.';
+      return;
+    }
+    var targets = LANGS.map(function (l) { return l[0]; }).filter(function (code) {
+      return code !== sourceCode && !inputs[code].value.trim();
+    });
+    if (!targets.length) {
+      status.textContent = 'Les autres langues sont déjà remplies.';
+      return;
+    }
+
+    btn.disabled = true;
+    status.textContent = 'Traduction en cours…';
+    callClaudeTranslate(sourceCode, inputs[sourceCode].value, targets)
+      .then(function (result) {
+        targets.forEach(function (code) {
+          if (result[code] && !inputs[code].value.trim()) inputs[code].value = result[code];
+        });
+        status.textContent = 'Traduit depuis ' + LANG_NAMES[sourceCode] + '.';
+      })
+      .catch(function (err) { status.textContent = err.message || 'Échec de la traduction.'; })
+      .then(function () { btn.disabled = false; });
+  }
+
   // ─── Reusable 4-language field group ─────────────────────────
   // multiline: true → textareas. Returns wrapper; read with readLangGroup.
   function buildLangGroup(labelText, values, multiline) {
     values = values || emptyLang();
     var group = el('div', 'field-group');
-    group.appendChild(el('label', 'field-label', labelText));
+    var head = el('div', 'lang-group-head');
+    head.appendChild(el('label', 'field-label', labelText));
+    var translateBtn = el('button', 'admin-btn secondary small', 'Traduire');
+    translateBtn.type = 'button';
+    translateBtn.title = 'Remplit les langues vides à partir de la première langue déjà remplie.';
+    head.appendChild(translateBtn);
+    group.appendChild(head);
     var grid = el('div', 'lang-grid');
     LANGS.forEach(function (l) {
       var code = l[0];
@@ -270,6 +379,11 @@
       grid.appendChild(cell);
     });
     group.appendChild(grid);
+    var status = el('div', 'translate-status');
+    group.appendChild(status);
+    group._translateBtn = translateBtn;
+    group._translateStatus = status;
+    translateBtn.addEventListener('click', function () { translateGroup(group); });
     return group;
   }
   function readLangGroup(group) {
@@ -554,6 +668,16 @@
       byId('pat-input').value = saved;
       setStatus('info', 'Token restauré — testez la connexion pour continuer.');
     }
+
+    // AI translation key: no "test connection" step, just persist as typed.
+    var aiInput = byId('ai-key-input');
+    var savedAiKey = sessionStorage.getItem('ai_api_key');
+    if (savedAiKey) { aiInput.value = savedAiKey; state.aiKey = savedAiKey; }
+    aiInput.addEventListener('input', function () {
+      state.aiKey = aiInput.value.trim();
+      if (state.aiKey) sessionStorage.setItem('ai_api_key', state.aiKey);
+      else sessionStorage.removeItem('ai_api_key');
+    });
   }
 
   init();
