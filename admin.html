@@ -70,6 +70,7 @@
                 <button class="tab-btn" data-tab="education" role="tab">Formation</button>
                 <button class="tab-btn" data-tab="skills" role="tab">Compétences</button>
                 <button class="tab-btn" data-tab="projects" role="tab">Projets</button>
+                <button class="tab-btn" data-tab="seo" role="tab">SEO</button>
             </div>
 
             <section class="tab-panel active" data-tab-panel="site">
@@ -125,6 +126,15 @@
                     <button class="admin-btn" data-add="projects">+ Ajouter un projet</button>
                 </div>
                 <div id="list-projects"></div>
+            </section>
+
+            <section class="tab-panel" data-tab-panel="seo">
+                <p style="color:var(--muted);font-size:0.82rem;margin-bottom:0.75rem;">
+                    Titre, description et aperçu réseaux sociaux (og:*) de chaque page. Ces balises sont
+                    réécrites directement dans le HTML de la page au moment de la publication — c'est ce
+                    que voient Google et les aperçus de liens (Facebook, LinkedIn, etc.).
+                </p>
+                <div id="seo-fields"></div>
             </section>
         </div>
 

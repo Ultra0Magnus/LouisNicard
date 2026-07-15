@@ -44,8 +44,9 @@ keyed by language code (`en`, `fr`, `nb`, `sv`) matching the page's
   description, CTA button labels), `contact` (intro text, email, phone,
   LinkedIn URL, and their accessibility labels — note email/phone/LinkedIn
   values themselves are plain strings, not translated; only the
-  `aria-label`s are), and `footerLinks` (the reorderable list of footer
-  links/downloads).
+  `aria-label`s are), `footerLinks` (the reorderable list of footer
+  links/downloads), `projectPages` (English-only text for `research.html`/
+  `methodology_en.html`), and `seo` (see below).
 
 If `data/site.json` fails to load, the hardcoded text already in each HTML
 file (identical to the JSON's English defaults) stays visible instead of
@@ -120,6 +121,29 @@ Google's API rejects direct browser requests, since their docs warn against
 client-side keys and don't confirm CORS support the way Anthropic's does —
 the button automatically falls back to MyMemory; the status message under
 each field says which service actually produced the result.
+
+### SEO tags
+
+Each page's `<title>`, meta description, and `og:title`/`og:description`/
+`og:image` (homepages only) are editable from the **SEO** tab. Unlike every
+other field in the admin, these are **not** rendered by `assets/render.js` at
+page load — a crawler or a social-media link preview never runs JavaScript,
+so injecting them client-side would make them invisible to exactly the
+audience they're for. Instead, `data/site.json`'s `seo` object is the source
+of truth, and publishing an SEO edit rewrites the real tag directly inside
+the target HTML file (via GitHub Contents API) between a pair of sentinel
+comments already present in each `<head>`, e.g.:
+
+```html
+<!-- SEO:title -->
+<title>Louis Nicard | Transport &amp; Civil Engineer</title>
+<!-- /SEO:title -->
+```
+
+Publishing therefore commits `data/site.json` *and* every HTML page whose
+SEO you touched, independently. `canonical`, `hreflang` alternates,
+`og:type`, `og:url`, `twitter:card`, and the JSON-LD block are structural
+(derived from the filename/page) and stay hardcoded — out of scope here.
 
 ## Analytics hook
 

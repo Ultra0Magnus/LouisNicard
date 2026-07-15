@@ -7,6 +7,15 @@
   var BRANCH = new URLSearchParams(location.search).get('branch') || 'dev';
   var FILE_PATH = 'data/portfolio.json';
   var SITE_FILE_PATH = 'data/site.json';
+  // pageKey -> [file path, has an og:image sentinel]
+  var SEO_PAGES = {
+    index: ['index.html', true],
+    index_fr: ['index_fr.html', true],
+    index_no: ['index_no.html', true],
+    index_sv: ['index_sv.html', true],
+    research: ['research.html', false],
+    methodology: ['methodology_en.html', false]
+  };
   var API = 'https://api.github.com';
   var LANGS = [['en', 'EN'], ['fr', 'FR'], ['nb', 'NB'], ['sv', 'SV']];
   var LANG_NAMES = { en: 'English', fr: 'French', nb: 'Norwegian Bokmål', sv: 'Swedish' };
@@ -28,7 +37,8 @@
     loadedShaPortfolio: null,
     loadedShaSite: null,
     dirtyPortfolio: false,
-    dirtySite: false
+    dirtySite: false,
+    dirtySeo: {}          // pageKey -> true if that page's HTML needs republishing
   };
 
   // ─── Tiny DOM helpers ────────────────────────────────────────
@@ -55,6 +65,27 @@
     if (!v) return v;
     if (/^[a-z][a-z0-9+.-]*:/i.test(v) || v.indexOf('//') === 0) return v;
     return 'https://' + v;
+  }
+
+  // ─── SEO tag rewriting (publish-time, not render-time) ────────
+  // The JSON stores plain text; HTML entities are only produced here, right
+  // before writing a tag, so the data itself never carries pre-escaped markup.
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Swaps the HTML between "<!-- SEO:key -->" and "<!-- /SEO:key -->" for
+  // newTagHtml. These sentinels bracket the tag (comments can't live inside
+  // <title> or an attribute value), so this is a simple string replace, not
+  // a full HTML parse.
+  function replaceSentinel(html, key, newTagHtml) {
+    var re = new RegExp('(<!-- SEO:' + key + ' -->)[\\s\\S]*?(<!-- /SEO:' + key + ' -->)');
+    if (!re.test(html)) return html;
+    return html.replace(re, '$1\n    ' + newTagHtml + '\n    $2');
   }
 
   // ─── UTF-8 base64 (GitHub Contents API wants base64) ─────────
@@ -212,10 +243,12 @@
     if (state.site) {
       state.site.footerLinks = state.site.footerLinks || [];
       state.site.projectPages = state.site.projectPages || { research: {}, methodology: {} };
+      state.site.seo = state.site.seo || {};
       renderProfileForm();
       renderContactForm();
       renderFooterLinksList();
       renderProjectPagesForm();
+      renderSeoForm();
     }
   }
 
@@ -433,6 +466,41 @@
       var field = plainField(row[0], row[2][row[1]]);
       bindPlainFieldLive(field, row[2], row[1]);
       host.appendChild(field);
+    });
+  }
+
+  // Editing an SEO field dirties both the JSON (site.json, source of truth)
+  // and that one page's HTML (where the tags actually need rewriting).
+  function bindSeoFieldLive(field, pageKey, target, key) {
+    field._input.addEventListener('input', function () {
+      target[key] = field._input.value;
+      state.dirtySeo[pageKey] = true;
+      markDirty('site');
+    });
+  }
+
+  function renderSeoForm() {
+    var host = byId('seo-fields');
+    clear(host);
+    Object.keys(SEO_PAGES).forEach(function (pageKey) {
+      var hasOgImage = SEO_PAGES[pageKey][1];
+      var seo = state.site.seo[pageKey] = state.site.seo[pageKey] || {};
+
+      host.appendChild(el('h3', 'subsection-title', SEO_PAGES[pageKey][0]));
+
+      var rows = [
+        ['Titre (<title>)', 'title'],
+        ['Description', 'description'],
+        ['Titre og: (aperçu réseaux sociaux)', 'ogTitle'],
+        ['Description og:', 'ogDescription']
+      ];
+      if (hasOgImage) rows.push(['Image og: (URL complète)', 'ogImage']);
+
+      rows.forEach(function (row) {
+        var field = plainField(row[0], seo[row[1]]);
+        bindSeoFieldLive(field, pageKey, seo, row[1]);
+        host.appendChild(field);
+      });
     });
   }
 
@@ -862,8 +930,47 @@
       });
   }
 
+  // Rewrites one page's SEO sentinel blocks from state.site.seo[pageKey] and
+  // republishes that HTML file. Independent sha/conflict check, same as
+  // publishOne, but operating on HTML text instead of a JSON blob.
+  function publishSeoForPage(pageKey, path, hasOgImage) {
+    return gh('/repos/' + OWNER + '/' + REPO + '/contents/' + path + '?ref=' + BRANCH)
+      .then(function (res) {
+        if (!res.ok) throw new Error('Lecture de ' + path + ' impossible (' + res.status + ').');
+        return res.json();
+      })
+      .then(function (file) {
+        var html = decodeBase64(file.content);
+        var seo = state.site.seo[pageKey] || {};
+        html = replaceSentinel(html, 'title', '<title>' + escapeHtml(seo.title) + '</title>');
+        html = replaceSentinel(html, 'description', '<meta name="description" content="' + escapeHtml(seo.description) + '">');
+        html = replaceSentinel(html, 'og-title', '<meta property="og:title" content="' + escapeHtml(seo.ogTitle) + '">');
+        html = replaceSentinel(html, 'og-description', '<meta property="og:description" content="' + escapeHtml(seo.ogDescription) + '">');
+        if (hasOgImage) {
+          html = replaceSentinel(html, 'og-image', '<meta property="og:image" content="' + escapeHtml(seo.ogImage) + '">');
+        }
+        var content = encodeBase64(html);
+        return gh('/repos/' + OWNER + '/' + REPO + '/contents/' + path, {
+          method: 'PUT',
+          body: { message: 'Update SEO tags via admin UI', content: content, sha: file.sha, branch: BRANCH }
+        });
+      })
+      .then(function (res) {
+        if (res.status === 409 || res.status === 422) throw { conflict: true, path: path };
+        if (!res.ok) throw new Error('Échec de la publication de ' + path + ' (' + res.status + ').');
+        return res.json();
+      })
+      .then(function () {
+        state.dirtySeo[pageKey] = false;
+      });
+  }
+
+  function anySeoDirty() {
+    return Object.keys(state.dirtySeo).some(function (k) { return state.dirtySeo[k]; });
+  }
+
   function publish() {
-    if (!state.dirtyPortfolio && !state.dirtySite) return;
+    if (!state.dirtyPortfolio && !state.dirtySite && !anySeoDirty()) return;
     var btn = byId('publish-btn');
     btn.disabled = true;
     setStatus('info', 'Publication…');
@@ -875,6 +982,11 @@
     if (state.dirtySite) {
       tasks.push(publishOne(SITE_FILE_PATH, 'dirtySite', 'loadedShaSite', state.site, 'Update site content via admin UI'));
     }
+    Object.keys(state.dirtySeo).forEach(function (pageKey) {
+      if (!state.dirtySeo[pageKey]) return;
+      var page = SEO_PAGES[pageKey];
+      tasks.push(publishSeoForPage(pageKey, page[0], page[1]));
+    });
 
     Promise.all(tasks)
       .then(function () {
@@ -888,7 +1000,7 @@
           setStatus('err', (err && err.message) || 'Erreur de publication.');
         }
       })
-      .then(function () { updateDirty(); btn.disabled = !(state.dirtyPortfolio || state.dirtySite); });
+      .then(function () { updateDirty(); btn.disabled = !(state.dirtyPortfolio || state.dirtySite || anySeoDirty()); });
   }
 
   // ─── Conflict actions ────────────────────────────────────────

@@ -133,5 +133,47 @@
       "mapLoadButtonText": "Load map",
       "downloadLinkText": "Download PDF report"
     }
+  },
+  "seo": {
+    "index": {
+      "title": "Louis Nicard | Transport & Civil Engineer",
+      "description": "Portfolio of Louis Nicard, Transport and Civil Engineer. Discover professional experience, engineering projects, education, and contact details.",
+      "ogTitle": "Louis Nicard | Transport & Civil Engineer",
+      "ogDescription": "Professional portfolio with work experience, projects, and contact information.",
+      "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
+    },
+    "index_fr": {
+      "title": "Louis Nicard | Ingénieur Transport & Génie Civil",
+      "description": "Portfolio de Louis Nicard, ingénieur transport et génie civil. Découvrez son parcours, ses projets, sa formation et ses coordonnées.",
+      "ogTitle": "Louis Nicard | Ingénieur Transport & Génie Civil",
+      "ogDescription": "Portfolio professionnel : expérience, projets, formation et contact.",
+      "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
+    },
+    "index_no": {
+      "title": "Louis Nicard | Transport- og sivilingeniør",
+      "description": "Portfolio til Louis Nicard, transport- og sivilingeniør. Utforsk profesjonell erfaring, ingeniørprosjekter, utdanning og kontaktinformasjon.",
+      "ogTitle": "Louis Nicard | Transport- og sivilingeniør",
+      "ogDescription": "Profesjonelt portfolio med arbeidserfaring, prosjekter og kontaktinformasjon.",
+      "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
+    },
+    "index_sv": {
+      "title": "Louis Nicard | Transport- och byggnadsingenjör",
+      "description": "Portfolio för Louis Nicard, transport- och byggnadsingenjör. Utforska yrkeserfarenhet, ingenjörsprojekt, utbildning och kontaktuppgifter.",
+      "ogTitle": "Louis Nicard | Transport- och byggnadsingenjör",
+      "ogDescription": "Professionellt portfolio med arbetslivserfarenhet, projekt och kontaktuppgifter.",
+      "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
+    },
+    "research": {
+      "title": "Impact of CAVs | Research Project Details",
+      "description": "Research details and report viewer for the CAV impact case study on Paris's ring road.",
+      "ogTitle": "Impact of CAVs | Research Project",
+      "ogDescription": "Read the project report about CAV penetration rates and their effects on Paris's ring road."
+    },
+    "methodology": {
+      "title": "Bangladesh Solar Highway Project | Report & Map",
+      "description": "Project page with the Bangladesh highway solar report and interactive ArcGIS map.",
+      "ogTitle": "Bangladesh Solar Highway Project",
+      "ogDescription": "Explore the project report and interactive map for the highway right-of-way solar feasibility study."
+    }
   }
 }
