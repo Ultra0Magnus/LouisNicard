@@ -43,6 +43,20 @@
     });
   }
 
+  function renderEducation(list, container) {
+    container.textContent = '';
+    (list || []).forEach(function (entry) {
+      var row = el('div', 'edu-entry');
+      row.appendChild(el('div', 'edu-dot'));
+      var text = el('div');
+      var school = (entry.institution || '') + ', ' + t(entry.country);
+      text.appendChild(el('p', 'font-bold text-gray-900', school));
+      text.appendChild(el('p', 'text-sm text-gray-500', t(entry.dateRange) + '  ·  ' + t(entry.degree)));
+      row.appendChild(text);
+      container.appendChild(row);
+    });
+  }
+
   function renderSkills(skills, softwareContainer, languagesContainer) {
     if (softwareContainer) {
       softwareContainer.textContent = '';
@@ -107,6 +121,9 @@
   function render(data) {
     var experienceList = document.getElementById('experience-list');
     if (experienceList) renderExperience(data.experience, experienceList);
+
+    var educationList = document.getElementById('education-list');
+    if (educationList) renderEducation(data.education, educationList);
 
     renderSkills(
       data.skills,

@@ -172,7 +172,9 @@
   // ─── Render entry lists ──────────────────────────────────────
   function renderAll() {
     if (!state.data) return;
+    state.data.education = state.data.education || [];
     renderExperienceList();
+    renderEducationList();
     renderSkillList('software');
     renderSkillList('languages');
     renderProjectList();
@@ -225,6 +227,22 @@
         down: function () { move(arr, i, 1); renderExperienceList(); },
         edit: function () { openExperienceForm(entry); },
         del: function () { if (removeAt(arr, i, entry.org)) renderExperienceList(); }
+      });
+      host.appendChild(row);
+    });
+  }
+
+  function renderEducationList() {
+    var host = byId('list-education');
+    clear(host);
+    var arr = state.data.education;
+    arr.forEach(function (entry, i) {
+      var sub = (entry.degree && entry.degree.en) + ' · ' + (entry.dateRange && entry.dateRange.en);
+      var row = entryRow(entry.institution || '(sans nom)', sub, {
+        up: function () { move(arr, i, -1); renderEducationList(); },
+        down: function () { move(arr, i, 1); renderEducationList(); },
+        edit: function () { openEducationForm(entry); },
+        del: function () { if (removeAt(arr, i, entry.institution)) renderEducationList(); }
       });
       host.appendChild(row);
     });
@@ -462,6 +480,27 @@
     });
   }
 
+  // ─── Education form ──────────────────────────────────────────
+  function openEducationForm(existing) {
+    var isNew = !existing;
+    var e = existing || { id: uuid(), institution: '', country: emptyLang(), dateRange: emptyLang(), degree: emptyLang() };
+    openModal(isNew ? 'Nouvelle formation' : 'Modifier la formation', function (form) {
+      var institution = plainField('Établissement (non traduit)', e.institution);
+      var country = buildLangGroup('Pays', e.country, false);
+      var date = buildLangGroup('Période', e.dateRange, false);
+      var degree = buildLangGroup('Diplôme', e.degree, false);
+      form._institution = institution; form._country = country; form._date = date; form._degree = degree;
+      [institution, country, date, degree].forEach(function (g) { form.appendChild(g); });
+    }, function (form) {
+      e.institution = form._institution._input.value;
+      e.country = readLangGroup(form._country);
+      e.dateRange = readLangGroup(form._date);
+      e.degree = readLangGroup(form._degree);
+      if (isNew) state.data.education.push(e);
+      markDirty(); renderEducationList();
+    });
+  }
+
   // ─── Skill form ──────────────────────────────────────────────
   function openSkillForm(kind, existing) {
     var isNew = !existing;
@@ -670,6 +709,7 @@
       btn.addEventListener('click', function () {
         var target = btn.getAttribute('data-add');
         if (target === 'experience') openExperienceForm(null);
+        else if (target === 'education') openEducationForm(null);
         else if (target === 'skills-software') openSkillForm('software', null);
         else if (target === 'skills-languages') openSkillForm('languages', null);
         else if (target === 'projects') openProjectForm(null);

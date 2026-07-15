@@ -10,7 +10,7 @@ Static multilingual (EN/FR/NB/SV) portfolio website built with HTML + Tailwind C
 - `index_sv.html`: Swedish homepage
 - `research.html`: CAV research project page
 - `methodology_en.html`: Bangladesh project page
-- `data/portfolio.json`: Editable content (experience, skills, projects) — one multilingual data file for all languages
+- `data/portfolio.json`: Editable content (experience, education, skills, projects) — one multilingual data file for all languages
 - `assets/render.js`: Renders the data-driven sections (experience, skills, projects) on each homepage
 - `assets/styles.css`: Shared site styles
 - `assets/site.js`: Shared behavior (year, analytics events, deferred embeds)
@@ -28,18 +28,22 @@ Then open `http://localhost:8080`.
 
 ## Content model
 
-The experience timeline, skill pills, and project cards on all four homepages
-are rendered at page load by `assets/render.js` from `data/portfolio.json`.
-Each text field is an object keyed by language code (`en`, `fr`, `nb`, `sv`)
-matching the page's `<html lang="...">`. The Profile, Education, and Contact
-sections remain hardcoded in each HTML file and are not part of the JSON.
+The experience timeline, education list, skill pills, and project cards on
+all four homepages are rendered at page load by `assets/render.js` from
+`data/portfolio.json`. Each text field is an object keyed by language code
+(`en`, `fr`, `nb`, `sv`) matching the page's `<html lang="...">`. Education
+entries have an `institution` field that is a plain string like `org` on
+experience entries (a proper noun, identical across languages) plus a
+`country` field that IS translated (e.g. "UK" / "Royaume-Uni" /
+"Storbritannia" / "Storbritannien"). The Profile and Contact sections remain
+hardcoded in each HTML file and are not part of the JSON.
 
 ## Admin content editor
 
 `admin.html` is a self-contained, in-browser CRUD tool for editing
-`data/portfolio.json` — add/edit/delete/reorder experiences, skills, and
-projects, filling all four languages side by side, then publish directly to
-the live site.
+`data/portfolio.json` — add/edit/delete/reorder experiences, education,
+skills, and projects, filling all four languages side by side, then publish
+directly to the live site.
 
 It commits straight to the `dev` branch through the GitHub REST Contents API
 — **`dev` is the branch GitHub Pages actually deploys** (check Settings →
