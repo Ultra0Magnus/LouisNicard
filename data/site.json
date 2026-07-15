@@ -128,7 +128,7 @@
       "subheading": "Report and interactive map",
       "backLinkText": "← Back to Home",
       "reportDeferredText": "The report loads only when requested to improve initial performance.",
-      "reportLoadButtonText": "Load report",
+      "reportLoadButtonText": "Load report TEST",
       "mapDeferredText": "The interactive ArcGIS map is loaded on demand for better speed and resilience on slower networks.",
       "mapLoadButtonText": "Load map",
       "downloadLinkText": "Download PDF report"
