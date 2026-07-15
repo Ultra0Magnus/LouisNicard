@@ -412,17 +412,64 @@
   ],
   "education": [
     {
+      "id": "f9298e5d-bdd6-4af2-861c-6ebcb1dda20e",
+      "institution": "TEst",
+      "country": {
+        "en": "azdada",
+        "fr": "adazda",
+        "nb": "azdad",
+        "sv": "zd"
+      },
+      "dateRange": {
+        "en": "",
+        "fr": "",
+        "nb": "",
+        "sv": ""
+      },
+      "degree": {
+        "en": "azd",
+        "fr": "azd",
+        "nb": "azd",
+        "sv": "adz"
+      }
+    },
+    {
       "id": "edu-imperial",
       "institution": "Imperial College London",
-      "country": { "en": "UK", "fr": "Royaume-Uni", "nb": "Storbritannia", "sv": "Storbritannien" },
-      "dateRange": { "en": "2024 – 2025", "fr": "2024 – 2025", "nb": "2024 – 2025", "sv": "2024 – 2025" },
-      "degree": { "en": "MSc Transport", "fr": "MSc Transport", "nb": "MSc Transport", "sv": "MSc Transport" }
+      "country": {
+        "en": "UK",
+        "fr": "Royaume-Uni",
+        "nb": "Storbritannia",
+        "sv": "Storbritannien"
+      },
+      "dateRange": {
+        "en": "2024 – 2025",
+        "fr": "2024 – 2025",
+        "nb": "2024 – 2025",
+        "sv": "2024 – 2025"
+      },
+      "degree": {
+        "en": "MSc Transport",
+        "fr": "MSc Transport",
+        "nb": "MSc Transport",
+        "sv": "MSc Transport"
+      }
     },
     {
       "id": "edu-estp",
       "institution": "ESTP, Paris",
-      "country": { "en": "France", "fr": "France", "nb": "Frankrike", "sv": "Frankrike" },
-      "dateRange": { "en": "2022 – 2025", "fr": "2022 – 2025", "nb": "2022 – 2025", "sv": "2022 – 2025" },
+      "country": {
+        "en": "France",
+        "fr": "France",
+        "nb": "Frankrike",
+        "sv": "Frankrike"
+      },
+      "dateRange": {
+        "en": "2022 – 2025",
+        "fr": "2022 – 2025",
+        "nb": "2022 – 2025",
+        "sv": "2022 – 2025"
+      },
       "degree": {
         "en": "Master of Engineering in Civil Engineering",
         "fr": "Diplôme d'ingénieur en génie civil",
@@ -433,8 +480,18 @@
     {
       "id": "edu-fenelon",
       "institution": "Lycée Fénelon Sainte Marie, Paris",
-      "country": { "en": "France", "fr": "France", "nb": "Frankrike", "sv": "Frankrike" },
-      "dateRange": { "en": "2020 – 2022", "fr": "2020 – 2022", "nb": "2020 – 2022", "sv": "2020 – 2022" },
+      "country": {
+        "en": "France",
+        "fr": "France",
+        "nb": "Frankrike",
+        "sv": "Frankrike"
+      },
+      "dateRange": {
+        "en": "2020 – 2022",
+        "fr": "2020 – 2022",
+        "nb": "2020 – 2022",
+        "sv": "2020 – 2022"
+      },
       "degree": {
         "en": "Preparatory Classes MPSI – MP",
         "fr": "Classes préparatoires MPSI – MP",
