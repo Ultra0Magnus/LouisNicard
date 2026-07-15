@@ -3,6 +3,7 @@
 
   var LANG = document.documentElement.lang || 'en';
   var DATA_URL = 'data/portfolio.json';
+  var SITE_URL = 'data/site.json';
 
   // Pick the string for the current language, falling back to English then to
   // whatever is available, so a missing translation never renders as blank.
@@ -118,6 +119,62 @@
     });
   }
 
+  function setText(id, text) {
+    var node = document.getElementById(id);
+    if (node) node.textContent = text;
+  }
+
+  function renderFooterLinks(list, container) {
+    container.textContent = '';
+    (list || []).forEach(function (link) {
+      var a = el('a', null, t(link.label));
+      a.setAttribute('href', safeHref(link.href));
+      if (link.type === 'external') {
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener noreferrer');
+        a.setAttribute('data-track', 'footer_project_link');
+      } else if (link.type === 'download') {
+        a.setAttribute('download', '');
+        a.setAttribute('data-track', 'footer_download');
+      } else {
+        a.setAttribute('data-track', 'footer_project_link');
+      }
+      container.appendChild(a);
+    });
+  }
+
+  function renderSite(site) {
+    var profile = site.profile || {};
+    setText('profile-title', t(profile.title));
+    setText('profile-description', t(profile.description));
+    setText('hero-cta-primary', t(profile.ctaPrimary));
+    setText('hero-cta-secondary', t(profile.ctaSecondary));
+
+    var contact = site.contact || {};
+    setText('contact-intro', t(contact.intro));
+
+    var emailLink = document.getElementById('contact-email-link');
+    if (emailLink && contact.email) {
+      emailLink.textContent = contact.email;
+      emailLink.setAttribute('href', 'mailto:' + contact.email);
+      emailLink.setAttribute('aria-label', t(contact.emailLabel));
+    }
+    var phoneLink = document.getElementById('contact-phone-link');
+    if (phoneLink && contact.phoneDisplay) {
+      phoneLink.textContent = contact.phoneDisplay;
+      phoneLink.setAttribute('href', 'tel:' + (contact.phoneHref || contact.phoneDisplay));
+      phoneLink.setAttribute('aria-label', t(contact.phoneLabel));
+    }
+    var linkedinLink = document.getElementById('contact-linkedin-link');
+    if (linkedinLink && contact.linkedinUrl) {
+      linkedinLink.setAttribute('href', safeHref(contact.linkedinUrl));
+      linkedinLink.setAttribute('aria-label', t(contact.linkedinLabel));
+    }
+
+    var footerLinks = document.getElementById('footer-links');
+    if (footerLinks) renderFooterLinks(site.footerLinks, footerLinks);
+  }
+
   function render(data) {
     var experienceList = document.getElementById('experience-list');
     if (experienceList) renderExperience(data.experience, experienceList);
@@ -143,6 +200,17 @@
     .then(render)
     .catch(function (err) {
       // Leave containers empty; do not break other page scripts (site.js).
+      if (window.console && console.error) console.error(err);
+    });
+
+  fetch(SITE_URL, { cache: 'no-cache' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('Failed to load site data: ' + res.status);
+      return res.json();
+    })
+    .then(renderSite)
+    .catch(function (err) {
+      // Leave the hardcoded/empty elements as-is; independent of the portfolio fetch.
       if (window.console && console.error) console.error(err);
     });
 })();

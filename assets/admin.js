@@ -6,6 +6,7 @@
   var REPO = 'LouisNicard';
   var BRANCH = new URLSearchParams(location.search).get('branch') || 'dev';
   var FILE_PATH = 'data/portfolio.json';
+  var SITE_FILE_PATH = 'data/site.json';
   var API = 'https://api.github.com';
   var LANGS = [['en', 'EN'], ['fr', 'FR'], ['nb', 'NB'], ['sv', 'SV']];
   var LANG_NAMES = { en: 'English', fr: 'French', nb: 'Norwegian Bokmål', sv: 'Swedish' };
@@ -22,9 +23,12 @@
     token: '',
     geminiKey: '',
     connected: false,
-    data: null,          // working copy (mutated by CRUD)
-    loadedSha: null,     // sha of file when last loaded/published
-    dirty: false
+    data: null,             // portfolio.json working copy
+    site: null,             // site.json working copy
+    loadedShaPortfolio: null,
+    loadedShaSite: null,
+    dirtyPortfolio: false,
+    dirtySite: false
   };
 
   // ─── Tiny DOM helpers ────────────────────────────────────────
@@ -95,7 +99,7 @@
           throw new Error('Token connecté mais sans droit d’écriture — activez « Contents: Read and write ».');
         }
         sessionStorage.setItem('gh_pat', token);
-        return loadData();
+        return loadAllData();
       })
       .then(function () {
         state.connected = true;
@@ -117,6 +121,7 @@
     state.token = '';
     state.connected = false;
     state.data = null;
+    state.site = null;
     byId('pat-input').value = '';
     byId('editor').classList.add('locked');
     byId('publish-bar').hidden = true;
@@ -124,27 +129,42 @@
     setStatus('info', 'Token oublié.');
   }
 
-  // ─── Load / parse portfolio.json ─────────────────────────────
-  function loadData() {
-    return gh('/repos/' + OWNER + '/' + REPO + '/contents/' + FILE_PATH + '?ref=' + BRANCH)
+  // ─── Load / parse portfolio.json + site.json ──────────────────
+  function loadJsonFile(path) {
+    return gh('/repos/' + OWNER + '/' + REPO + '/contents/' + path + '?ref=' + BRANCH)
       .then(function (res) {
-        if (!res.ok) throw new Error('Impossible de charger ' + FILE_PATH + ' sur la branche "' + BRANCH + '" (' + res.status + ').');
+        if (!res.ok) throw new Error('Impossible de charger ' + path + ' sur la branche "' + BRANCH + '" (' + res.status + ').');
         return res.json();
       })
       .then(function (file) {
-        state.loadedSha = file.sha;
-        state.data = JSON.parse(decodeBase64(file.content));
-        state.dirty = false;
+        return { sha: file.sha, data: JSON.parse(decodeBase64(file.content)) };
+      });
+  }
+
+  function loadAllData() {
+    return Promise.all([loadJsonFile(FILE_PATH), loadJsonFile(SITE_FILE_PATH)])
+      .then(function (results) {
+        state.loadedShaPortfolio = results[0].sha;
+        state.data = results[0].data;
+        state.loadedShaSite = results[1].sha;
+        state.site = results[1].data;
+        state.dirtyPortfolio = false;
+        state.dirtySite = false;
         updateDirty();
       });
   }
 
   // ─── Dirty tracking ──────────────────────────────────────────
-  function markDirty() { state.dirty = true; updateDirty(); }
+  function markDirty(which) {
+    if (which === 'site') state.dirtySite = true;
+    else state.dirtyPortfolio = true;
+    updateDirty();
+  }
   function updateDirty() {
     var note = byId('dirty-note');
     var btn = byId('publish-btn');
-    if (state.dirty) {
+    var dirty = state.dirtyPortfolio || state.dirtySite;
+    if (dirty) {
       note.textContent = 'Modifications non publiées.';
       note.classList.add('dirty');
       btn.disabled = false;
@@ -178,6 +198,13 @@
     renderSkillList('software');
     renderSkillList('languages');
     renderProjectList();
+
+    if (state.site) {
+      state.site.footerLinks = state.site.footerLinks || [];
+      renderProfileForm();
+      renderContactForm();
+      renderFooterLinksList();
+    }
   }
 
   function entryRow(summaryMain, summarySub, handlers) {
@@ -212,6 +239,22 @@
     if (window.confirm('Supprimer « ' + label + '  » ?')) {
       arr.splice(index, 1);
       markDirty();
+      return true;
+    }
+    return false;
+  }
+
+  // Same as move/removeAt, but for lists living in state.site (dirtySite).
+  function moveSite(arr, index, delta) {
+    var j = index + delta;
+    if (j < 0 || j >= arr.length) return;
+    var tmp = arr[index]; arr[index] = arr[j]; arr[j] = tmp;
+    markDirty('site');
+  }
+  function removeAtSite(arr, index, label) {
+    if (window.confirm('Supprimer « ' + label + '  » ?')) {
+      arr.splice(index, 1);
+      markDirty('site');
       return true;
     }
     return false;
@@ -275,6 +318,123 @@
         del: function () { if (removeAt(arr, i, entry.title && entry.title.en)) renderProjectList(); }
       });
       host.appendChild(row);
+    });
+  }
+
+  // ─── Site singleton forms (Profil / Contact) ──────────────────
+  // No modal: these are one-of-a-kind fields, so inputs write straight into
+  // state.site on every keystroke instead of waiting for a Save click.
+  function bindLangGroupLive(group, target, key) {
+    group.querySelectorAll('[data-lang]').forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        target[key] = readLangGroup(group);
+        markDirty('site');
+      });
+    });
+  }
+  function bindPlainFieldLive(field, target, key) {
+    field._input.addEventListener('input', function () {
+      target[key] = field._input.value;
+      markDirty('site');
+    });
+  }
+
+  function renderProfileForm() {
+    var host = byId('profile-fields');
+    clear(host);
+    var p = state.site.profile;
+    var title = buildLangGroup('Titre d’accroche', p.title, false);
+    var desc = buildLangGroup('Paragraphe de présentation', p.description, true);
+    var ctaPrimary = buildLangGroup('Bouton principal (ex. « Contact me »)', p.ctaPrimary, false);
+    var ctaSecondary = buildLangGroup('Bouton secondaire (ex. « View projects »)', p.ctaSecondary, false);
+    bindLangGroupLive(title, p, 'title');
+    bindLangGroupLive(desc, p, 'description');
+    bindLangGroupLive(ctaPrimary, p, 'ctaPrimary');
+    bindLangGroupLive(ctaSecondary, p, 'ctaSecondary');
+    [title, desc, ctaPrimary, ctaSecondary].forEach(function (g) { host.appendChild(g); });
+  }
+
+  function renderContactForm() {
+    var host = byId('contact-fields');
+    clear(host);
+    var c = state.site.contact;
+
+    var intro = buildLangGroup('Phrase d’intro', c.intro, false);
+    bindLangGroupLive(intro, c, 'intro');
+    host.appendChild(intro);
+
+    var email = plainField('E-mail (non traduit)', c.email);
+    bindPlainFieldLive(email, c, 'email');
+    host.appendChild(email);
+    var emailLabel = buildLangGroup('Libellé accessibilité (e-mail)', c.emailLabel, false);
+    bindLangGroupLive(emailLabel, c, 'emailLabel');
+    host.appendChild(emailLabel);
+
+    var phoneDisplay = plainField('Téléphone affiché (non traduit)', c.phoneDisplay);
+    bindPlainFieldLive(phoneDisplay, c, 'phoneDisplay');
+    host.appendChild(phoneDisplay);
+    var phoneHref = plainField('Téléphone pour le lien "tel:" (chiffres uniquement, non traduit)', c.phoneHref);
+    bindPlainFieldLive(phoneHref, c, 'phoneHref');
+    host.appendChild(phoneHref);
+    var phoneLabel = buildLangGroup('Libellé accessibilité (téléphone)', c.phoneLabel, false);
+    bindLangGroupLive(phoneLabel, c, 'phoneLabel');
+    host.appendChild(phoneLabel);
+
+    var linkedin = plainField('URL LinkedIn (non traduit)', c.linkedinUrl);
+    bindPlainFieldLive(linkedin, c, 'linkedinUrl');
+    host.appendChild(linkedin);
+    var linkedinLabel = buildLangGroup('Libellé accessibilité (LinkedIn)', c.linkedinLabel, false);
+    bindLangGroupLive(linkedinLabel, c, 'linkedinLabel');
+    host.appendChild(linkedinLabel);
+  }
+
+  function renderFooterLinksList() {
+    var host = byId('list-footer-links');
+    clear(host);
+    var arr = state.site.footerLinks;
+    arr.forEach(function (entry, i) {
+      var row = entryRow(entry.label && entry.label.en, entry.type + ' · ' + entry.href, {
+        up: function () { moveSite(arr, i, -1); renderFooterLinksList(); },
+        down: function () { moveSite(arr, i, 1); renderFooterLinksList(); },
+        edit: function () { openFooterLinkForm(entry); },
+        del: function () { if (removeAtSite(arr, i, entry.label && entry.label.en)) renderFooterLinksList(); }
+      });
+      host.appendChild(row);
+    });
+  }
+
+  function openFooterLinkForm(existing) {
+    var isNew = !existing;
+    var l = existing || { id: uuid(), type: 'internal', href: '', label: emptyLang() };
+    openModal(isNew ? 'Nouveau lien de pied de page' : 'Modifier le lien', function (form) {
+      var typeGroup = el('div', 'field-group');
+      typeGroup.appendChild(el('label', 'field-label', 'Type de lien'));
+      var radioRow = el('div', 'radio-row');
+      [
+        ['internal', 'Interne (page du site)'],
+        ['external', 'Externe (nouvel onglet)'],
+        ['download', 'Téléchargement (PDF…)']
+      ].forEach(function (o) {
+        var lab = el('label');
+        var r = document.createElement('input'); r.type = 'radio'; r.name = 'footerlinktype'; r.value = o[0];
+        if (l.type === o[0]) r.checked = true;
+        lab.appendChild(r); lab.appendChild(document.createTextNode(' ' + o[1]));
+        radioRow.appendChild(lab);
+      });
+      typeGroup.appendChild(radioRow);
+      form.appendChild(typeGroup);
+
+      form._href = plainField('URL / fichier', l.href, { placeholder: 'research.html, https://… ou fichier.pdf' });
+      form.appendChild(form._href);
+      form._label = buildLangGroup('Texte affiché', l.label, false);
+      form.appendChild(form._label);
+    }, function (form) {
+      var checked = form.querySelector('input[name="footerlinktype"]:checked');
+      l.type = checked ? checked.value : 'internal';
+      l.href = form._href._input.value;
+      l.label = readLangGroup(form._label);
+      if (isNew) state.site.footerLinks.push(l);
+      markDirty('site'); renderFooterLinksList();
     });
   }
 
@@ -625,58 +785,66 @@
   }
 
   // ─── Publish ─────────────────────────────────────────────────
+  // Publishes each dirty file independently (re-fetch sha, PUT). Both run
+  // concurrently; a conflict/failure on one does not roll back the other,
+  // which keeps its own dirty flag cleared once its own PUT succeeds.
+  function publishOne(path, dirtyKey, shaKey, data, message) {
+    return gh('/repos/' + OWNER + '/' + REPO + '/contents/' + path + '?ref=' + BRANCH)
+      .then(function (res) {
+        if (!res.ok) throw new Error('Lecture du sha impossible pour ' + path + ' (' + res.status + ').');
+        return res.json();
+      })
+      .then(function (file) {
+        if (file.sha !== state[shaKey]) throw { conflict: true, path: path };
+        var content = encodeBase64(JSON.stringify(data, null, 2) + '\n');
+        return gh('/repos/' + OWNER + '/' + REPO + '/contents/' + path, {
+          method: 'PUT',
+          body: { message: message, content: content, sha: file.sha, branch: BRANCH }
+        });
+      })
+      .then(function (res) {
+        if (res.status === 409 || res.status === 422) throw { conflict: true, path: path };
+        if (!res.ok) throw new Error('Échec de la publication de ' + path + ' (' + res.status + ').');
+        return res.json();
+      })
+      .then(function (result) {
+        state[shaKey] = result.content.sha;
+        state[dirtyKey] = false;
+      });
+  }
+
   function publish() {
-    if (!state.dirty) return;
+    if (!state.dirtyPortfolio && !state.dirtySite) return;
     var btn = byId('publish-btn');
     btn.disabled = true;
     setStatus('info', 'Publication…');
 
-    // Re-fetch current sha immediately before PUT (conflict detection).
-    gh('/repos/' + OWNER + '/' + REPO + '/contents/' + FILE_PATH + '?ref=' + BRANCH)
-      .then(function (res) {
-        if (!res.ok) throw new Error('Lecture du sha impossible (' + res.status + ').');
-        return res.json();
-      })
-      .then(function (file) {
-        if (file.sha !== state.loadedSha) {
-          throw { conflict: true };
-        }
-        var content = encodeBase64(JSON.stringify(state.data, null, 2) + '\n');
-        return gh('/repos/' + OWNER + '/' + REPO + '/contents/' + FILE_PATH, {
-          method: 'PUT',
-          body: {
-            message: 'Update portfolio content via admin UI',
-            content: content,
-            sha: file.sha,
-            branch: BRANCH
-          }
-        });
-      })
-      .then(function (res) {
-        if (res.status === 409 || res.status === 422) throw { conflict: true };
-        if (!res.ok) throw new Error('Échec de la publication (' + res.status + ').');
-        return res.json();
-      })
-      .then(function (result) {
-        state.loadedSha = result.content.sha;
-        state.dirty = false;
-        updateDirty();
+    var tasks = [];
+    if (state.dirtyPortfolio) {
+      tasks.push(publishOne(FILE_PATH, 'dirtyPortfolio', 'loadedShaPortfolio', state.data, 'Update portfolio content via admin UI'));
+    }
+    if (state.dirtySite) {
+      tasks.push(publishOne(SITE_FILE_PATH, 'dirtySite', 'loadedShaSite', state.site, 'Update site content via admin UI'));
+    }
+
+    Promise.all(tasks)
+      .then(function () {
         setStatus('ok', 'Publié sur ' + BRANCH + ' — le site se met à jour sous peu.');
       })
       .catch(function (err) {
         if (err && err.conflict) {
-          setStatus('err', 'Conflit : le fichier a changé sur GitHub.');
+          setStatus('err', 'Conflit : ' + err.path + ' a changé sur GitHub.');
           byId('conflict-overlay').classList.add('show');
         } else {
           setStatus('err', (err && err.message) || 'Erreur de publication.');
         }
       })
-      .then(function () { btn.disabled = !state.dirty; });
+      .then(function () { updateDirty(); btn.disabled = !(state.dirtyPortfolio || state.dirtySite); });
   }
 
   // ─── Conflict actions ────────────────────────────────────────
   function exportLocal() {
-    var blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+    var blob = new Blob([JSON.stringify({ portfolio: state.data, site: state.site }, null, 2)], { type: 'application/json' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url; a.download = 'portfolio-local-edits.json';
@@ -686,7 +854,7 @@
   function reloadRemote() {
     byId('conflict-overlay').classList.remove('show');
     setStatus('info', 'Rechargement de la version distante…');
-    loadData().then(function () {
+    loadAllData().then(function () {
       renderAll();
       setStatus('ok', 'Version distante rechargée. Vos modifications locales ont été abandonnées.');
     }).catch(function (err) { setStatus('err', err.message); });
@@ -713,6 +881,7 @@
         else if (target === 'skills-software') openSkillForm('software', null);
         else if (target === 'skills-languages') openSkillForm('languages', null);
         else if (target === 'projects') openProjectForm(null);
+        else if (target === 'footer-links') openFooterLinkForm(null);
       });
     });
 

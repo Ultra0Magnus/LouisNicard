@@ -1,0 +1,115 @@
+{
+  "profile": {
+    "title": {
+      "en": "Graduate Transport Engineer Ready for Delivery-Focused Teams",
+      "fr": "Jeune ingénieur transport prêt à rejoindre une équipe projet",
+      "nb": "Nyutdannet sivilingeniør transport – klar for leveranseorienterte team",
+      "sv": "Nyexaminerad civilingenjör transport – redo för leveransfokuserade team"
+    },
+    "description": {
+      "en": "I recently completed an MSc in Transport at Imperial College London as part of a double-degree program with ESTP Paris. I am looking for a full-time graduate role in transport engineering, civil engineering, or energy projects.",
+      "fr": "J'ai récemment terminé un MSc en Transport à l'Imperial College London, dans le cadre d'un double diplôme avec l'ESTP Paris. Je recherche un poste à temps plein dans les domaines du transport, du génie civil ou de l'énergie.",
+      "nb": "Jeg har nylig fullført en MSc i Transport ved Imperial College London som del av et dobbelgradsprogram med ESTP Paris. Jeg søker fast stilling innen transportteknikk, anleggsteknikk eller energiprosjekter i Frankrike eller Skandinavia.",
+      "sv": "Jag har nyligen avslutat en MSc i Transport vid Imperial College London inom ramen för ett dubbelexamensprogram med ESTP Paris. Jag söker en heltidstjänst inom transportteknik, anläggning eller energiprojekt i Frankrike eller Skandinavien."
+    },
+    "ctaPrimary": {
+      "en": "Contact me",
+      "fr": "Me contacter",
+      "nb": "Kontakt meg",
+      "sv": "Kontakta mig"
+    },
+    "ctaSecondary": {
+      "en": "View projects",
+      "fr": "Voir les projets",
+      "nb": "Se prosjekter",
+      "sv": "Se projekt"
+    }
+  },
+  "contact": {
+    "intro": {
+      "en": "Feel free to reach out for graduate opportunities or collaborations.",
+      "fr": "N'hésitez pas à me contacter pour toute opportunité ou collaboration.",
+      "nb": "Ta gjerne kontakt for stillinger eller samarbeid.",
+      "sv": "Tveka inte att höra av dig för tjänster eller samarbeten."
+    },
+    "email": "louis.nicard@estp.fr",
+    "emailLabel": {
+      "en": "Send an email to Louis Nicard",
+      "fr": "Envoyer un e-mail à Louis Nicard",
+      "nb": "Send e-post til Louis Nicard",
+      "sv": "Skicka e-post till Louis Nicard"
+    },
+    "phoneDisplay": "+33 6 56 70 71 26",
+    "phoneHref": "+33656707126",
+    "phoneLabel": {
+      "en": "Call Louis Nicard",
+      "fr": "Appeler Louis Nicard",
+      "nb": "Ring Louis Nicard",
+      "sv": "Ring Louis Nicard"
+    },
+    "linkedinUrl": "https://www.linkedin.com/in/louis-n-86918b134/",
+    "linkedinLabel": {
+      "en": "Open LinkedIn profile",
+      "fr": "Ouvrir le profil LinkedIn",
+      "nb": "Åpne LinkedIn-profil",
+      "sv": "Öppna LinkedIn-profil"
+    }
+  },
+  "footerLinks": [
+    {
+      "id": "footer-research",
+      "type": "internal",
+      "href": "research.html",
+      "label": {
+        "en": "Research Project",
+        "fr": "Projet CAV",
+        "nb": "Forskningsprosjekt",
+        "sv": "Forskningsprojekt"
+      }
+    },
+    {
+      "id": "footer-bangladesh",
+      "type": "internal",
+      "href": "methodology_en.html",
+      "label": {
+        "en": "Bangladesh Project",
+        "fr": "Projet Bangladesh",
+        "nb": "Bangladesh-prosjektet",
+        "sv": "Bangladeshprojektet"
+      }
+    },
+    {
+      "id": "footer-musix",
+      "type": "external",
+      "href": "https://github.com/Ultra0Magnus/Musix",
+      "label": {
+        "en": "Musix on GitHub",
+        "fr": "Musix sur GitHub",
+        "nb": "Musix på GitHub",
+        "sv": "Musix på GitHub"
+      }
+    },
+    {
+      "id": "footer-cav-pdf",
+      "type": "download",
+      "href": "CID06025197-Research-Paper-Quddus.pdf",
+      "label": {
+        "en": "Download CAV Report",
+        "fr": "Télécharger le rapport CAV",
+        "nb": "Last ned KAV-rapport",
+        "sv": "Ladda ned KAF-rapport"
+      }
+    },
+    {
+      "id": "footer-bangladesh-pdf",
+      "type": "download",
+      "href": "project-report.pdf",
+      "label": {
+        "en": "Download Bangladesh Report",
+        "fr": "Télécharger le rapport Bangladesh",
+        "nb": "Last ned Bangladesh-rapport",
+        "sv": "Ladda ned Bangladeshrapport"
+      }
+    }
+  ]
+}

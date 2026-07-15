@@ -16,7 +16,7 @@
 
     <div class="admin-wrap">
         <h1 class="admin-title">Éditeur de contenu</h1>
-        <p class="admin-subtitle">Gérez les expériences, compétences et projets du portfolio, puis publiez directement en ligne.</p>
+        <p class="admin-subtitle">Gérez le profil, le contact, la formation, les expériences, compétences et projets du portfolio, puis publiez directement en ligne.</p>
 
         <!-- ── Token bar ─────────────────────────────── -->
         <div class="token-bar">
@@ -65,13 +65,28 @@
         <!-- ── Editor ────────────────────────────────── -->
         <div id="editor" class="locked">
             <div class="tabs" role="tablist">
-                <button class="tab-btn active" data-tab="experience" role="tab">Expériences</button>
+                <button class="tab-btn active" data-tab="site" role="tab">Site</button>
+                <button class="tab-btn" data-tab="experience" role="tab">Expériences</button>
                 <button class="tab-btn" data-tab="education" role="tab">Formation</button>
                 <button class="tab-btn" data-tab="skills" role="tab">Compétences</button>
                 <button class="tab-btn" data-tab="projects" role="tab">Projets</button>
             </div>
 
-            <section class="tab-panel active" data-tab-panel="experience">
+            <section class="tab-panel active" data-tab-panel="site">
+                <h2 class="subsection-title">Profil</h2>
+                <div id="profile-fields"></div>
+
+                <h2 class="subsection-title">Contact</h2>
+                <div id="contact-fields"></div>
+
+                <h2 class="subsection-title">Liens du pied de page</h2>
+                <div class="list-toolbar">
+                    <button class="admin-btn" data-add="footer-links">+ Ajouter un lien</button>
+                </div>
+                <div id="list-footer-links"></div>
+            </section>
+
+            <section class="tab-panel" data-tab-panel="experience">
                 <div class="list-toolbar">
                     <button class="admin-btn" data-add="experience">+ Ajouter une expérience</button>
                 </div>

@@ -10,8 +10,9 @@ Static multilingual (EN/FR/NB/SV) portfolio website built with HTML + Tailwind C
 - `index_sv.html`: Swedish homepage
 - `research.html`: CAV research project page
 - `methodology_en.html`: Bangladesh project page
-- `data/portfolio.json`: Editable content (experience, education, skills, projects) — one multilingual data file for all languages
-- `assets/render.js`: Renders the data-driven sections (experience, skills, projects) on each homepage
+- `data/portfolio.json`: Editable list content (experience, education, skills, projects) — one multilingual data file for all languages
+- `data/site.json`: Editable singleton content (hero profile, contact info, footer links)
+- `assets/render.js`: Renders the data-driven sections (profile, contact, footer links, experience, education, skills, projects) on each homepage
 - `assets/styles.css`: Shared site styles
 - `assets/site.js`: Shared behavior (year, analytics events, deferred embeds)
 - `admin.html` + `assets/admin.js` + `assets/admin.css`: In-browser content editor (see below)
@@ -28,22 +29,38 @@ Then open `http://localhost:8080`.
 
 ## Content model
 
-The experience timeline, education list, skill pills, and project cards on
-all four homepages are rendered at page load by `assets/render.js` from
-`data/portfolio.json`. Each text field is an object keyed by language code
-(`en`, `fr`, `nb`, `sv`) matching the page's `<html lang="...">`. Education
-entries have an `institution` field that is a plain string like `org` on
-experience entries (a proper noun, identical across languages) plus a
-`country` field that IS translated (e.g. "UK" / "Royaume-Uni" /
-"Storbritannia" / "Storbritannien"). The Profile and Contact sections remain
-hardcoded in each HTML file and are not part of the JSON.
+All text-driven sections on the four homepages are rendered at page load by
+`assets/render.js`, from two JSON files. Each translated field is an object
+keyed by language code (`en`, `fr`, `nb`, `sv`) matching the page's
+`<html lang="...">`.
+
+- **`data/portfolio.json`** — list content: `experience`, `education`,
+  `skills.{software,languages}`, `projects`. Education entries have an
+  `institution` field that is a plain string like `org` on experience
+  entries (a proper noun, identical across languages) plus a `country`
+  field that IS translated (e.g. "UK" / "Royaume-Uni" / "Storbritannia" /
+  "Storbritannien").
+- **`data/site.json`** — singleton content: `profile` (hero title,
+  description, CTA button labels), `contact` (intro text, email, phone,
+  LinkedIn URL, and their accessibility labels — note email/phone/LinkedIn
+  values themselves are plain strings, not translated; only the
+  `aria-label`s are), and `footerLinks` (the reorderable list of footer
+  links/downloads).
+
+If `data/site.json` fails to load, the hardcoded text already in each HTML
+file (identical to the JSON's English defaults) stays visible instead of
+going blank — the profile/contact markup is never emptied up front, only
+overwritten on a successful fetch.
 
 ## Admin content editor
 
 `admin.html` is a self-contained, in-browser CRUD tool for editing
-`data/portfolio.json` — add/edit/delete/reorder experiences, education,
-skills, and projects, filling all four languages side by side, then publish
-directly to the live site.
+`data/portfolio.json` and `data/site.json` — add/edit/delete/reorder
+experiences, education, skills, projects, and footer links, plus direct
+fields for the profile and contact info, filling all four languages side by
+side, then publish directly to the live site. The publish button commits
+whichever of the two files actually changed (independently, so an edit to
+just one doesn't create a no-op commit on the other).
 
 It commits straight to the `dev` branch through the GitHub REST Contents API
 — **`dev` is the branch GitHub Pages actually deploys** (check Settings →
@@ -80,8 +97,9 @@ modifications**.
 
 ### Auto-translation
 
-Every 4-language field in the editor (experience, skills, project text,
-tech pills) has a **Traduire** button. Click it after typing text in any one
+Every 4-language field in the editor (profile, contact, footer links,
+experience, education, skills, project text, tech pills) has a **Traduire**
+button. Click it after typing text in any one
 language — it detects which field you filled in and translates into
 whichever of the other three are still empty. It never overwrites a field
 that already has text; clear a field first if you want to regenerate it.
