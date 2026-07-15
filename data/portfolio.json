@@ -412,28 +412,6 @@
   ],
   "education": [
     {
-      "id": "f9298e5d-bdd6-4af2-861c-6ebcb1dda20e",
-      "institution": "TEst",
-      "country": {
-        "en": "azdada",
-        "fr": "adazda",
-        "nb": "azdad",
-        "sv": "zd"
-      },
-      "dateRange": {
-        "en": "",
-        "fr": "",
-        "nb": "",
-        "sv": ""
-      },
-      "degree": {
-        "en": "azd",
-        "fr": "azd",
-        "nb": "azd",
-        "sv": "adz"
-      }
-    },
-    {
       "id": "edu-imperial",
       "institution": "Imperial College London",
       "country": {
