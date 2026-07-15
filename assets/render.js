@@ -32,6 +32,15 @@
     return value;
   }
 
+  // Safety net for external links saved without a scheme (e.g. "youtube.fr"),
+  // which a browser would otherwise treat as relative to the current page.
+  function externalHref(href) {
+    var value = safeHref(href);
+    if (value === '#') return value;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(value) || value.indexOf('//') === 0) return value;
+    return 'https://' + value;
+  }
+
   function renderExperience(list, container) {
     container.textContent = '';
     (list || []).forEach(function (entry) {
@@ -107,7 +116,7 @@
       var link = project.link || {};
       var a = el('a', 'project-link', t(link.linkText) + ' →');
       a.setAttribute('data-track', 'project_open');
-      a.setAttribute('href', safeHref(link.href));
+      a.setAttribute('href', link.type === 'external' ? externalHref(link.href) : safeHref(link.href));
       if (link.type === 'external') {
         a.setAttribute('target', '_blank');
         a.setAttribute('rel', 'noopener noreferrer');
@@ -119,16 +128,19 @@
     });
   }
 
+  // Skips the assignment when text is missing/empty, so a field absent from
+  // the JSON (e.g. an older cached file) leaves the hardcoded fallback text
+  // in place instead of blanking the element.
   function setText(id, text) {
     var node = document.getElementById(id);
-    if (node) node.textContent = text;
+    if (node && text) node.textContent = text;
   }
 
   function renderFooterLinks(list, container) {
     container.textContent = '';
     (list || []).forEach(function (link) {
       var a = el('a', null, t(link.label));
-      a.setAttribute('href', safeHref(link.href));
+      a.setAttribute('href', link.type === 'external' ? externalHref(link.href) : safeHref(link.href));
       if (link.type === 'external') {
         a.setAttribute('target', '_blank');
         a.setAttribute('rel', 'noopener noreferrer');
@@ -173,6 +185,30 @@
 
     var footerLinks = document.getElementById('footer-links');
     if (footerLinks) renderFooterLinks(site.footerLinks, footerLinks);
+
+    // Project detail pages (research.html / methodology_en.html) are
+    // English-only, so these are plain strings, not {en,fr,nb,sv} objects —
+    // no t() lookup needed. setText() is a no-op on pages missing these ids.
+    var pages = site.projectPages || {};
+    var research = pages.research || {};
+    setText('research-heading', research.heading);
+    setText('research-subheading', research.subheading);
+    setText('research-back-link', research.backLinkText);
+    setText('research-section-label', research.sectionLabel);
+    setText('research-intro', research.intro);
+    setText('research-deferred-text', research.deferredText);
+    setText('research-load-btn', research.loadButtonText);
+    setText('research-download-link', research.downloadLinkText);
+
+    var methodology = pages.methodology || {};
+    setText('methodology-heading', methodology.heading);
+    setText('methodology-subheading', methodology.subheading);
+    setText('methodology-back-link', methodology.backLinkText);
+    setText('methodology-report-deferred-text', methodology.reportDeferredText);
+    setText('methodology-report-load-btn', methodology.reportLoadButtonText);
+    setText('methodology-map-deferred-text', methodology.mapDeferredText);
+    setText('methodology-map-load-btn', methodology.mapLoadButtonText);
+    setText('methodology-download-link', methodology.downloadLinkText);
   }
 
   function render(data) {

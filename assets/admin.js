@@ -47,6 +47,16 @@
   function emptyLang() { return { en: '', fr: '', nb: '', sv: '' }; }
   function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
+  // A bare domain like "youtube.fr" has no scheme, so a browser treats it as
+  // a path relative to the current page instead of an external site. Assume
+  // https:// when nothing else (http:, mailto:, //...) is already present.
+  function normalizeExternalHref(href) {
+    var v = (href || '').trim();
+    if (!v) return v;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(v) || v.indexOf('//') === 0) return v;
+    return 'https://' + v;
+  }
+
   // ─── UTF-8 base64 (GitHub Contents API wants base64) ─────────
   function encodeBase64(str) {
     return btoa(unescape(encodeURIComponent(str)));
@@ -201,9 +211,11 @@
 
     if (state.site) {
       state.site.footerLinks = state.site.footerLinks || [];
+      state.site.projectPages = state.site.projectPages || { research: {}, methodology: {} };
       renderProfileForm();
       renderContactForm();
       renderFooterLinksList();
+      renderProjectPagesForm();
     }
   }
 
@@ -388,6 +400,42 @@
     host.appendChild(linkedinLabel);
   }
 
+  function renderProjectPagesForm() {
+    var host = byId('project-pages-fields');
+    clear(host);
+    var r = state.site.projectPages.research = state.site.projectPages.research || {};
+    var m = state.site.projectPages.methodology = state.site.projectPages.methodology || {};
+
+    var researchTitle = el('h3', 'subsection-title', 'research.html');
+    host.appendChild(researchTitle);
+    [
+      ['Titre', 'heading', r], ['Sous-titre', 'subheading', r],
+      ['Texte du lien retour', 'backLinkText', r], ['Libellé de section', 'sectionLabel', r],
+      ['Phrase d’intro', 'intro', r], ['Texte du panneau différé (PDF)', 'deferredText', r],
+      ['Texte du bouton', 'loadButtonText', r], ['Texte du lien de téléchargement', 'downloadLinkText', r]
+    ].forEach(function (row) {
+      var field = plainField(row[0], row[2][row[1]]);
+      bindPlainFieldLive(field, row[2], row[1]);
+      host.appendChild(field);
+    });
+
+    var methodologyTitle = el('h3', 'subsection-title', 'methodology_en.html');
+    host.appendChild(methodologyTitle);
+    [
+      ['Titre', 'heading', m], ['Sous-titre', 'subheading', m],
+      ['Texte du lien retour', 'backLinkText', m],
+      ['Texte du panneau différé (rapport)', 'reportDeferredText', m],
+      ['Texte du bouton (rapport)', 'reportLoadButtonText', m],
+      ['Texte du panneau différé (carte)', 'mapDeferredText', m],
+      ['Texte du bouton (carte)', 'mapLoadButtonText', m],
+      ['Texte du lien de téléchargement', 'downloadLinkText', m]
+    ].forEach(function (row) {
+      var field = plainField(row[0], row[2][row[1]]);
+      bindPlainFieldLive(field, row[2], row[1]);
+      host.appendChild(field);
+    });
+  }
+
   function renderFooterLinksList() {
     var host = byId('list-footer-links');
     clear(host);
@@ -431,7 +479,7 @@
     }, function (form) {
       var checked = form.querySelector('input[name="footerlinktype"]:checked');
       l.type = checked ? checked.value : 'internal';
-      l.href = form._href._input.value;
+      l.href = l.type === 'external' ? normalizeExternalHref(form._href._input.value) : form._href._input.value;
       l.label = readLangGroup(form._label);
       if (isNew) state.site.footerLinks.push(l);
       markDirty('site'); renderFooterLinksList();
@@ -774,9 +822,10 @@
         p.techPills.push(readLangGroup(row));
       });
       var checked = form.querySelector('input[name="linktype"]:checked');
+      var linkType = checked ? checked.value : 'internal';
       p.link = {
-        type: checked ? checked.value : 'internal',
-        href: form._href._input.value,
+        type: linkType,
+        href: linkType === 'external' ? normalizeExternalHref(form._href._input.value) : form._href._input.value,
         linkText: readLangGroup(form._linkText)
       };
       if (isNew) state.data.projects.push(p);

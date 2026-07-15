@@ -26,10 +26,10 @@
     <header class="site-header shadow-md w-full z-10 flex-shrink-0" role="banner">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center gap-4">
             <div>
-                <h1 class="text-2xl font-bold text-gray-900">Bangladesh Solar Highway Right-Of-Way Project</h1>
-                <p class="text-indigo-700">Report and interactive map</p>
+                <h1 id="methodology-heading" class="text-2xl font-bold text-gray-900">Bangladesh Solar Highway Right-Of-Way Project</h1>
+                <p id="methodology-subheading" class="text-indigo-700">Report and interactive map</p>
             </div>
-            <a href="index.html#projects" data-track="back_home" class="bg-indigo-700 text-white font-bold py-2 px-4 hover:bg-indigo-800 transition duration-300">&larr; Back to Home</a>
+            <a id="methodology-back-link" href="index.html#projects" data-track="back_home" class="bg-indigo-700 text-white font-bold py-2 px-4 hover:bg-indigo-800 transition duration-300">&larr; Back to Home</a>
         </div>
     </header>
 
@@ -37,8 +37,8 @@
         <section class="content-column" aria-labelledby="report-col-title">
             <h2 id="report-col-title" class="text-xl">Project Report (PDF)</h2>
             <div class="deferred-panel" id="bangladesh-report-panel">
-                <p>The report loads only when requested to improve initial performance.</p>
-                <button class="deferred-load-btn" data-load-target="bangladesh-report-frame" data-track="load_report">Load report</button>
+                <p id="methodology-report-deferred-text">The report loads only when requested to improve initial performance.</p>
+                <button id="methodology-report-load-btn" class="deferred-load-btn" data-load-target="bangladesh-report-frame" data-track="load_report">Load report</button>
             </div>
             <iframe id="bangladesh-report-frame" class="embed-frame" title="Bangladesh project report PDF" hidden></iframe>
         </section>
@@ -46,8 +46,8 @@
         <section class="content-column" aria-labelledby="map-col-title">
             <h2 id="map-col-title" class="text-xl">Interactive Project Map</h2>
             <div class="deferred-panel" id="bangladesh-map-panel">
-                <p>The interactive ArcGIS map is loaded on demand for better speed and resilience on slower networks.</p>
-                <button class="deferred-load-btn" data-load-target="bangladesh-map-frame" data-track="load_map">Load map</button>
+                <p id="methodology-map-deferred-text">The interactive ArcGIS map is loaded on demand for better speed and resilience on slower networks.</p>
+                <button id="methodology-map-load-btn" class="deferred-load-btn" data-load-target="bangladesh-map-frame" data-track="load_map">Load map</button>
             </div>
             <iframe id="bangladesh-map-frame" class="embed-frame" title="Interactive ArcGIS project map" hidden></iframe>
         </section>
@@ -55,11 +55,12 @@
 
     <footer class="bg-gray-900 text-white py-8 pro-footer" role="contentinfo">
         <div class="container mx-auto px-6 text-center">
-            <a href="project-report.pdf" download data-track="download_report">Download PDF report</a>
+            <a id="methodology-download-link" href="project-report.pdf" download data-track="download_report">Download PDF report</a>
             <p class="mt-4 text-sm text-gray-300">&copy; <span id="current-year">2025</span> Louis Nicard. All rights reserved.</p>
         </div>
     </footer>
 
+    <script src="assets/render.js" defer></script>
     <script src="assets/site.js" defer></script>
 </body>
 </html>

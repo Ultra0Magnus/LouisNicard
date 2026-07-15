@@ -114,7 +114,7 @@
     {
       "id": "8f3b1c6e-7bc4-42d5-b088-8c982157dcc8",
       "type": "external",
-      "href": "youtube.fr",
+      "href": "https://youtube.fr",
       "label": {
         "en": "test youtube",
         "fr": "test youtube",
@@ -122,5 +122,27 @@
         "sv": "test youtube"
       }
     }
-  ]
+  ],
+  "projectPages": {
+    "research": {
+      "heading": "CAV Research Project",
+      "subheading": "Paris Ring Road Case Study",
+      "backLinkText": "Back to Main Page",
+      "sectionLabel": "Research project",
+      "intro": "The Impact of CAVs: A case study of Paris's ring road.",
+      "deferredText": "The PDF report is loaded on demand to improve page speed and reduce unnecessary data usage.",
+      "loadButtonText": "Load report",
+      "downloadLinkText": "Download PDF"
+    },
+    "methodology": {
+      "heading": "Bangladesh Solar Highway Right-Of-Way Project",
+      "subheading": "Report and interactive map",
+      "backLinkText": "← Back to Home",
+      "reportDeferredText": "The report loads only when requested to improve initial performance.",
+      "reportLoadButtonText": "Load report",
+      "mapDeferredText": "The interactive ArcGIS map is loaded on demand for better speed and resilience on slower networks.",
+      "mapLoadButtonText": "Load map",
+      "downloadLinkText": "Download PDF report"
+    }
+  }
 }
