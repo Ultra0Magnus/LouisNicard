@@ -110,6 +110,17 @@
         "nb": "Last ned Bangladesh-rapport",
         "sv": "Ladda ned Bangladeshrapport"
       }
+    },
+    {
+      "id": "25a54b82-d2d8-497f-9cf2-9ae80c3dac1f",
+      "type": "external",
+      "href": "https://youtube.fr",
+      "label": {
+        "en": "test",
+        "fr": "test",
+        "nb": "test",
+        "sv": "test"
+      }
     }
   ],
   "projectPages": {
