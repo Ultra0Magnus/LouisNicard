@@ -17,6 +17,7 @@
     methodology: ['methodology_en.html', false]
   };
   var API = 'https://api.github.com';
+  var PAGES_BASE = 'https://ultra0magnus.github.io/LouisNicard/';
   var LANGS = [['en', 'EN'], ['fr', 'FR'], ['nb', 'NB'], ['sv', 'SV']];
   var LANG_NAMES = { en: 'English', fr: 'French', nb: 'Norwegian Bokmål', sv: 'Swedish' };
 
@@ -117,6 +118,24 @@
     var b = byId('conn-status');
     b.className = 'status-banner show ' + kind;
     b.textContent = msg;
+  }
+
+  // Same as setStatus, but appends real, code-generated links after the
+  // text (e.g. cache-busting "verify now" links for just-published pages —
+  // no user data ever goes into these URLs).
+  function setStatusWithLinks(kind, msg, links) {
+    var b = byId('conn-status');
+    b.className = 'status-banner show ' + kind;
+    clear(b);
+    b.appendChild(document.createTextNode(msg));
+    (links || []).forEach(function (link) {
+      b.appendChild(document.createTextNode(' '));
+      var a = el('a', 'status-link', link.label);
+      a.href = link.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      b.appendChild(a);
+    });
   }
 
   // ─── Connect / test token ────────────────────────────────────
@@ -1001,11 +1020,25 @@
     Promise.all(tasks)
       .then(function () {
         var msg = 'Publié sur ' + BRANCH + ' — le site se met à jour sous peu.';
-        if (seoPagesTouched.length) {
-          msg += ' Les pages HTML modifiées (SEO) sont mises en cache jusqu’à 10 min : ' +
-            'utilisez un rechargement forcé (Ctrl/Cmd+Maj+R) ou une fenêtre privée pour vérifier immédiatement.';
+        if (!seoPagesTouched.length) {
+          setStatus('ok', msg);
+          return;
         }
-        setStatus('ok', msg);
+        msg += ' Les pages HTML modifiées (SEO) sont mises en cache jusqu’à 10 min par ' +
+          'votre navigateur : un simple rechargement peut encore montrer l’ancienne version.';
+        // GitHub Pages only ever serves the BRANCH it's configured for (dev,
+        // normally) — a link built for an overridden ?branch=xxx wouldn't
+        // actually show that branch's content, so only offer it when BRANCH
+        // is the real live one.
+        if (BRANCH === 'dev') {
+          var links = seoPagesTouched.map(function (pageKey) {
+            var path = SEO_PAGES[pageKey][0];
+            return { label: 'Vérifier ' + path + ' →', url: PAGES_BASE + path + '?verif=' + Date.now() };
+          });
+          setStatusWithLinks('ok', msg, links);
+        } else {
+          setStatus('ok', msg);
+        }
       })
       .catch(function (err) {
         if (err && err.conflict && err.seoConflict) {

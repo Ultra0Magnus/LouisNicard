@@ -150,8 +150,11 @@ SEO you touched, independently. `canonical`, `hreflang` alternates,
 publishing an SEO change can still show the previous cached page — this is
 normal, the file on GitHub is already correct (verify with `curl`, or just
 wait it out). Use a hard reload (Ctrl/Cmd+Shift+R) or a private window to
-see it immediately. The admin's status message says so after publishing an
-SEO edit.
+see it immediately. After a successful SEO publish, the admin's status
+banner also shows a **"Vérifier … →"** link per republished page, with a
+cache-busting query string appended — clicking it opens the live page in a
+new tab guaranteed to bypass the browser cache, no manual hard reload
+needed.
 
 ## Analytics hook
 

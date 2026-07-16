@@ -42,6 +42,12 @@
 .status-banner.ok    { background: #e6f4ea; color: #1e6b39; border: 1px solid #a8d5b8; }
 .status-banner.err   { background: #fdecea; color: #a3271b; border: 1px solid #f0b4ad; }
 .status-banner.info  { background: #eef2fb; color: var(--navy); border: 1px solid #c3d0ec; }
+.status-link {
+  font-weight: 700;
+  text-decoration: underline;
+  color: inherit;
+  margin-right: 0.5rem;
+}
 
 .pat-help { margin-top: 0.85rem; font-size: 0.82rem; color: var(--muted); }
 .pat-help summary { cursor: pointer; font-weight: 600; color: var(--navy); }
