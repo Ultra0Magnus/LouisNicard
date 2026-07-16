@@ -1285,6 +1285,28 @@
       });
   }
 
+  // Runs each thunk (zero-arg function returning a promise) one at a time,
+  // never starting the next until the previous has settled. Necessary
+  // because every write here is a commit on the same `dev` branch via the
+  // GitHub Contents API: each PUT is based on the branch's current HEAD, so
+  // two commits started concurrently race to advance that HEAD and the
+  // loser gets a 409/422 even though its own file's sha was perfectly
+  // fresh. Running strictly sequentially means each write only starts once
+  // the branch has already moved past the previous one — no race possible.
+  // Failures are captured (not thrown) so one bad write doesn't stop the
+  // independent ones after it.
+  function runSequential(thunks) {
+    var results = [];
+    return thunks.reduce(function (chain, thunk) {
+      return chain.then(function () {
+        return thunk().then(
+          function (value) { results.push({ ok: true, value: value }); },
+          function (error) { results.push({ ok: false, error: error }); }
+        );
+      });
+    }, Promise.resolve()).then(function () { return results; });
+  }
+
   function publish() {
     if (!state.dirtyPortfolio && !state.dirtySite && !anySeoDirty() && !state.dirtyTheme) return;
     var btn = byId('publish-btn');
@@ -1301,25 +1323,42 @@
     var seoPagesTouched = Object.keys(state.dirtySeo).filter(function (k) { return state.dirtySeo[k]; });
     var themeTouched = state.dirtyTheme;
 
-    var tasks = [];
+    // Thunks, not started promises — nothing fires until runSequential
+    // pulls each one off in turn.
+    var thunks = [];
     if (state.dirtyPortfolio) {
-      tasks.push(publishOne(FILE_PATH, 'dirtyPortfolio', 'loadedShaPortfolio', dataSnapshot, 'Update portfolio content via admin UI'));
+      thunks.push(function () {
+        return publishOne(FILE_PATH, 'dirtyPortfolio', 'loadedShaPortfolio', dataSnapshot, 'Update portfolio content via admin UI');
+      });
     }
     if (state.dirtySite) {
-      tasks.push(publishOne(SITE_FILE_PATH, 'dirtySite', 'loadedShaSite', siteSnapshot, 'Update site content via admin UI'));
+      thunks.push(function () {
+        return publishOne(SITE_FILE_PATH, 'dirtySite', 'loadedShaSite', siteSnapshot, 'Update site content via admin UI');
+      });
     }
     seoPagesTouched.forEach(function (pageKey) {
       var page = SEO_PAGES[pageKey];
-      tasks.push(publishSeoForPage(pageKey, page[0], page[1], siteSnapshot.seo[pageKey]));
+      thunks.push(function () {
+        return publishSeoForPage(pageKey, page[0], page[1], siteSnapshot.seo[pageKey]);
+      });
     });
     if (themeTouched) {
       var cssBlock = buildThemeCss(siteSnapshot.theme);
       // Theme applies to every page at once (not per-page like SEO), so only
       // clear dirtyTheme once ALL six pages have actually succeeded — a
       // partial failure leaves it true and a retry safely republishes all six.
-      tasks.push(Promise.all(Object.keys(SEO_PAGES).map(function (pageKey) {
-        return publishThemeForPage(SEO_PAGES[pageKey][0], cssBlock);
-      })).then(function () { state.dirtyTheme = false; }));
+      // These six sub-writes also go through runSequential, for the same
+      // same-branch-HEAD reason as the outer list.
+      var themeThunks = Object.keys(SEO_PAGES).map(function (pageKey) {
+        return function () { return publishThemeForPage(SEO_PAGES[pageKey][0], cssBlock); };
+      });
+      thunks.push(function () {
+        return runSequential(themeThunks).then(function (themeResults) {
+          var failed = themeResults.filter(function (r) { return !r.ok; });
+          if (failed.length) return Promise.reject(failed[0].error);
+          state.dirtyTheme = false;
+        });
+      });
     }
 
     // Every HTML page touched by this publish (SEO and/or theme) gets a
@@ -1331,29 +1370,32 @@
       });
     }
 
-    Promise.all(tasks)
-      .then(function () {
-        var msg = 'Publié sur ' + BRANCH + ' — le site se met à jour sous peu.';
-        if (!touchedPaths.length) {
-          setStatus('ok', msg);
+    runSequential(thunks)
+      .then(function (results) {
+        var failed = results.filter(function (r) { return !r.ok; });
+        if (!failed.length) {
+          var msg = 'Publié sur ' + BRANCH + ' — le site se met à jour sous peu.';
+          if (!touchedPaths.length) {
+            setStatus('ok', msg);
+            return;
+          }
+          msg += ' Les pages HTML modifiées (SEO/thème) sont mises en cache jusqu’à 10 min par ' +
+            'votre navigateur : un simple rechargement peut encore montrer l’ancienne version.';
+          // GitHub Pages only ever serves the BRANCH it's configured for (dev,
+          // normally) — a link built for an overridden ?branch=xxx wouldn't
+          // actually show that branch's content, so only offer it when BRANCH
+          // is the real live one.
+          if (BRANCH === 'dev') {
+            var links = touchedPaths.map(function (path) {
+              return { label: 'Vérifier ' + path + ' →', url: PAGES_BASE + path + '?verif=' + Date.now() };
+            });
+            setStatusWithLinks('ok', msg, links);
+          } else {
+            setStatus('ok', msg);
+          }
           return;
         }
-        msg += ' Les pages HTML modifiées (SEO/thème) sont mises en cache jusqu’à 10 min par ' +
-          'votre navigateur : un simple rechargement peut encore montrer l’ancienne version.';
-        // GitHub Pages only ever serves the BRANCH it's configured for (dev,
-        // normally) — a link built for an overridden ?branch=xxx wouldn't
-        // actually show that branch's content, so only offer it when BRANCH
-        // is the real live one.
-        if (BRANCH === 'dev') {
-          var links = touchedPaths.map(function (path) {
-            return { label: 'Vérifier ' + path + ' →', url: PAGES_BASE + path + '?verif=' + Date.now() };
-          });
-          setStatusWithLinks('ok', msg, links);
-        } else {
-          setStatus('ok', msg);
-        }
-      })
-      .catch(function (err) {
+        var err = failed[0].error;
         if (err && err.conflict && err.freshConflict) {
           // This file is always re-read right before being rewritten, so a
           // conflict here is a brief race (e.g. a double click), not a stale
