@@ -163,6 +163,7 @@
     state.connected = false;
     state.data = null;
     state.site = null;
+    state.dirtySeo = {};
     byId('pat-input').value = '';
     byId('editor').classList.add('locked');
     byId('publish-bar').hidden = true;
@@ -191,6 +192,7 @@
         state.site = results[1].data;
         state.dirtyPortfolio = false;
         state.dirtySite = false;
+        state.dirtySeo = {};
         updateDirty();
       });
   }
@@ -204,7 +206,7 @@
   function updateDirty() {
     var note = byId('dirty-note');
     var btn = byId('publish-btn');
-    var dirty = state.dirtyPortfolio || state.dirtySite;
+    var dirty = state.dirtyPortfolio || state.dirtySite || anySeoDirty();
     if (dirty) {
       note.textContent = 'Modifications non publiées.';
       note.classList.add('dirty');
@@ -933,7 +935,8 @@
   // Rewrites one page's SEO sentinel blocks from state.site.seo[pageKey] and
   // republishes that HTML file. Independent sha/conflict check, same as
   // publishOne, but operating on HTML text instead of a JSON blob.
-  function publishSeoForPage(pageKey, path, hasOgImage) {
+  function publishSeoForPage(pageKey, path, hasOgImage, seo) {
+    seo = seo || {};
     return gh('/repos/' + OWNER + '/' + REPO + '/contents/' + path + '?ref=' + BRANCH)
       .then(function (res) {
         if (!res.ok) throw new Error('Lecture de ' + path + ' impossible (' + res.status + ').');
@@ -941,7 +944,6 @@
       })
       .then(function (file) {
         var html = decodeBase64(file.content);
-        var seo = state.site.seo[pageKey] || {};
         html = replaceSentinel(html, 'title', '<title>' + escapeHtml(seo.title) + '</title>');
         html = replaceSentinel(html, 'description', '<meta name="description" content="' + escapeHtml(seo.description) + '">');
         html = replaceSentinel(html, 'og-title', '<meta property="og:title" content="' + escapeHtml(seo.ogTitle) + '">');
@@ -975,19 +977,25 @@
     btn.disabled = true;
     setStatus('info', 'Publication…');
 
-    // Snapshot before the tasks run and clear their own dirty flags on success.
+    // Freeze what's being published right now — state.data/state.site keep
+    // mutating from live keystrokes while these requests are in flight, so
+    // every task must read from an immutable copy taken at click time, not
+    // from the live objects (otherwise different files in the same publish
+    // can end up with different values for the same field).
+    var dataSnapshot = clone(state.data);
+    var siteSnapshot = clone(state.site);
     var seoPagesTouched = Object.keys(state.dirtySeo).filter(function (k) { return state.dirtySeo[k]; });
 
     var tasks = [];
     if (state.dirtyPortfolio) {
-      tasks.push(publishOne(FILE_PATH, 'dirtyPortfolio', 'loadedShaPortfolio', state.data, 'Update portfolio content via admin UI'));
+      tasks.push(publishOne(FILE_PATH, 'dirtyPortfolio', 'loadedShaPortfolio', dataSnapshot, 'Update portfolio content via admin UI'));
     }
     if (state.dirtySite) {
-      tasks.push(publishOne(SITE_FILE_PATH, 'dirtySite', 'loadedShaSite', state.site, 'Update site content via admin UI'));
+      tasks.push(publishOne(SITE_FILE_PATH, 'dirtySite', 'loadedShaSite', siteSnapshot, 'Update site content via admin UI'));
     }
     seoPagesTouched.forEach(function (pageKey) {
       var page = SEO_PAGES[pageKey];
-      tasks.push(publishSeoForPage(pageKey, page[0], page[1]));
+      tasks.push(publishSeoForPage(pageKey, page[0], page[1], siteSnapshot.seo[pageKey]));
     });
 
     Promise.all(tasks)
