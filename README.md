@@ -145,6 +145,14 @@ SEO you touched, independently. `canonical`, `hreflang` alternates,
 `og:type`, `og:url`, `twitter:card`, and the JSON-LD block are structural
 (derived from the filename/page) and stay hardcoded — out of scope here.
 
+**GitHub Pages serves every page (not just `data/*.json`) with
+`cache-control: max-age=600`.** A plain reload within ~10 minutes of
+publishing an SEO change can still show the previous cached page — this is
+normal, the file on GitHub is already correct (verify with `curl`, or just
+wait it out). Use a hard reload (Ctrl/Cmd+Shift+R) or a private window to
+see it immediately. The admin's status message says so after publishing an
+SEO edit.
+
 ## Analytics hook
 
 Pages include a lightweight tracking hook via `assets/site.js`.

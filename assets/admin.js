@@ -975,6 +975,9 @@
     btn.disabled = true;
     setStatus('info', 'Publication…');
 
+    // Snapshot before the tasks run and clear their own dirty flags on success.
+    var seoPagesTouched = Object.keys(state.dirtySeo).filter(function (k) { return state.dirtySeo[k]; });
+
     var tasks = [];
     if (state.dirtyPortfolio) {
       tasks.push(publishOne(FILE_PATH, 'dirtyPortfolio', 'loadedShaPortfolio', state.data, 'Update portfolio content via admin UI'));
@@ -982,15 +985,19 @@
     if (state.dirtySite) {
       tasks.push(publishOne(SITE_FILE_PATH, 'dirtySite', 'loadedShaSite', state.site, 'Update site content via admin UI'));
     }
-    Object.keys(state.dirtySeo).forEach(function (pageKey) {
-      if (!state.dirtySeo[pageKey]) return;
+    seoPagesTouched.forEach(function (pageKey) {
       var page = SEO_PAGES[pageKey];
       tasks.push(publishSeoForPage(pageKey, page[0], page[1]));
     });
 
     Promise.all(tasks)
       .then(function () {
-        setStatus('ok', 'Publié sur ' + BRANCH + ' — le site se met à jour sous peu.');
+        var msg = 'Publié sur ' + BRANCH + ' — le site se met à jour sous peu.';
+        if (seoPagesTouched.length) {
+          msg += ' Les pages HTML modifiées (SEO) sont mises en cache jusqu’à 10 min : ' +
+            'utilisez un rechargement forcé (Ctrl/Cmd+Maj+R) ou une fenêtre privée pour vérifier immédiatement.';
+        }
+        setStatus('ok', msg);
       })
       .catch(function (err) {
         if (err && err.conflict) {
