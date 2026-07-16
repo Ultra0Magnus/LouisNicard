@@ -46,7 +46,7 @@ keyed by language code (`en`, `fr`, `nb`, `sv`) matching the page's
   values themselves are plain strings, not translated; only the
   `aria-label`s are), `footerLinks` (the reorderable list of footer
   links/downloads), `projectPages` (English-only text for `research.html`/
-  `methodology_en.html`), and `seo` (see below).
+  `methodology_en.html`), `seo` (see below), and `theme` (see below).
 
 If `data/site.json` fails to load, the hardcoded text already in each HTML
 file (identical to the JSON's English defaults) stays visible instead of
@@ -174,6 +174,26 @@ GitHub API write on the **Remplacer** click and is independent of the
 **Publier les modifications** button. The same 10-minute page/CDN cache
 applies, so after a successful upload the card shows a cache-busting
 **"Vérifier … →"** link to confirm the new file right away.
+
+### Theme (colors & fonts)
+
+The **Thème** tab edits the site's 7 color variables (navy/navy2/text/
+muted/bg/bg-alt/border — the same custom properties `assets/styles.css`
+already defines under `:root`) plus the body and heading fonts, picked from
+a small closed list of Google Fonts that are always preloaded (so switching
+never needs a new font request and can't reference an unknown family). A
+**Réinitialiser** button restores the shipped defaults. The corner radius
+(`--radius: 0`, i.e. sharp corners) is intentionally not exposed here — it's
+a fixed design decision, not a themeable color.
+
+Like SEO, theme values are **not** applied by JavaScript at render time —
+publishing writes a `<style>:root{…}</style>` block directly into every
+page's `<head>` between `<!-- THEME:vars -->` sentinels, right after the
+`assets/styles.css` `<link>` so it wins the cascade. Because it's static
+HTML rather than a runtime injection, there's no flash of the old colors
+before the new ones apply. Publishing a theme change touches all six pages
+at once (index × 4 languages + the two project pages) and shows the usual
+cache-busting verification links.
 
 ## Analytics hook
 

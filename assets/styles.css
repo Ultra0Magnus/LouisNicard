@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap');
+/* Closed set of theme font choices (admin Thème tab) — all preloaded here so
+   switching between them never needs a new network request per page. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Playfair+Display&family=Merriweather&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap');
 
 :root {
   --navy:   #1b2d5a;
@@ -9,13 +11,15 @@
   --bg-alt: #f5f4f0;
   --border: #d6d3cb;
   --radius: 0;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-heading: 'DM Serif Display', Georgia, serif;
 }
 
 html { scroll-behavior: smooth; }
 
 /* ─── Reset AI-slop body gradient ─────────────────── */
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-body);
   color: var(--text) !important;
   background: var(--bg) !important;
   line-height: 1.7;
@@ -89,7 +93,7 @@ a:focus-visible, button:focus-visible {
 
 /* ─── Section headings — serif ───────────────────── */
 .section-title {
-  font-family: 'DM Serif Display', Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 1.85rem;
   font-weight: 400;
   color: var(--navy) !important;
@@ -100,7 +104,7 @@ a:focus-visible, button:focus-visible {
 /* Section subtitle — plain uppercase label, no pill */
 .section-subtitle {
   display: inline-block;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-body);
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -128,7 +132,7 @@ a:focus-visible, button:focus-visible {
 
 /* Hero title — serif */
 #profile-title {
-  font-family: 'DM Serif Display', Georgia, serif !important;
+  font-family: var(--font-heading) !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
 }
@@ -197,7 +201,7 @@ a:focus-visible, button:focus-visible {
 
 /* Company name — serif */
 .timeline-item h3 {
-  font-family: 'DM Serif Display', Georgia, serif !important;
+  font-family: var(--font-heading) !important;
   font-weight: 400 !important;
   color: var(--navy) !important;
 }
@@ -261,7 +265,7 @@ a:focus-visible, button:focus-visible {
 
 /* Project card title — serif */
 .project-card h3 {
-  font-family: 'DM Serif Display', Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 1.05rem;
   font-weight: 400;
   line-height: 1.4;

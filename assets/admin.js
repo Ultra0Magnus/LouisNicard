@@ -28,6 +28,40 @@
     { key: 'bdPdf', label: 'Rapport Bangladesh (PDF)', path: 'project-report.pdf', kind: 'pdf', mime: 'application/pdf', accept: 'application/pdf,.pdf' }
   ];
   var MEDIA_MAX_BYTES = 5 * 1024 * 1024; // 5 Mo
+
+  // ─── Theme (colors + fonts, written statically into each page's <head>) ──
+  // Closed color set = the CSS custom properties already in assets/styles.css
+  // (--radius is deliberately excluded: it's the "sharp corners" decision,
+  // not a color, and isn't meant to be user-editable here).
+  var THEME_COLORS = [
+    { key: 'navy', label: 'Bleu principal (navy)' },
+    { key: 'navy2', label: 'Bleu secondaire (navy2)' },
+    { key: 'text', label: 'Texte' },
+    { key: 'muted', label: 'Texte atténué' },
+    { key: 'bg', label: 'Fond' },
+    { key: 'bgAlt', label: 'Fond alterné' },
+    { key: 'border', label: 'Bordures' }
+  ];
+  // Closed font choices only — all already preloaded by assets/styles.css,
+  // so switching never needs a new font request and can't break layout with
+  // an unknown family.
+  var THEME_FONTS = {
+    body: [
+      { value: 'Inter', stack: "'Inter', system-ui, sans-serif" },
+      { value: 'Roboto', stack: "'Roboto', system-ui, sans-serif" },
+      { value: 'Work Sans', stack: "'Work Sans', system-ui, sans-serif" }
+    ],
+    heading: [
+      { value: 'DM Serif Display', stack: "'DM Serif Display', Georgia, serif" },
+      { value: 'Playfair Display', stack: "'Playfair Display', Georgia, serif" },
+      { value: 'Merriweather', stack: "'Merriweather', Georgia, serif" }
+    ]
+  };
+  var DEFAULT_THEME = {
+    navy: '#1b2d5a', navy2: '#2c4080', text: '#1c1c1c', muted: '#686868',
+    bg: '#ffffff', bgAlt: '#f5f4f0', border: '#d6d3cb',
+    fontBody: 'Inter', fontHeading: 'DM Serif Display'
+  };
   var LANGS = [['en', 'EN'], ['fr', 'FR'], ['nb', 'NB'], ['sv', 'SV']];
   var LANG_NAMES = { en: 'English', fr: 'French', nb: 'Norwegian Bokmål', sv: 'Swedish' };
 
@@ -49,7 +83,8 @@
     loadedShaSite: null,
     dirtyPortfolio: false,
     dirtySite: false,
-    dirtySeo: {}          // pageKey -> true if that page's HTML needs republishing
+    dirtySeo: {},          // pageKey -> true if that page's HTML needs republishing
+    dirtyTheme: false      // theme changed -> every page's <style> sentinel needs republishing
   };
 
   // ─── Tiny DOM helpers ────────────────────────────────────────
@@ -93,8 +128,10 @@
   // newTagHtml. These sentinels bracket the tag (comments can't live inside
   // <title> or an attribute value), so this is a simple string replace, not
   // a full HTML parse.
-  function replaceSentinel(html, key, newTagHtml) {
-    var re = new RegExp('(<!-- SEO:' + key + ' -->)[\\s\\S]*?(<!-- /SEO:' + key + ' -->)');
+  // sentinelName is the full marker after "<!-- ", e.g. "SEO:title" or
+  // "THEME:vars" — callers are responsible for their own prefix.
+  function replaceSentinel(html, sentinelName, newTagHtml) {
+    var re = new RegExp('(<!-- ' + sentinelName + ' -->)[\\s\\S]*?(<!-- /' + sentinelName + ' -->)');
     if (!re.test(html)) return html;
     return html.replace(re, '$1\n    ' + newTagHtml + '\n    $2');
   }
@@ -193,6 +230,7 @@
     state.data = null;
     state.site = null;
     state.dirtySeo = {};
+    state.dirtyTheme = false;
     byId('pat-input').value = '';
     byId('editor').classList.add('locked');
     byId('publish-bar').hidden = true;
@@ -222,6 +260,7 @@
         state.dirtyPortfolio = false;
         state.dirtySite = false;
         state.dirtySeo = {};
+        state.dirtyTheme = false;
         updateDirty();
       });
   }
@@ -235,7 +274,7 @@
   function updateDirty() {
     var note = byId('dirty-note');
     var btn = byId('publish-btn');
-    var dirty = state.dirtyPortfolio || state.dirtySite || anySeoDirty();
+    var dirty = state.dirtyPortfolio || state.dirtySite || anySeoDirty() || state.dirtyTheme;
     if (dirty) {
       note.textContent = 'Modifications non publiées.';
       note.classList.add('dirty');
@@ -275,11 +314,13 @@
       state.site.footerLinks = state.site.footerLinks || [];
       state.site.projectPages = state.site.projectPages || { research: {}, methodology: {} };
       state.site.seo = state.site.seo || {};
+      state.site.theme = state.site.theme || clone(DEFAULT_THEME);
       renderProfileForm();
       renderContactForm();
       renderFooterLinksList();
       renderProjectPagesForm();
       renderSeoForm();
+      renderThemeForm();
     }
     renderMediaCards();
   }
@@ -534,6 +575,86 @@
         host.appendChild(field);
       });
     });
+  }
+
+  // ─── Theme (colors + fonts) ────────────────────────────────────
+  // Any edit here dirties site.json (source of truth) AND every page's
+  // <style> sentinel (state.dirtyTheme) — same two-flag pattern as SEO.
+  function markThemeDirty() {
+    state.dirtyTheme = true;
+    markDirty('site');
+  }
+
+  function renderThemeForm() {
+    var host = byId('theme-fields');
+    if (!host) return;
+    clear(host);
+    var theme = state.site.theme;
+
+    THEME_COLORS.forEach(function (def) {
+      var group = el('div', 'field-group theme-color-row');
+      group.appendChild(el('label', 'field-label', def.label));
+      var input = document.createElement('input');
+      input.type = 'color';
+      input.value = theme[def.key] || DEFAULT_THEME[def.key];
+      input.addEventListener('input', function () {
+        theme[def.key] = input.value;
+        markThemeDirty();
+      });
+      group.appendChild(input);
+      host.appendChild(group);
+    });
+
+    [['fontBody', 'Police du texte', THEME_FONTS.body], ['fontHeading', 'Police des titres', THEME_FONTS.heading]]
+      .forEach(function (row) {
+        var key = row[0], label = row[1], options = row[2];
+        var group = el('div', 'field-group');
+        group.appendChild(el('label', 'field-label', label));
+        var select = document.createElement('select');
+        options.forEach(function (opt) {
+          var o = el('option', null, opt.value);
+          o.value = opt.value;
+          if ((theme[key] || DEFAULT_THEME[key]) === opt.value) o.selected = true;
+          select.appendChild(o);
+        });
+        select.addEventListener('change', function () {
+          theme[key] = select.value;
+          markThemeDirty();
+        });
+        group.appendChild(select);
+        host.appendChild(group);
+      });
+
+    var resetBtn = el('button', 'admin-btn secondary', 'Réinitialiser aux valeurs par défaut');
+    resetBtn.type = 'button';
+    resetBtn.addEventListener('click', function () {
+      state.site.theme = clone(DEFAULT_THEME);
+      markThemeDirty();
+      renderThemeForm();
+    });
+    host.appendChild(resetBtn);
+  }
+
+  // Builds the exact string written between the <!-- THEME:vars --> sentinels
+  // in every page's <head>. Font values are looked up in the closed
+  // THEME_FONTS list (never taken as raw user text), so the output is always
+  // one of the pre-loaded, known-safe font stacks.
+  function fontStack(kind, value) {
+    var options = THEME_FONTS[kind];
+    for (var i = 0; i < options.length; i++) {
+      if (options[i].value === value) return options[i].stack;
+    }
+    return options[0].stack;
+  }
+  function buildThemeCss(theme) {
+    var t = theme || {};
+    var vars = [];
+    THEME_COLORS.forEach(function (def) {
+      vars.push('--' + (def.key === 'bgAlt' ? 'bg-alt' : def.key) + ':' + (t[def.key] || DEFAULT_THEME[def.key]) + ';');
+    });
+    vars.push('--font-body:' + fontStack('body', t.fontBody || DEFAULT_THEME.fontBody) + ';');
+    vars.push('--font-heading:' + fontStack('heading', t.fontHeading || DEFAULT_THEME.fontHeading) + ';');
+    return ':root{' + vars.join('') + '}';
   }
 
   function renderFooterLinksList() {
@@ -1110,12 +1231,12 @@
       })
       .then(function (file) {
         var html = decodeBase64(file.content);
-        html = replaceSentinel(html, 'title', '<title>' + escapeHtml(seo.title) + '</title>');
-        html = replaceSentinel(html, 'description', '<meta name="description" content="' + escapeHtml(seo.description) + '">');
-        html = replaceSentinel(html, 'og-title', '<meta property="og:title" content="' + escapeHtml(seo.ogTitle) + '">');
-        html = replaceSentinel(html, 'og-description', '<meta property="og:description" content="' + escapeHtml(seo.ogDescription) + '">');
+        html = replaceSentinel(html, 'SEO:title', '<title>' + escapeHtml(seo.title) + '</title>');
+        html = replaceSentinel(html, 'SEO:description', '<meta name="description" content="' + escapeHtml(seo.description) + '">');
+        html = replaceSentinel(html, 'SEO:og-title', '<meta property="og:title" content="' + escapeHtml(seo.ogTitle) + '">');
+        html = replaceSentinel(html, 'SEO:og-description', '<meta property="og:description" content="' + escapeHtml(seo.ogDescription) + '">');
         if (hasOgImage) {
-          html = replaceSentinel(html, 'og-image', '<meta property="og:image" content="' + escapeHtml(seo.ogImage) + '">');
+          html = replaceSentinel(html, 'SEO:og-image', '<meta property="og:image" content="' + escapeHtml(seo.ogImage) + '">');
         }
         var content = encodeBase64(html);
         return gh('/repos/' + OWNER + '/' + REPO + '/contents/' + path, {
@@ -1124,7 +1245,7 @@
         });
       })
       .then(function (res) {
-        if (res.status === 409 || res.status === 422) throw { conflict: true, seoConflict: true, path: path };
+        if (res.status === 409 || res.status === 422) throw { conflict: true, freshConflict: true, path: path };
         if (!res.ok) throw new Error('Échec de la publication de ' + path + ' (' + res.status + ').');
         return res.json();
       })
@@ -1137,8 +1258,35 @@
     return Object.keys(state.dirtySeo).some(function (k) { return state.dirtySeo[k]; });
   }
 
+  // Rewrites the <!-- THEME:vars --> sentinel of one page. Like SEO, this is
+  // always re-read right before being rewritten, so a conflict here is a
+  // brief race, not a stale local copy. Does NOT touch state.dirtyTheme
+  // itself — the caller only clears it once every page has succeeded (the
+  // theme applies site-wide, not per-page like SEO).
+  function publishThemeForPage(path, cssBlock) {
+    return gh('/repos/' + OWNER + '/' + REPO + '/contents/' + path + '?ref=' + BRANCH)
+      .then(function (res) {
+        if (!res.ok) throw new Error('Lecture de ' + path + ' impossible (' + res.status + ').');
+        return res.json();
+      })
+      .then(function (file) {
+        var html = decodeBase64(file.content);
+        html = replaceSentinel(html, 'THEME:vars', '<style>' + cssBlock + '</style>');
+        var content = encodeBase64(html);
+        return gh('/repos/' + OWNER + '/' + REPO + '/contents/' + path, {
+          method: 'PUT',
+          body: { message: 'Update theme via admin UI', content: content, sha: file.sha, branch: BRANCH }
+        });
+      })
+      .then(function (res) {
+        if (res.status === 409 || res.status === 422) throw { conflict: true, freshConflict: true, path: path };
+        if (!res.ok) throw new Error('Échec de la publication de ' + path + ' (' + res.status + ').');
+        return res.json();
+      });
+  }
+
   function publish() {
-    if (!state.dirtyPortfolio && !state.dirtySite && !anySeoDirty()) return;
+    if (!state.dirtyPortfolio && !state.dirtySite && !anySeoDirty() && !state.dirtyTheme) return;
     var btn = byId('publish-btn');
     btn.disabled = true;
     setStatus('info', 'Publication…');
@@ -1151,6 +1299,7 @@
     var dataSnapshot = clone(state.data);
     var siteSnapshot = clone(state.site);
     var seoPagesTouched = Object.keys(state.dirtySeo).filter(function (k) { return state.dirtySeo[k]; });
+    var themeTouched = state.dirtyTheme;
 
     var tasks = [];
     if (state.dirtyPortfolio) {
@@ -1163,23 +1312,40 @@
       var page = SEO_PAGES[pageKey];
       tasks.push(publishSeoForPage(pageKey, page[0], page[1], siteSnapshot.seo[pageKey]));
     });
+    if (themeTouched) {
+      var cssBlock = buildThemeCss(siteSnapshot.theme);
+      // Theme applies to every page at once (not per-page like SEO), so only
+      // clear dirtyTheme once ALL six pages have actually succeeded — a
+      // partial failure leaves it true and a retry safely republishes all six.
+      tasks.push(Promise.all(Object.keys(SEO_PAGES).map(function (pageKey) {
+        return publishThemeForPage(SEO_PAGES[pageKey][0], cssBlock);
+      })).then(function () { state.dirtyTheme = false; }));
+    }
+
+    // Every HTML page touched by this publish (SEO and/or theme) gets a
+    // cache-busting verify link — dedupe since a page can be in both sets.
+    var touchedPaths = seoPagesTouched.map(function (k) { return SEO_PAGES[k][0]; });
+    if (themeTouched) {
+      Object.keys(SEO_PAGES).forEach(function (k) {
+        if (touchedPaths.indexOf(SEO_PAGES[k][0]) === -1) touchedPaths.push(SEO_PAGES[k][0]);
+      });
+    }
 
     Promise.all(tasks)
       .then(function () {
         var msg = 'Publié sur ' + BRANCH + ' — le site se met à jour sous peu.';
-        if (!seoPagesTouched.length) {
+        if (!touchedPaths.length) {
           setStatus('ok', msg);
           return;
         }
-        msg += ' Les pages HTML modifiées (SEO) sont mises en cache jusqu’à 10 min par ' +
+        msg += ' Les pages HTML modifiées (SEO/thème) sont mises en cache jusqu’à 10 min par ' +
           'votre navigateur : un simple rechargement peut encore montrer l’ancienne version.';
         // GitHub Pages only ever serves the BRANCH it's configured for (dev,
         // normally) — a link built for an overridden ?branch=xxx wouldn't
         // actually show that branch's content, so only offer it when BRANCH
         // is the real live one.
         if (BRANCH === 'dev') {
-          var links = seoPagesTouched.map(function (pageKey) {
-            var path = SEO_PAGES[pageKey][0];
+          var links = touchedPaths.map(function (path) {
             return { label: 'Vérifier ' + path + ' →', url: PAGES_BASE + path + '?verif=' + Date.now() };
           });
           setStatusWithLinks('ok', msg, links);
@@ -1188,7 +1354,7 @@
         }
       })
       .catch(function (err) {
-        if (err && err.conflict && err.seoConflict) {
+        if (err && err.conflict && err.freshConflict) {
           // This file is always re-read right before being rewritten, so a
           // conflict here is a brief race (e.g. a double click), not a stale
           // local copy — no need to reload/export anything. dirtySeo[pageKey]
@@ -1203,7 +1369,7 @@
           setStatus('err', (err && err.message) || 'Erreur de publication.');
         }
       })
-      .then(function () { updateDirty(); btn.disabled = !(state.dirtyPortfolio || state.dirtySite || anySeoDirty()); });
+      .then(function () { updateDirty(); btn.disabled = !(state.dirtyPortfolio || state.dirtySite || anySeoDirty() || state.dirtyTheme); });
   }
 
   // ─── Conflict actions ────────────────────────────────────────
