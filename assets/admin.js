@@ -18,6 +18,16 @@
   };
   var API = 'https://api.github.com';
   var PAGES_BASE = 'https://ultra0magnus.github.io/LouisNicard/';
+  // Replaceable media: fixed filenames, so overwriting one keeps every
+  // existing HTML/JSON/JS reference (img src, og:image, download links,
+  // site.js iframe allowlist) pointing at the right place with no rewrite.
+  var MEDIA = [
+    { key: 'photo', label: 'Photo de profil', path: 'photo_louis.jpg', kind: 'image', mime: 'image/jpeg', accept: 'image/jpeg,.jpg,.jpeg' },
+    { key: 'background', label: 'Image de fond', path: 'background.jpg', kind: 'image', mime: 'image/jpeg', accept: 'image/jpeg,.jpg,.jpeg' },
+    { key: 'cavPdf', label: 'Rapport CAV (PDF)', path: 'CID06025197-Research-Paper-Quddus.pdf', kind: 'pdf', mime: 'application/pdf', accept: 'application/pdf,.pdf' },
+    { key: 'bdPdf', label: 'Rapport Bangladesh (PDF)', path: 'project-report.pdf', kind: 'pdf', mime: 'application/pdf', accept: 'application/pdf,.pdf' }
+  ];
+  var MEDIA_MAX_BYTES = 5 * 1024 * 1024; // 5 Mo
   var LANGS = [['en', 'EN'], ['fr', 'FR'], ['nb', 'NB'], ['sv', 'SV']];
   var LANG_NAMES = { en: 'English', fr: 'French', nb: 'Norwegian Bokmål', sv: 'Swedish' };
 
@@ -271,6 +281,7 @@
       renderProjectPagesForm();
       renderSeoForm();
     }
+    renderMediaCards();
   }
 
   function entryRow(summaryMain, summarySub, handlers) {
@@ -920,6 +931,142 @@
       if (isNew) state.data.projects.push(p);
       markDirty(); renderProjectList();
     });
+  }
+
+  // ─── Media upload (replace-in-place) ─────────────────────────
+  // Each media keeps a fixed filename, so uploading overwrites the existing
+  // file and every reference to it keeps working. Uploads commit immediately
+  // (their own GET-sha → PUT), separate from the staged JSON publish flow.
+  function setCardStatus(node, kind, msg, link) {
+    node.className = 'media-status ' + kind;
+    clear(node);
+    node.appendChild(document.createTextNode(msg));
+    if (link) {
+      node.appendChild(document.createTextNode(' '));
+      var a = el('a', 'status-link', link.label);
+      a.href = link.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      node.appendChild(a);
+    }
+  }
+
+  function renderMediaCards() {
+    var host = byId('media-cards');
+    if (!host) return;
+    clear(host);
+    MEDIA.forEach(function (def) {
+      var card = el('div', 'media-card');
+      card.appendChild(el('h3', 'subsection-title', def.label + ' — ' + def.path));
+
+      // Current file preview: images show a thumbnail (cache-busted at render
+      // time), PDFs show an open link.
+      var preview = el('div', 'media-preview');
+      if (def.kind === 'image') {
+        var img = el('img');
+        img.src = PAGES_BASE + def.path + '?t=' + Date.now();
+        img.alt = 'Aperçu de ' + def.path;
+        preview.appendChild(img);
+      } else {
+        var link = el('a', 'status-link', 'Ouvrir le PDF actuel →');
+        link.href = PAGES_BASE + def.path + '?t=' + Date.now();
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        preview.appendChild(link);
+      }
+      card.appendChild(preview);
+
+      var fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.accept = def.accept;
+      card.appendChild(fileInput);
+
+      var uploadBtn = el('button', 'admin-btn', 'Remplacer');
+      uploadBtn.type = 'button';
+      card.appendChild(uploadBtn);
+
+      var status = el('div', 'media-status');
+      card.appendChild(status);
+
+      // Instant local preview of the chosen file (before any upload).
+      fileInput.addEventListener('change', function () {
+        var f = fileInput.files && fileInput.files[0];
+        if (f && def.kind === 'image') {
+          preview.querySelector('img').src = URL.createObjectURL(f);
+        }
+        setCardStatus(status, '', '');
+      });
+
+      uploadBtn.addEventListener('click', function () {
+        var f = fileInput.files && fileInput.files[0];
+        if (!f) { setCardStatus(status, 'err', 'Choisissez d’abord un fichier.'); return; }
+        uploadMedia(def, f, uploadBtn, status, preview);
+      });
+
+      host.appendChild(card);
+    });
+  }
+
+  function uploadMedia(def, file, btn, status, preview) {
+    if (file.size > MEDIA_MAX_BYTES) {
+      setCardStatus(status, 'err', 'Fichier trop lourd (' + (file.size / 1048576).toFixed(1) +
+        ' Mo). Maximum 5 Mo — optimisez le fichier avant l’envoi.');
+      return;
+    }
+    if (file.type !== def.mime) {
+      setCardStatus(status, 'err', def.kind === 'image'
+        ? 'Merci de fournir une image JPEG (.jpg).'
+        : 'Merci de fournir un fichier PDF.');
+      return;
+    }
+
+    btn.disabled = true;
+    setCardStatus(status, 'info', 'Lecture du fichier…');
+
+    var reader = new FileReader();
+    reader.onerror = function () {
+      setCardStatus(status, 'err', 'Impossible de lire le fichier.');
+      btn.disabled = false;
+    };
+    reader.onload = function () {
+      // readAsDataURL yields "data:<mime>;base64,<payload>" — the API wants
+      // just the base64 payload. (encodeBase64() is UTF-8-string only, unfit
+      // for binary, so it is deliberately not reused here.)
+      var base64 = String(reader.result).split(',')[1] || '';
+      setCardStatus(status, 'info', 'Envoi en cours…');
+
+      gh('/repos/' + OWNER + '/' + REPO + '/contents/' + def.path + '?ref=' + BRANCH)
+        .then(function (res) {
+          if (res.status === 404) return null;           // new file, no sha
+          if (!res.ok) throw new Error('Lecture du fichier existant impossible (' + res.status + ').');
+          return res.json();
+        })
+        .then(function (existing) {
+          var body = { message: 'Upload ' + def.path + ' via admin UI', content: base64, branch: BRANCH };
+          if (existing && existing.sha) body.sha = existing.sha;
+          return gh('/repos/' + OWNER + '/' + REPO + '/contents/' + def.path, { method: 'PUT', body: body });
+        })
+        .then(function (res) {
+          if (res.status === 409 || res.status === 422) {
+            throw new Error('Conflit passager (le fichier a changé). Réessayez.');
+          }
+          if (!res.ok) throw new Error('Échec de l’envoi (' + res.status + ').');
+          return res.json();
+        })
+        .then(function () {
+          if (def.kind === 'image' && preview) {
+            preview.querySelector('img').src = PAGES_BASE + def.path + '?t=' + Date.now();
+          }
+          setCardStatus(status, 'ok',
+            'Envoyé sur ' + BRANCH + '. L’ancien fichier peut rester en cache ~10 min.',
+            BRANCH === 'dev' ? { label: 'Vérifier ' + def.path + ' →', url: PAGES_BASE + def.path + '?verif=' + Date.now() } : null);
+        })
+        .catch(function (err) {
+          setCardStatus(status, 'err', (err && err.message) || 'Erreur lors de l’envoi.');
+        })
+        .then(function () { btn.disabled = false; });
+    };
+    reader.readAsDataURL(file);
   }
 
   // ─── Publish ─────────────────────────────────────────────────

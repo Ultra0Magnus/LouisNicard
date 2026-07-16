@@ -156,6 +156,25 @@ cache-busting query string appended — clicking it opens the live page in a
 new tab guaranteed to bypass the browser cache, no manual hard reload
 needed.
 
+### Media (photo, background, PDFs)
+
+The **Médias** tab replaces the four fixed media files in place:
+`photo_louis.jpg` (profile photo), `background.jpg` (hero background),
+`CID06025197-Research-Paper-Quddus.pdf` (CAV report), and
+`project-report.pdf` (Bangladesh report). Because the filename never
+changes, every reference to a file (image `src`, `og:image`, footer
+download links, and the deferred-iframe allowlist in `assets/site.js`)
+keeps working with no edit needed.
+
+Each card shows the current file, lets you pick a replacement, and uploads
+it. Constraints: **max 5 MB**, **JPEG only** for the two image slots (keeps
+the `.jpg` content-type correct) and **PDF only** for the two report slots.
+Unlike text edits, a media upload **commits immediately** — it does its own
+GitHub API write on the **Remplacer** click and is independent of the
+**Publier les modifications** button. The same 10-minute page/CDN cache
+applies, so after a successful upload the card shows a cache-busting
+**"Vérifier … →"** link to confirm the new file right away.
+
 ## Analytics hook
 
 Pages include a lightweight tracking hook via `assets/site.js`.
