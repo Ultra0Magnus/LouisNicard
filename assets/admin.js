@@ -958,7 +958,7 @@
         });
       })
       .then(function (res) {
-        if (res.status === 409 || res.status === 422) throw { conflict: true, path: path };
+        if (res.status === 409 || res.status === 422) throw { conflict: true, seoConflict: true, path: path };
         if (!res.ok) throw new Error('Échec de la publication de ' + path + ' (' + res.status + ').');
         return res.json();
       })
@@ -1008,7 +1008,15 @@
         setStatus('ok', msg);
       })
       .catch(function (err) {
-        if (err && err.conflict) {
+        if (err && err.conflict && err.seoConflict) {
+          // This file is always re-read right before being rewritten, so a
+          // conflict here is a brief race (e.g. a double click), not a stale
+          // local copy — no need to reload/export anything. dirtySeo[pageKey]
+          // is still true, so the publish button stays enabled for a retry.
+          setStatus('err', 'Conflit passager en republiant ' + err.path +
+            ' — vos autres modifications ont bien été publiées. Cliquez à nouveau sur ' +
+            '« Publier les modifications » pour republier cette page.');
+        } else if (err && err.conflict) {
           setStatus('err', 'Conflit : ' + err.path + ' a changé sur GitHub.');
           byId('conflict-overlay').classList.add('show');
         } else {
