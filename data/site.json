@@ -178,13 +178,13 @@
   },
   "theme": {
     "navy": "#1b2d5a",
-    "navy2": "#ff0000",
+    "navy2": "#2c4080",
     "text": "#1c1c1c",
     "muted": "#686868",
     "bg": "#ffffff",
     "bgAlt": "#f5f4f0",
-    "border": "#ff0000",
-    "fontBody": "Inter",
-    "fontHeading": "DM Serif Display"
+    "border": "#d6d3cb",
+    "fontBody": "Roboto",
+    "fontHeading": "Merriweather"
   }
 }
