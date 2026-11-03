@@ -4,73 +4,92 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- SEO:title -->
-    <title>Bangladesh Solar Highway Project | Report & Map</title>
+    <title>Bangladesh Highway Solar Potential | Louis Nicard</title>
     <!-- /SEO:title -->
     <!-- SEO:description -->
-    <meta name="description" content="Project page with the Bangladesh highway solar report and interactive ArcGIS map.">
+    <meta name="description" content="Group study for the World Bank mapping solar power potential in Bangladesh’s national highway right-of-way using GIS exclusion and AHP ranking.">
     <!-- /SEO:description -->
     <meta name="robots" content="index, follow">
-    <meta name="analytics-endpoint" content="">
+    <meta name="author" content="Louis Nicard">
+    <meta name="theme-color" content="#1b2d5a">
 
     <link rel="canonical" href="https://ultra0magnus.github.io/LouisNicard/methodology_en.html">
     <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Louis Nicard">
+    <meta property="og:locale" content="en_GB">
     <!-- SEO:og-title -->
-    <meta property="og:title" content="Bangladesh Solar Highway Project">
+    <meta property="og:title" content="Bangladesh Highway Solar Potential | Louis Nicard">
     <!-- /SEO:og-title -->
     <!-- SEO:og-description -->
-    <meta property="og:description" content="Explore the project report and interactive map for the highway right-of-way solar feasibility study.">
+    <meta property="og:description" content="Group study for the World Bank: solar power potential in Bangladesh’s highway right-of-way, with report and interactive map.">
     <!-- /SEO:og-description -->
     <meta property="og:url" content="https://ultra0magnus.github.io/LouisNicard/methodology_en.html">
+    <!-- SEO:og-image -->
+    <meta property="og:image" content="https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg">
+    <!-- /SEO:og-image -->
+    <meta property="og:image:alt" content="Portrait of Louis Nicard">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/tailwind.css">
     <link rel="stylesheet" href="assets/styles.css">
     <!-- THEME:vars -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;family=Merriweather&amp;display=swap">
     <style>:root{--navy:#1b2d5a;--navy2:#2c4080;--text:#1c1c1c;--muted:#686868;--bg:#ffffff;--bg-alt:#f5f4f0;--border:#d6d3cb;--font-body:'Roboto', system-ui, sans-serif;--font-heading:'Merriweather', Georgia, serif;}</style>
     <!-- /THEME:vars -->
 </head>
-<body class="bg-gray-100 text-gray-800 project-split-page">
+<body class="project-split-page">
+    <!-- PAGE:body -->
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header class="site-header shadow-md w-full z-10 flex-shrink-0" role="banner">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center gap-4">
+    <header class="site-header project-header" role="banner">
+        <div class="page-header-inner container mx-auto px-6 py-4">
             <div>
-                <h1 id="methodology-heading" class="text-2xl font-bold text-gray-900">Bangladesh Solar Highway Right-Of-Way Project</h1>
-                <p id="methodology-subheading" class="text-indigo-700">Report and interactive map</p>
+                <h1 id="methodology-heading" class="page-title text-2xl">Solar Power Potential in Bangladesh's Highway Right-of-Way</h1>
+                <p id="methodology-subheading" class="page-subtitle">Group project for the World Bank — report and interactive map</p>
             </div>
-            <a id="methodology-back-link" href="index.html#projects" data-track="back_home" class="bg-indigo-700 text-white font-bold py-2 px-4 hover:bg-indigo-800 transition duration-300">&larr; Back to Home</a>
+            <nav aria-label="Back navigation">
+                <a id="methodology-back-link" href="index.html#projects" class="back-link">← Back to Home</a>
+            </nav>
         </div>
     </header>
 
     <main id="main-content" class="project-split-main">
-        <section class="content-column" aria-labelledby="report-col-title">
-            <h2 id="report-col-title" class="text-xl">Project Report (PDF)</h2>
-            <div class="deferred-panel" id="bangladesh-report-panel">
-                <p id="methodology-report-deferred-text">The report loads only when requested to improve initial performance.</p>
-                <button id="methodology-report-load-btn" class="deferred-load-btn" data-load-target="bangladesh-report-frame" data-track="load_report">Load report</button>
-            </div>
-            <iframe id="bangladesh-report-frame" class="embed-frame" title="Bangladesh project report PDF" hidden></iframe>
-        </section>
+        <div id="methodology-summary" class="project-summary"><section class="summary-block"><h3 class="summary-heading">Context</h3><p>Bangladesh is the world's 7th most densely populated country, with electricity consumption per capita at 17.3% of the world average and an estimated 0.65% of its energy from solar in 2023.</p><p>With land at a premium, national highway right-of-way (ROW) could host solar panels powering road lighting, traffic lights and ITS equipment, or feeding the grid. At the World Bank's request, our group of eight MSc students at Imperial College London assessed highways N1–N8 at macro level for Bangladesh's Roads and Highways Department.</p></section><section class="summary-block"><h3 class="summary-heading">Approach</h3><p>Unsuitable areas were excluded with GIS overlays of nine criteria defined with the World Bank, including flood and seismic risk, population density above 1,500 inhab/km², slopes over 5%, protected areas, pipelines and segments under 5 km.</p><p>The 27 remaining segments were ranked with an Analytic Hierarchy Process (AHP) over seven criteria, with separate grid-connected and off-grid scores. Solar yield for three commercial panels was compared with a standardised LED lighting demand, alongside policy, PPP and stakeholder reviews.</p></section><section class="summary-block"><h3 class="summary-heading">Key results</h3><ul class="summary-list"><li>27 candidate segments identified; segment 4 on the N1 (Dhaka–Cumilla–Chattogram–Teknaf) ranked first on both grid-connected (54.57) and off-grid (60.89) indices.</li><li>Total solar potential of the 27 segments: 329.7–382.8 million kWh/year, depending on panel supplier.</li><li>Estimated national highway lighting demand: 40.7 million kWh/year over 2,185 km, assuming LED lighting 12 hours per night.</li><li>The top four ranked segments alone exceed this demand; in a worst case (monsoon −36%, soiling −15%), six or seven segments suffice.</li><li>Recommendations: a pilot on N1 segment 4, formal ROW delineation, and Battery-as-a-Service for off-grid sections.</li></ul></section><section class="summary-block"><h3 class="summary-heading">Tools</h3><div class="tech-pills"><span class="tech-pill">ArcGIS Online</span><span class="tech-pill">GIS exclusion mapping</span><span class="tech-pill">Analytic Hierarchy Process (AHP)</span><span class="tech-pill">multi-criteria analysis</span><span class="tech-pill">solar yield estimation</span><span class="tech-pill">road-lighting demand estimation (BS 5489-1</span><span class="tech-pill">BS EN 13201)</span></div></section></div>
 
-        <section class="content-column" aria-labelledby="map-col-title">
-            <h2 id="map-col-title" class="text-xl">Interactive Project Map</h2>
-            <div class="deferred-panel" id="bangladesh-map-panel">
-                <p id="methodology-map-deferred-text">The interactive ArcGIS map is loaded on demand for better speed and resilience on slower networks.</p>
-                <button id="methodology-map-load-btn" class="deferred-load-btn" data-load-target="bangladesh-map-frame" data-track="load_map">Load map</button>
-            </div>
-            <iframe id="bangladesh-map-frame" class="embed-frame" title="Interactive ArcGIS project map" hidden></iframe>
-        </section>
+        <div class="project-split-columns">
+            <section class="content-column" aria-labelledby="report-col-title">
+                <h2 id="report-col-title">Project Report (PDF)</h2>
+                <div class="deferred-panel" id="bangladesh-report-panel">
+                    <p id="methodology-report-deferred-text">The full report (PDF, 1.6 MB) loads only when you ask for it.</p>
+                    <button id="methodology-report-load-btn" class="deferred-load-btn" type="button" data-load-target="bangladesh-report-frame">Load report</button>
+                    <a class="deferred-open-link" href="project-report.pdf" target="_blank" rel="noopener">Open the PDF in a new tab</a>
+                </div>
+                <iframe id="bangladesh-report-frame" class="embed-frame" title="Bangladesh project report PDF" hidden=""></iframe>
+            </section>
+
+            <section class="content-column" aria-labelledby="map-col-title">
+                <h2 id="map-col-title">Interactive Project Map</h2>
+                <div class="deferred-panel" id="bangladesh-map-panel">
+                    <p id="methodology-map-deferred-text">The interactive ArcGIS map is loaded on demand for better speed and resilience on slower networks.</p>
+                    <button id="methodology-map-load-btn" class="deferred-load-btn" type="button" data-load-target="bangladesh-map-frame">Load map</button>
+                    <a class="deferred-open-link" href="https://imperialcollege.maps.arcgis.com/apps/instant/atlas/index.html?appid=b4583745aeb949bb82099ee1c5dc8469" target="_blank" rel="noopener noreferrer">Open the map in a new tab</a>
+                </div>
+                <iframe id="bangladesh-map-frame" class="embed-frame" title="Interactive ArcGIS project map" hidden=""></iframe>
+            </section>
+        </div>
     </main>
 
     <footer class="bg-gray-900 text-white py-8 pro-footer" role="contentinfo">
         <div class="container mx-auto px-6 text-center">
-            <a id="methodology-download-link" href="project-report.pdf" download data-track="download_report">Download PDF report</a>
-            <p class="mt-4 text-sm text-gray-300">&copy; <span id="current-year">2025</span> Louis Nicard. All rights reserved.</p>
+            <a id="methodology-download-link" href="project-report.pdf" download="">Download the report (PDF, 1.6 MB)</a>
+            <p class="mt-4 text-sm text-gray-300">© <span id="current-year">2026</span> Louis Nicard. All rights reserved.</p>
         </div>
     </footer>
-
+    <!-- /PAGE:body -->
     <script src="assets/render.js" defer></script>
     <script src="assets/site.js" defer></script>
 </body>

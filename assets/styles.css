@@ -1,6 +1,6 @@
-/* Closed set of theme font choices (admin Thème tab) — all preloaded here so
-   switching between them never needs a new network request per page. */
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Playfair+Display&family=Merriweather&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap');
+/* Site styles, loaded after the compiled Tailwind utilities (assets/tailwind.css).
+   Fonts are loaded by the THEME:vars block in each page <head>, which also
+   overrides the colour and font variables below. */
 
 :root {
   --navy:   #1b2d5a;
@@ -11,18 +11,24 @@
   --bg-alt: #f5f4f0;
   --border: #d6d3cb;
   --radius: 0;
-  --font-body:    'Inter', system-ui, sans-serif;
-  --font-heading: 'DM Serif Display', Georgia, serif;
+  --font-body:    'Roboto', system-ui, sans-serif;
+  --font-heading: 'Merriweather', Georgia, serif;
+  /* Light accent used on dark (navy) backgrounds: 6:1 on --navy. */
+  --on-dark-accent: #97afd4;
+  /* Height of the sticky header, so in-page anchors land below it. */
+  --header-offset: 6rem;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-offset);
+}
 
-/* ─── Reset AI-slop body gradient ─────────────────── */
 body {
   font-family: var(--font-body);
-  color: var(--text) !important;
-  background: var(--bg) !important;
-  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
   font-size: 1rem;
 }
 
@@ -35,7 +41,6 @@ body {
   padding: 0.5rem 1rem;
   background: #111;
   color: #fff;
-  border-radius: 0;
   transition: top 0.2s;
 }
 .skip-link:focus { top: 1rem; }
@@ -45,63 +50,113 @@ a, button { transition: color 0.15s, background-color 0.15s; }
 a:focus-visible, button:focus-visible {
   outline: 2px solid var(--navy);
   outline-offset: 2px;
-  border-radius: 0;
 }
+/* On dark backgrounds (header, footer, hero, skip link) a navy ring would be
+   invisible: use white. */
+.skip-link:focus-visible,
+.site-header a:focus-visible,
+.site-header button:focus-visible,
+.pro-footer a:focus-visible,
+#profile a:focus-visible {
+  outline-color: #fff;
+}
+/* The white hero button gets a white ring plus a navy gap so the ring reads
+   as separate from the button itself. */
+.btn-primary:focus-visible { box-shadow: 0 0 0 2px var(--navy); }
 
-/* ─── Header — dark navy, no blur ────────────────── */
+/* ─── Header — dark navy ─────────────────────────── */
 .site-header {
-  background: var(--navy) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border-bottom: none !important;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--navy);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 
-/* Name */
-.site-header h1 { color: #ffffff !important; }
-
-/* Subtitle under name (Transport & Civil Engineer) */
-.site-header .text-indigo-700,
-.site-header .text-sm.text-indigo-700 {
-  color: #97afd4 !important;
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
 }
 
-/* Nav links */
+.site-name {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+.site-headline {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: var(--on-dark-accent);
+}
+
+/* Main nav */
 .site-nav { display: flex; flex-wrap: wrap; gap: 0; }
 .site-nav a {
   font-weight: 500;
   font-size: 0.875rem;
-  color: rgba(255,255,255,0.65) !important;
-  border-radius: 0;
+  color: rgba(255,255,255,0.65);
   padding: 0.4rem 0.8rem;
 }
 .site-nav a:hover {
-  color: #fff !important;
+  color: #fff;
   background: rgba(255,255,255,0.08);
 }
 
-/* Language selector pills inside dark header */
-.site-header .text-sm a {
-  color: rgba(255,255,255,0.45) !important;
+/* Language selector */
+.lang-nav {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
-.site-header .text-sm a:hover {
-  color: rgba(255,255,255,0.85) !important;
-  background: none !important;
+.lang-nav a { color: rgba(255,255,255,0.72); }
+.lang-nav a:hover { color: #fff; }
+.lang-nav a[aria-current="page"] { color: #fff; font-weight: 700; }
+.lang-nav span { margin: 0 0.25rem; color: rgba(255,255,255,0.45); }
+
+/* Project pages: heading block and back link */
+.project-header { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
+.page-header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
 }
-.site-header .text-sm .font-bold      { color: #ffffff !important; }
-.site-header .text-sm .text-gray-400,
-.site-header .text-sm .text-gray-500  { color: rgba(255,255,255,0.2) !important; }
+.page-title { font-weight: 700; color: #fff; }
+.page-subtitle { color: var(--on-dark-accent); }
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 0.55rem 1.1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: transparent;
+}
+.back-link:hover { background: rgba(255,255,255,0.1); }
 
 /* ─── Section headings — serif ───────────────────── */
 .section-title {
   font-family: var(--font-heading);
   font-size: 1.85rem;
   font-weight: 400;
-  color: var(--navy) !important;
+  color: var(--navy);
   letter-spacing: 0;
   line-height: 1.25;
 }
 
-/* Section subtitle — plain uppercase label, no pill */
+/* Section subtitle — plain uppercase label */
 .section-subtitle {
   display: inline-block;
   font-family: var(--font-body);
@@ -110,9 +165,6 @@ a:focus-visible, button:focus-visible {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
-  background: none !important;
-  padding: 0;
-  border-radius: 0;
   margin-bottom: 0.45rem;
 }
 
@@ -120,31 +172,33 @@ a:focus-visible, button:focus-visible {
 .site-section {
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: none;
   padding: 2rem;
 }
 
 /* ─── Hero ───────────────────────────────────────── */
+.site-section.hero-section { padding: 0; }
 .hero-overlay {
   background: linear-gradient(140deg, rgba(8,14,38,0.90), rgba(27,45,90,0.82));
 }
+/* The label sits on the dark overlay: the muted grey would be ~2:1 there. */
+.hero-section .section-subtitle { color: var(--on-dark-accent); }
 
-/* Hero title — serif */
-#profile-title {
-  font-family: var(--font-heading) !important;
-  font-weight: 400 !important;
-  letter-spacing: 0 !important;
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: 1.875rem;
+  line-height: 1.25;
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: 1rem;
 }
 
 .hero-cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 
-/* ─── Buttons — flat, no glow ────────────────────── */
+/* ─── Buttons — flat ─────────────────────────────── */
 .btn-primary, .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius);
   padding: 0.65rem 1.4rem;
   font-weight: 600;
   font-size: 0.9rem;
@@ -154,38 +208,34 @@ a:focus-visible, button:focus-visible {
 .btn-primary {
   background: #fff;
   color: var(--navy);
-  box-shadow: none;
 }
-.btn-primary:hover  { background: #dde4f2; transform: none; box-shadow: none; }
+.btn-primary:hover { background: #dde4f2; }
 .btn-secondary {
   background: transparent;
   color: #fff;
   border: 1px solid rgba(255,255,255,0.4);
 }
-.btn-secondary:hover { background: rgba(255,255,255,0.1); transform: none; }
+.btn-secondary:hover { background: rgba(255,255,255,0.1); }
 
-/* ─── Timeline ───────────────────────────────────── */
+/* ─── Timeline (experience) ──────────────────────── */
 .timeline-wrap {
   border-left: 1px solid var(--border);
   margin-left: 0.65rem;
   display: flex;
   flex-direction: column;
-  gap: 0;
 }
 
 .timeline-item {
   position: relative;
   background: var(--bg);
-  border: none;
   border-bottom: 1px solid var(--border);
-  border-radius: 0;
-  padding: 1.4rem 1.4rem 1.4rem 1.75rem;
-  box-shadow: none;
+  padding: 1.4rem 1.4rem 1.4rem 2rem;
   transition: background 0.15s;
 }
 .timeline-item:last-child { border-bottom: none; }
-.timeline-item:hover     { background: var(--bg-alt); transform: none; box-shadow: none; }
+.timeline-item:hover      { background: var(--bg-alt); }
 
+/* Square marker centred on the 1px line (item edge = right side of the line). */
 .timeline-item::before {
   content: '';
   position: absolute;
@@ -193,60 +243,59 @@ a:focus-visible, button:focus-visible {
   top: 1.7rem;
   width: 9px;
   height: 9px;
-  border-radius: 0;
   background: var(--navy);
   border: 2px solid var(--bg);
-  box-shadow: none;
 }
 
-/* Company name — serif */
-.timeline-item h3 {
-  font-family: var(--font-heading) !important;
-  font-weight: 400 !important;
-  color: var(--navy) !important;
+.timeline-date {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+.timeline-org {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 400;
+  color: var(--navy);
+}
+.timeline-desc {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--muted);
 }
 
-/* Date */
-.timeline-item p.text-gray-400 { color: var(--muted) !important; }
-
-/* Description */
-.timeline-item p.text-gray-600 { color: var(--muted) !important; }
-
-/* Role badge — italic text, no pill */
+/* Role — italic text, no pill */
 .role-badge {
   display: inline-block;
   margin-top: 0.15rem;
   margin-bottom: 0.35rem;
   font-size: 0.82rem;
-  font-weight: 400;
   font-style: italic;
   color: var(--muted);
-  background: none;
-  padding: 0;
-  border-radius: 0;
-  letter-spacing: 0;
-  text-transform: none;
 }
+/* Entry without a description: no dangling gap under the role. */
+.role-badge:last-child { margin-bottom: 0; }
 
 /* ─── Project cards ──────────────────────────────── */
 .project-card {
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: none;
   background: var(--bg);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   transition: border-color 0.15s;
 }
-.project-card:hover { border-color: var(--navy); transform: none; box-shadow: none; }
-
-/* Hide the 6-px gradient rainbow bar */
-.project-card-header { display: none; }
+.project-card:hover { border-color: var(--navy); }
 
 .project-card-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
 
-/* Project category tag — plain uppercase */
+/* Category tag — plain uppercase */
 .project-tag {
   display: inline-block;
   font-size: 0.65rem;
@@ -254,16 +303,9 @@ a:focus-visible, button:focus-visible {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
-  background: none;
-  padding: 0;
-  border-radius: 0;
   margin-bottom: 0.5rem;
 }
-.project-tag.energy,
-.project-tag.mobility,
-.project-tag.dev { color: var(--muted); background: none; }
 
-/* Project card title — serif */
 .project-card h3 {
   font-family: var(--font-heading);
   font-size: 1.05rem;
@@ -271,7 +313,6 @@ a:focus-visible, button:focus-visible {
   line-height: 1.4;
   color: var(--navy);
   margin-bottom: 0.6rem;
-  letter-spacing: 0;
 }
 
 .project-card p {
@@ -307,22 +348,27 @@ a:focus-visible, button:focus-visible {
   background: var(--bg-alt);
   border: 1px solid var(--border);
   padding: 0.15rem 0.5rem;
-  border-radius: var(--radius);
 }
 
-/* ─── Skill pills — override Tailwind colors ──────── */
+/* ─── Skills ─────────────────────────────────────── */
+.skills-heading {
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+.skill-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.skill-list + .skills-heading { margin-top: 1.25rem; }
+
 .skill-pill {
-  font-size: 0.82rem !important;
-  font-weight: 500 !important;
-  background: var(--bg-alt) !important;
-  color: var(--text) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: var(--radius) !important;
-  padding: 0.2rem 0.65rem !important;
+  font-size: 0.82rem;
+  font-weight: 500;
+  background: var(--bg-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.2rem 0.65rem;
 }
-
-/* ─── Skills section headings ────────────────────── */
-.site-section h3.text-gray-700 { color: var(--text) !important; }
 
 /* ─── Education ──────────────────────────────────── */
 .edu-entry {
@@ -338,19 +384,54 @@ a:focus-visible, button:focus-visible {
 .edu-dot {
   width: 8px;
   height: 8px;
-  border-radius: 0;
   background: var(--navy);
   margin-top: 0.5rem;
   flex-shrink: 0;
 }
 
-.edu-entry p.font-bold   { color: var(--navy) !important; }
-.edu-entry p.text-gray-500 { color: var(--muted) !important; }
+.edu-school { font-weight: 700; color: var(--navy); }
+.edu-meta   { font-size: 0.875rem; line-height: 1.25rem; color: var(--muted); }
 
 /* ─── Footer ─────────────────────────────────────── */
-.pro-footer { border-top: none; }
 .pro-footer a { text-decoration: underline; text-underline-offset: 2px; }
-.pro-footer a:hover { color: #97afd4; }
+.pro-footer a:hover { color: var(--on-dark-accent); }
+
+/* ─── 404 page ──────────────────────────────────── */
+.not-found-links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
+.not-found-links a {
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.not-found-links a:hover { color: var(--muted); }
+
+/* ─── Project pages: summary (filled by render.js) ── */
+.project-summary {
+  max-width: 48rem;
+  margin: 0 auto 2.5rem;
+}
+.project-summary:empty { display: none; }
+
+.summary-block + .summary-block { margin-top: 1.75rem; }
+.summary-heading {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--navy);
+  margin-bottom: 0.6rem;
+}
+.summary-block p { line-height: 1.7; }
+.summary-block p + p { margin-top: 0.75rem; }
+.summary-list {
+  list-style: square;
+  padding-left: 1.25rem;
+}
+.summary-list li + li { margin-top: 0.35rem; }
+.summary-list li::marker { color: var(--navy); }
+.summary-block .tech-pills { margin-bottom: 0; }
+.summary-block .tech-pill { font-size: 0.72rem; }
 
 /* ─── Embed / deferred frames ────────────────────── */
 .content-column {
@@ -358,21 +439,22 @@ a:focus-visible, button:focus-visible {
   display: flex;
   flex-direction: column;
   background: var(--bg);
-  border-radius: var(--radius);
   border: 1px solid var(--border);
-  box-shadow: none;
   overflow: hidden;
 }
 .content-column h2 {
   padding: 1rem 1.25rem;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
   font-weight: 600;
   color: var(--navy);
   border-bottom: 1px solid var(--border);
 }
-.embed-frame   { width: 100%; border: none; flex-grow: 1; min-height: 70vh; }
+.site-section.report-panel { padding: 1rem; }
+.embed-frame { width: 100%; border: none; flex-grow: 1; min-height: 70vh; }
 .deferred-panel {
   padding: 1.5rem;
-  min-height: 70vh;
+  min-height: 16rem;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -385,38 +467,108 @@ a:focus-visible, button:focus-visible {
   background: var(--navy);
   color: #fff;
   border: 0;
-  border-radius: var(--radius);
   padding: 0.65rem 1.15rem;
   font-weight: 600;
 }
-.deferred-load-btn:hover { background: var(--navy2); transform: none; }
+.deferred-load-btn:hover { background: var(--navy2); }
+.deferred-open-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.deferred-open-link:hover { color: var(--muted); }
 
-/* ─── Project split pages ────────────────────────── */
+/* ─── Project split page (Bangladesh) ────────────── */
 .project-split-page {
-  margin: 0; padding: 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
+.project-split-page .site-header { position: static; }
 .project-split-main {
   width: min(1180px, calc(100% - 2rem));
   margin-inline: auto;
   flex-grow: 1;
   display: flex;
+  flex-direction: column;
   gap: 1rem;
   padding: 1rem 0 1.5rem;
 }
-
-/* ─── Responsive ─────────────────────────────────── */
-@media (max-width: 900px) {
-  .project-split-main { flex-direction: column; }
+.project-split-columns {
+  flex-grow: 1;
+  display: flex;
+  gap: 1rem;
+}
+.project-split-main > .project-summary {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 1.5rem 1.25rem;
+}
+@media (min-width: 900px) {
+  .project-split-main > .project-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 2.5rem;
+  }
+  .project-split-main > .project-summary:empty { display: none; }
+  .project-split-main > .project-summary .summary-block + .summary-block { margin-top: 0; }
 }
 
-@media (max-width: 768px) {
+/* ─── Responsive ─────────────────────────────────── */
+@media (max-width: 899.98px) {
+  .project-split-columns { flex-direction: column; }
+}
+
+/* Compact header: name + language on one row, nav as one scrollable row. */
+@media (max-width: 1023.98px) {
+  :root { --header-offset: 6.5rem; }
+  .header-inner {
+    flex-wrap: wrap;
+    row-gap: 0.15rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+  .header-brand { flex: 1 1 auto; min-width: 0; }
+  .site-name { font-size: 1.25rem; line-height: 1.6rem; }
+  .site-headline { font-size: 0.8rem; line-height: 1.15rem; }
+  .lang-nav { order: 2; }
+  .site-nav {
+    order: 3;
+    flex: 0 0 auto;
+    width: calc(100% + 3rem);
+    margin: 0 -1.5rem -0.45rem;
+    padding: 0 0.7rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  /* Inside a scroll container an outer ring would be clipped. */
+  .site-nav a:focus-visible { outline-offset: -2px; }
+}
+
+/* On phones the headline would wrap and push the sticky header past ~110px;
+   the hero title right below already says the same thing. */
+@media (max-width: 479.98px) {
+  .site-headline { display: none; }
+}
+
+@media (max-width: 767.98px) {
   .site-section       { padding: 1.25rem; }
   .section-title      { font-size: 1.5rem; }
   .hero-cta-row       { flex-direction: column; align-items: stretch; }
   .btn-primary,
   .btn-secondary      { width: 100%; justify-content: center; }
-  .site-nav           { justify-content: flex-start; }
+  .project-header     { position: static; }
+  .page-header-inner  { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

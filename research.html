@@ -4,44 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- SEO:title -->
-    <title>Impact of CAVs | Research Project Details</title>
+    <title>Impact of CAVs on Paris's Ring Road | Louis Nicard</title>
     <!-- /SEO:title -->
     <!-- SEO:description -->
-    <meta name="description" content="Research details and report viewer for the CAV impact case study on Paris's ring road.">
+    <meta name="description" content="SUMO microsimulation of 0–100% connected and autonomous vehicle penetration on Paris’s Périphérique, comparing Krauss and IDM car-following models.">
     <!-- /SEO:description -->
     <meta name="robots" content="index, follow">
-    <meta name="analytics-endpoint" content="">
+    <meta name="author" content="Louis Nicard">
+    <meta name="theme-color" content="#1b2d5a">
 
     <link rel="canonical" href="https://ultra0magnus.github.io/LouisNicard/research.html">
     <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Louis Nicard">
+    <meta property="og:locale" content="en_GB">
     <!-- SEO:og-title -->
-    <meta property="og:title" content="Impact of CAVs | Research Project">
+    <meta property="og:title" content="Impact of CAVs on Paris's Ring Road | Louis Nicard">
     <!-- /SEO:og-title -->
     <!-- SEO:og-description -->
-    <meta property="og:description" content="Read the project report about CAV penetration rates and their effects on Paris's ring road.">
+    <meta property="og:description" content="Research project: how connected and autonomous vehicles change traffic on Paris’s ring road (SUMO microsimulation).">
     <!-- /SEO:og-description -->
     <meta property="og:url" content="https://ultra0magnus.github.io/LouisNicard/research.html">
+    <!-- SEO:og-image -->
+    <meta property="og:image" content="https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg">
+    <!-- /SEO:og-image -->
+    <meta property="og:image:alt" content="Portrait of Louis Nicard">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/tailwind.css">
     <link rel="stylesheet" href="assets/styles.css">
     <!-- THEME:vars -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;family=Merriweather&amp;display=swap">
     <style>:root{--navy:#1b2d5a;--navy2:#2c4080;--text:#1c1c1c;--muted:#686868;--bg:#ffffff;--bg-alt:#f5f4f0;--border:#d6d3cb;--font-body:'Roboto', system-ui, sans-serif;--font-heading:'Merriweather', Georgia, serif;}</style>
     <!-- /THEME:vars -->
 </head>
-<body class="bg-gray-100 text-gray-800">
+<body>
+    <!-- PAGE:body -->
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header class="site-header shadow-md sticky top-0 z-10" role="banner">
-        <div class="container mx-auto px-6 py-5 flex justify-between items-center">
+    <header class="site-header project-header" role="banner">
+        <div class="page-header-inner container mx-auto px-6 py-5">
             <div>
-                <h1 id="research-heading" class="text-3xl font-bold text-gray-900">CAV Research Project</h1>
-                <p id="research-subheading" class="text-lg text-indigo-700">Paris Ring Road Case Study</p>
+                <h1 id="research-heading" class="page-title text-2xl md:text-3xl">CAV Research Project</h1>
+                <p id="research-subheading" class="page-subtitle text-lg">Paris Ring Road Case Study</p>
             </div>
             <nav aria-label="Back navigation">
-                <a id="research-back-link" href="index.html#projects" data-track="back_home" class="text-gray-700 hover:text-indigo-700 px-3 py-2 font-semibold">Back to Main Page</a>
+                <a id="research-back-link" href="index.html#projects" class="back-link">Back to Main Page</a>
             </nav>
         </div>
     </header>
@@ -51,26 +62,29 @@
             <div class="text-center mb-10">
                 <span id="research-section-label" class="section-subtitle" aria-hidden="true">Research project</span>
                 <h2 id="project-title" class="section-title mb-4">Project Report</h2>
-                <p id="research-intro" class="text-xl">The Impact of CAVs: A case study of Paris's ring road.</p>
+                <p id="research-intro" class="text-xl">The Impact of Connected and Autonomous Vehicles: a case study of Paris's ring road, the Périphérique.</p>
             </div>
 
-            <div class="site-section p-4">
+            <div id="research-summary" class="project-summary"><section class="summary-block"><h3 class="summary-heading">Context</h3><p>Paris's Boulevard Périphérique is a 35 km urban ring road handling nearly a quarter of all Parisian trips. In June 2025 its mean speed was 33.1 km/h over the day, falling to 24.3 km/h between 4 pm and 8 pm, when congestion reached 47.8%.</p><p>As connected and autonomous vehicles (CAVs) arrive, roads will carry mixed traffic for an extended period, yet the effect of CAV–human interactions on dense urban ring roads is little studied, and no case study existed for this ring road.</p></section><section class="summary-block"><h3 class="summary-heading">Approach</h3><p>Five scenarios (0%, 30%, 50%, 70% and 100% CAV penetration) were simulated in SUMO: first on a simplified 6.6 km ring at 1,410 veh/h, then on a larger hand-drawn network with five major interchanges, about half the real length, at around 2,600 veh/h.</p><p>CAVs and human-driven vehicles (HDVs) received distinct parameters (reaction time 0.6 s vs 1.2 s), and the Krauss and IDM car-following models were compared. Mean speed, waiting time, time loss and stop count were computed in Python.</p></section><section class="summary-block"><h3 class="summary-heading">Key results</h3><ul class="summary-list"><li>Krauss model: mean speed rose from 8.64 m/s (0% CAV) to 12.85 m/s (100% CAV); mean waiting time fell from 257.06 s to 9.53 s.</li><li>Krauss model: HDV time loss fell 48% (315.88 s to 164.12 s) from 30% to 70% CAV, showing spillover benefits for human drivers.</li><li>IDM model: mean time loss fell from 329.28 s to 80.48 s at full automation, but stop count peaked at 30% CAV (5.09 vs 2.19).</li><li>IDM model: at 50% CAV, HDVs had their worst time loss (384.07 s) and lowest speed (8.20 m/s), so mixed traffic can penalise human drivers.</li><li>On the simplified 6.6 km loop, gains were marginal (12.21 to 12.82 m/s) and came from the vehicle mix, with little benefit to HDVs.</li></ul></section><section class="summary-block"><h3 class="summary-heading">Tools</h3><div class="tech-pills"><span class="tech-pill">SUMO</span><span class="tech-pill">NETEDIT</span><span class="tech-pill">randomTrips.py</span><span class="tech-pill">Krauss and IDM car-following models</span><span class="tech-pill">Python</span></div></section></div>
+
+            <div class="site-section report-panel">
                 <div class="deferred-panel" id="research-panel">
-                    <p id="research-deferred-text">The PDF report is loaded on demand to improve page speed and reduce unnecessary data usage.</p>
-                    <button id="research-load-btn" class="deferred-load-btn" data-load-target="research-report-frame" data-track="load_report">Load report</button>
+                    <p id="research-deferred-text">The full report (PDF, 1.2 MB) loads only when you ask for it.</p>
+                    <button id="research-load-btn" class="deferred-load-btn" type="button" data-load-target="research-report-frame">Load report</button>
+                    <a class="deferred-open-link" href="cav-paris-ring-road-report.pdf" target="_blank" rel="noopener">Open the PDF in a new tab</a>
                 </div>
-                <iframe id="research-report-frame" class="embed-frame" title="Research report PDF" hidden></iframe>
+                <iframe id="research-report-frame" class="embed-frame" title="Research report PDF" hidden=""></iframe>
             </div>
         </section>
     </main>
 
     <footer class="bg-gray-900 text-white py-8 pro-footer" role="contentinfo">
         <div class="container mx-auto px-6 text-center">
-            <a id="research-download-link" href="CID06025197-Research-Paper-Quddus.pdf" download data-track="download_report">Download PDF</a>
-            <p class="mt-4 text-sm text-gray-300">&copy; <span id="current-year">2025</span> Louis Nicard. All rights reserved.</p>
+            <a id="research-download-link" href="cav-paris-ring-road-report.pdf" download="">Download the report (PDF, 1.2 MB)</a>
+            <p class="mt-4 text-sm text-gray-300">© <span id="current-year">2026</span> Louis Nicard. All rights reserved.</p>
         </div>
     </footer>
-
+    <!-- /PAGE:body -->
     <script src="assets/render.js" defer></script>
     <script src="assets/site.js" defer></script>
 </body>
