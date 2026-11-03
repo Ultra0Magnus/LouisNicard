@@ -1,16 +1,16 @@
 {
   "profile": {
     "title": {
-      "en": "Graduate Transport Engineer Ready for Delivery-Focused Teams",
-      "fr": "Jeune ingénieur transport prêt à rejoindre une équipe projet",
-      "nb": "Nyutdannet sivilingeniør transport – klar for leveranseorienterte team",
-      "sv": "Nyexaminerad civilingenjör transport – redo för leveransfokuserade team"
+      "en": "Product Owner with a Transport & Civil Engineering Background",
+      "fr": "Product Owner, ingénieur transport et génie civil de formation",
+      "nb": "Produkteier med bakgrunn innen transport og anleggsteknikk",
+      "sv": "Produktägare med bakgrund inom transport och anläggningsteknik"
     },
     "description": {
-      "en": "I recently completed an MSc in Transport at Imperial College London as part of a double-degree program with ESTP Paris. I am looking for a full-time graduate role in transport engineering, civil engineering, or energy projects.",
-      "fr": "J'ai récemment terminé un MSc en Transport à l'Imperial College London, dans le cadre d'un double diplôme avec l'ESTP Paris. Je recherche un poste à temps plein dans les domaines du transport, du génie civil ou de l'énergie.",
-      "nb": "Jeg har nylig fullført en MSc i Transport ved Imperial College London som del av et dobbelgradsprogram med ESTP Paris. Jeg søker fast stilling innen transportteknikk, anleggsteknikk eller energiprosjekter i Frankrike eller Skandinavia.",
-      "sv": "Jag har nyligen avslutat en MSc i Transport vid Imperial College London inom ramen för ett dubbelexamensprogram med ESTP Paris. Jag söker en heltidstjänst inom transportteknik, anläggning eller energiprojekt i Frankrike eller Skandinavien."
+      "en": "I am a Product Owner at Qlower. I hold an MSc in Transport from Imperial College London, completed as part of a double-degree programme with ESTP Paris, where I trained as a civil engineer. This portfolio brings together my experience and my engineering projects in transport, energy and software.",
+      "fr": "Je suis Product Owner chez Qlower. Je suis diplômé d’un MSc en Transport de l’Imperial College London, obtenu dans le cadre d’un double diplôme avec l’ESTP Paris, où j’ai suivi une formation d’ingénieur en génie civil. Ce portfolio rassemble mes expériences et mes projets d’ingénierie dans le transport, l’énergie et le logiciel.",
+      "nb": "Jeg er produkteier i Qlower. Jeg har en MSc i Transport fra Imperial College London, tatt som del av et dobbelgradsprogram med ESTP Paris, der jeg er utdannet ingeniør innen bygg og anlegg. Denne porteføljen samler min erfaring og mine ingeniørprosjekter innen transport, energi og programvare.",
+      "sv": "Jag är produktägare på Qlower. Jag har en MSc i Transport från Imperial College London, avlagd inom ett dubbelexamensprogram med ESTP Paris, där jag utbildade mig till ingenjör inom bygg och anläggning. Den här portfolion samlar min erfarenhet och mina ingenjörsprojekt inom transport, energi och mjukvara."
     },
     "ctaPrimary": {
       "en": "Contact me",
@@ -23,14 +23,20 @@
       "fr": "Voir les projets",
       "nb": "Se prosjekter",
       "sv": "Se projekt"
+    },
+    "headline": {
+      "en": "Product Owner · Transport & civil engineer",
+      "fr": "Product Owner · Ingénieur transport",
+      "nb": "Produkteier · Transport og anlegg",
+      "sv": "Produktägare · Transport och anläggning"
     }
   },
   "contact": {
     "intro": {
-      "en": "Feel free to reach out for graduate opportunities or collaborations.",
-      "fr": "N'hésitez pas à me contacter pour toute opportunité ou collaboration.",
-      "nb": "Ta gjerne kontakt for stillinger eller samarbeid.",
-      "sv": "Tveka inte att höra av dig för tjänster eller samarbeten."
+      "en": "Feel free to get in touch to talk about a project or a collaboration.",
+      "fr": "N’hésitez pas à me contacter pour échanger sur un projet ou une collaboration.",
+      "nb": "Ta gjerne kontakt for å snakke om et prosjekt eller et samarbeid.",
+      "sv": "Hör gärna av dig för att prata om ett projekt eller ett samarbete."
     },
     "email": "louis.nicard@estp.fr",
     "emailLabel": {
@@ -61,10 +67,10 @@
       "type": "internal",
       "href": "research.html",
       "label": {
-        "en": "Research Project",
-        "fr": "Projet CAV",
-        "nb": "Forskningsprosjekt",
-        "sv": "Forskningsprojekt"
+        "en": "CAV Research Project",
+        "fr": "Projet de recherche CAV",
+        "nb": "Forskningsprosjekt om CAV",
+        "sv": "Forskningsprojekt om CAV"
       }
     },
     {
@@ -92,12 +98,12 @@
     {
       "id": "footer-cav-pdf",
       "type": "download",
-      "href": "CID06025197-Research-Paper-Quddus.pdf",
+      "href": "cav-paris-ring-road-report.pdf",
       "label": {
-        "en": "Download CAV Report",
-        "fr": "Télécharger le rapport CAV",
-        "nb": "Last ned KAV-rapport",
-        "sv": "Ladda ned KAF-rapport"
+        "en": "Download CAV Report (PDF)",
+        "fr": "Télécharger le rapport CAV (PDF)",
+        "nb": "Last ned CAV-rapporten (PDF)",
+        "sv": "Ladda ned CAV-rapporten (PDF)"
       }
     },
     {
@@ -105,10 +111,10 @@
       "type": "download",
       "href": "project-report.pdf",
       "label": {
-        "en": "Download Bangladesh Report",
-        "fr": "Télécharger le rapport Bangladesh",
-        "nb": "Last ned Bangladesh-rapport",
-        "sv": "Ladda ned Bangladeshrapport"
+        "en": "Download Bangladesh Report (PDF)",
+        "fr": "Télécharger le rapport Bangladesh (PDF)",
+        "nb": "Last ned Bangladesh-rapporten (PDF)",
+        "sv": "Ladda ned Bangladeshrapporten (PDF)"
       }
     }
   ],
@@ -118,62 +124,76 @@
       "subheading": "Paris Ring Road Case Study",
       "backLinkText": "Back to Main Page",
       "sectionLabel": "Research project",
-      "intro": "The Impact of CAVs: A case study of Paris's ring road.",
-      "deferredText": "The PDF report is loaded on demand to improve page speed and reduce unnecessary data usage.",
+      "intro": "The Impact of Connected and Autonomous Vehicles: a case study of Paris's ring road, the Périphérique.",
+      "deferredText": "The full report (PDF, 1.2 MB) loads only when you ask for it.",
       "loadButtonText": "Load report",
-      "downloadLinkText": "Download PDF"
+      "downloadLinkText": "Download the report (PDF, 1.2 MB)",
+      "summary": {
+        "context": "Paris's Boulevard Périphérique is a 35 km urban ring road handling nearly a quarter of all Parisian trips. In June 2025 its mean speed was 33.1 km/h over the day, falling to 24.3 km/h between 4 pm and 8 pm, when congestion reached 47.8%.\n\nAs connected and autonomous vehicles (CAVs) arrive, roads will carry mixed traffic for an extended period, yet the effect of CAV–human interactions on dense urban ring roads is little studied, and no case study existed for this ring road.",
+        "approach": "Five scenarios (0%, 30%, 50%, 70% and 100% CAV penetration) were simulated in SUMO: first on a simplified 6.6 km ring at 1,410 veh/h, then on a larger hand-drawn network with five major interchanges, about half the real length, at around 2,600 veh/h.\n\nCAVs and human-driven vehicles (HDVs) received distinct parameters (reaction time 0.6 s vs 1.2 s), and the Krauss and IDM car-following models were compared. Mean speed, waiting time, time loss and stop count were computed in Python.",
+        "results": "Krauss model: mean speed rose from 8.64 m/s (0% CAV) to 12.85 m/s (100% CAV); mean waiting time fell from 257.06 s to 9.53 s.\nKrauss model: HDV time loss fell 48% (315.88 s to 164.12 s) from 30% to 70% CAV, showing spillover benefits for human drivers.\nIDM model: mean time loss fell from 329.28 s to 80.48 s at full automation, but stop count peaked at 30% CAV (5.09 vs 2.19).\nIDM model: at 50% CAV, HDVs had their worst time loss (384.07 s) and lowest speed (8.20 m/s), so mixed traffic can penalise human drivers.\nOn the simplified 6.6 km loop, gains were marginal (12.21 to 12.82 m/s) and came from the vehicle mix, with little benefit to HDVs.",
+        "tools": "SUMO, NETEDIT, randomTrips.py, Krauss and IDM car-following models, Python"
+      }
     },
     "methodology": {
-      "heading": "Bangladesh Solar Highway Right-Of-Way Project",
-      "subheading": "Report and interactive map",
+      "heading": "Solar Power Potential in Bangladesh's Highway Right-of-Way",
+      "subheading": "Group project for the World Bank — report and interactive map",
       "backLinkText": "← Back to Home",
-      "reportDeferredText": "The report loads only when requested to improve initial performance.",
+      "reportDeferredText": "The full report (PDF, 1.6 MB) loads only when you ask for it.",
       "reportLoadButtonText": "Load report",
       "mapDeferredText": "The interactive ArcGIS map is loaded on demand for better speed and resilience on slower networks.",
       "mapLoadButtonText": "Load map",
-      "downloadLinkText": "Download PDF report"
+      "downloadLinkText": "Download the report (PDF, 1.6 MB)",
+      "summary": {
+        "context": "Bangladesh is the world's 7th most densely populated country, with electricity consumption per capita at 17.3% of the world average and an estimated 0.65% of its energy from solar in 2023.\n\nWith land at a premium, national highway right-of-way (ROW) could host solar panels powering road lighting, traffic lights and ITS equipment, or feeding the grid. At the World Bank's request, our group of eight MSc students at Imperial College London assessed highways N1–N8 at macro level for Bangladesh's Roads and Highways Department.",
+        "approach": "Unsuitable areas were excluded with GIS overlays of nine criteria defined with the World Bank, including flood and seismic risk, population density above 1,500 inhab/km², slopes over 5%, protected areas, pipelines and segments under 5 km.\n\nThe 27 remaining segments were ranked with an Analytic Hierarchy Process (AHP) over seven criteria, with separate grid-connected and off-grid scores. Solar yield for three commercial panels was compared with a standardised LED lighting demand, alongside policy, PPP and stakeholder reviews.",
+        "results": "27 candidate segments identified; segment 4 on the N1 (Dhaka–Cumilla–Chattogram–Teknaf) ranked first on both grid-connected (54.57) and off-grid (60.89) indices.\nTotal solar potential of the 27 segments: 329.7–382.8 million kWh/year, depending on panel supplier.\nEstimated national highway lighting demand: 40.7 million kWh/year over 2,185 km, assuming LED lighting 12 hours per night.\nThe top four ranked segments alone exceed this demand; in a worst case (monsoon −36%, soiling −15%), six or seven segments suffice.\nRecommendations: a pilot on N1 segment 4, formal ROW delineation, and Battery-as-a-Service for off-grid sections.",
+        "tools": "ArcGIS Online, GIS exclusion mapping, Analytic Hierarchy Process (AHP), multi-criteria analysis, solar yield estimation, road-lighting demand estimation (BS 5489-1, BS EN 13201)"
+      }
     }
   },
   "seo": {
     "index": {
-      "title": "Louis Nicard | Transport & Civil Engineer",
-      "description": "Portfolio of Louis Nicard, Transport and Civil Engineer. Discover professional experience, engineering projects, education, and contact details.",
-      "ogTitle": "Louis Nicard | Transport & Civil Engineer",
-      "ogDescription": "Professional portfolio with work experience, projects, and contact information.",
+      "title": "Louis Nicard | Product Owner, Transport & Civil Engineering",
+      "description": "Portfolio of Louis Nicard, Product Owner at Qlower with an MSc in Transport from Imperial College London: experience, engineering projects and contact.",
+      "ogTitle": "Louis Nicard | Product Owner, Transport & Civil Engineering",
+      "ogDescription": "Product Owner with a transport and civil engineering background: experience, projects and contact.",
       "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
     },
     "index_fr": {
-      "title": "Louis Nicard | Ingénieur Transport & Génie Civil",
-      "description": "Portfolio de Louis Nicard, ingénieur transport et génie civil. Découvrez son parcours, ses projets, sa formation et ses coordonnées.",
-      "ogTitle": "Louis Nicard | Ingénieur Transport & Génie Civil",
-      "ogDescription": "Portfolio professionnel : expérience, projets, formation et contact.",
+      "title": "Louis Nicard | Product Owner, ingénieur transport",
+      "description": "Portfolio de Louis Nicard, Product Owner chez Qlower et diplômé d’un MSc en Transport de l’Imperial College London : expériences, projets et contact.",
+      "ogTitle": "Louis Nicard | Product Owner, ingénieur transport",
+      "ogDescription": "Product Owner, ingénieur transport et génie civil de formation : expériences, projets et contact.",
       "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
     },
     "index_no": {
-      "title": "Louis Nicard | Transport- og sivilingeniør",
-      "description": "Portfolio til Louis Nicard, transport- og sivilingeniør. Utforsk profesjonell erfaring, ingeniørprosjekter, utdanning og kontaktinformasjon.",
-      "ogTitle": "Louis Nicard | Transport- og sivilingeniør",
-      "ogDescription": "Profesjonelt portfolio med arbeidserfaring, prosjekter og kontaktinformasjon.",
+      "title": "Louis Nicard | Produkteier, transport og anlegg",
+      "description": "Portefølje for Louis Nicard, produkteier i Qlower med MSc i Transport fra Imperial College London: erfaring, ingeniørprosjekter og kontakt.",
+      "ogTitle": "Louis Nicard | Produkteier, transport og anlegg",
+      "ogDescription": "Produkteier med bakgrunn innen transport og anleggsteknikk: erfaring, prosjekter og kontakt.",
       "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
     },
     "index_sv": {
-      "title": "Louis Nicard | Transport- och byggnadsingenjör",
-      "description": "Portfolio för Louis Nicard, transport- och byggnadsingenjör. Utforska yrkeserfarenhet, ingenjörsprojekt, utbildning och kontaktuppgifter.",
-      "ogTitle": "Louis Nicard | Transport- och byggnadsingenjör",
-      "ogDescription": "Professionellt portfolio med arbetslivserfarenhet, projekt och kontaktuppgifter.",
+      "title": "Louis Nicard | Produktägare, transport och anläggning",
+      "description": "Portfolio för Louis Nicard, produktägare på Qlower med MSc i Transport från Imperial College London: erfarenhet, ingenjörsprojekt och kontakt.",
+      "ogTitle": "Louis Nicard | Produktägare, transport och anläggning",
+      "ogDescription": "Produktägare med bakgrund inom transport och anläggningsteknik: erfarenhet, projekt och kontakt.",
       "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
     },
     "research": {
-      "title": "Impact of CAVs | Research Project Details",
-      "description": "Research details and report viewer for the CAV impact case study on Paris's ring road.",
-      "ogTitle": "Impact of CAVs | Research Project",
-      "ogDescription": "Read the project report about CAV penetration rates and their effects on Paris's ring road."
+      "title": "Impact of CAVs on Paris's Ring Road | Louis Nicard",
+      "description": "SUMO microsimulation of 0–100% connected and autonomous vehicle penetration on Paris’s Périphérique, comparing Krauss and IDM car-following models.",
+      "ogTitle": "Impact of CAVs on Paris's Ring Road | Louis Nicard",
+      "ogDescription": "Research project: how connected and autonomous vehicles change traffic on Paris’s ring road (SUMO microsimulation).",
+      "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
     },
     "methodology": {
-      "title": "Bangladesh Solar Highway Project | Report & Map",
-      "description": "Project page with the Bangladesh highway solar report and interactive ArcGIS map.",
-      "ogTitle": "Bangladesh Solar Highway Project",
-      "ogDescription": "Explore the project report and interactive map for the highway right-of-way solar feasibility study."
+      "title": "Bangladesh Highway Solar Potential | Louis Nicard",
+      "description": "Group study for the World Bank mapping solar power potential in Bangladesh’s national highway right-of-way using GIS exclusion and AHP ranking.",
+      "ogTitle": "Bangladesh Highway Solar Potential | Louis Nicard",
+      "ogDescription": "Group study for the World Bank: solar power potential in Bangladesh’s highway right-of-way, with report and interactive map.",
+      "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
     }
   },
   "theme": {
@@ -186,5 +206,14 @@
     "border": "#d6d3cb",
     "fontBody": "Roboto",
     "fontHeading": "Merriweather"
+  },
+  "person": {
+    "name": "Louis Nicard",
+    "jobTitle": "Product Owner",
+    "worksFor": "Qlower",
+    "alumniOf": [
+      "Imperial College London",
+      "ESTP Paris"
+    ]
   }
 }

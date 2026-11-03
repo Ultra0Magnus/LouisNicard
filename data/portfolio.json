@@ -3,10 +3,10 @@
     {
       "id": "2841addd-448c-440a-bc18-148d96480485",
       "dateRange": {
-        "en": "September 2026 - Now",
-        "fr": "Septembre 2026 - Now",
-        "nb": "September 2026 - Nå",
-        "sv": "September 2026 - Nu"
+        "en": "September 2026 – Present",
+        "fr": "Septembre 2026 – aujourd’hui",
+        "nb": "September 2026 – nå",
+        "sv": "September 2026 – nu"
       },
       "org": "Qlower",
       "role": {
@@ -26,15 +26,15 @@
       "id": "exp-qlower",
       "dateRange": {
         "en": "March 2026 – August 2026",
-        "fr": "Mars 2026 – Aout 2026",
-        "nb": "Mars 2026 – Augusti 2026",
+        "fr": "Mars 2026 – Août 2026",
+        "nb": "Mars 2026 – August 2026",
         "sv": "Mars 2026 – Augusti 2026"
       },
       "org": "Qlower",
       "role": {
         "en": "Customer Success Intern",
         "fr": "Stagiaire service client",
-        "nb": "Praksiskandidat – kundeservice",
+        "nb": "Praktikant – kundeservice",
         "sv": "Praktikant – kundservice"
       },
       "description": {
@@ -60,10 +60,10 @@
         "sv": "Gruppforskningsprojekt"
       },
       "description": {
-        "en": "Feasibility study combining ArcGIS-based technical analysis and cost assessment for photovoltaic installations in highway right-of-way areas in Bangladesh.",
-        "fr": "Étude de faisabilité associant une analyse technique ArcGIS et une estimation des coûts pour l'installation de panneaux photovoltaïques dans l'emprise autoroutière au Bangladesh.",
-        "nb": "Gjennomførbarhetsstudie med ArcGIS-basert teknisk analyse og kostnadsestimering for installasjon av solcellepaneler i motorveiers rettighetskorridorer i Bangladesh.",
-        "sv": "Genomförbarhetsstudie med ArcGIS-baserad teknisk analys och kostnadsuppskattning för installation av solcellspaneler i motorvägarnas vägområden i Bangladesh."
+        "en": "Group feasibility assessment for the World Bank of photovoltaic installations in highway right-of-way areas in Bangladesh, combining ArcGIS-based exclusion mapping and multi-criteria (AHP) ranking.",
+        "fr": "Évaluation de faisabilité en groupe pour la Banque mondiale de l’installation de panneaux photovoltaïques dans l’emprise autoroutière au Bangladesh, associant cartographie d’exclusion sous ArcGIS et classement multicritère (AHP).",
+        "nb": "Gruppevurdering for Verdensbanken av solcelleanlegg i veiområdene langs motorveier i Bangladesh, med ArcGIS-basert eksklusjonskartlegging og flerkriterierangering (AHP).",
+        "sv": "Gruppbedömning för Världsbanken av solcellsanläggningar i vägområdena längs motorvägar i Bangladesh, med ArcGIS-baserad uteslutningskartering och flerkriterierangordning (AHP)."
       }
     },
     {
@@ -172,8 +172,8 @@
         "label": {
           "en": "Linux basics",
           "fr": "Bases de Linux",
-          "nb": "Linux-grunnleggende",
-          "sv": "Linux-grundläggande"
+          "nb": "Grunnleggende Linux",
+          "sv": "Grundläggande Linux"
         }
       },
       {
@@ -219,17 +219,12 @@
   "projects": [
     {
       "id": "proj-bangladesh-solar",
-      "categoryClass": "energy",
       "categoryLabel": {
         "en": "Energy & Infrastructure",
         "fr": "Énergie & infrastructure",
         "nb": "Energi & infrastruktur",
         "sv": "Energi & infrastruktur"
       },
-      "gradient": [
-        "#2563eb",
-        "#38bdf8"
-      ],
       "title": {
         "en": "Sustainable Energy Generation in Highway Right-Of-Way (Bangladesh)",
         "fr": "Production d'énergie durable dans l'emprise autoroutière au Bangladesh",
@@ -237,10 +232,10 @@
         "sv": "Hållbar energiproduktion i motorvägarnas vägområden (Bangladesh)"
       },
       "description": {
-        "en": "Technical and economic feasibility study for solar deployment along national highway right-of-way areas.",
-        "fr": "Étude de faisabilité technique et économique pour le déploiement de l'énergie solaire sur des sections de routes nationales.",
-        "nb": "Teknisk og økonomisk gjennomførbarhetsanalyse for solenergiutbygging langs nasjonale veiers rettighetskorridorer.",
-        "sv": "Teknisk och ekonomisk genomförbarhetsstudie för solenergiutbyggnad längs nationella vägars vägområden."
+        "en": "Group study for the World Bank: macro-level assessment of solar power potential in the right-of-way of Bangladesh’s national highways, using GIS mapping and multi-criteria ranking.",
+        "fr": "Étude de groupe pour la Banque mondiale : évaluation macro du potentiel solaire dans les emprises des routes nationales du Bangladesh, par cartographie SIG et classement multicritère.",
+        "nb": "Gruppestudie for Verdensbanken: overordnet vurdering av solkraftpotensialet i veiområdene langs Bangladeshs riksveier, med GIS-kartlegging og flerkriterierangering.",
+        "sv": "Gruppstudie för Världsbanken: övergripande bedömning av solkraftspotentialen i vägområdena längs Bangladeshs riksvägar, med GIS-kartläggning och flerkriterierangordning."
       },
       "techPills": [
         {
@@ -250,22 +245,22 @@
           "sv": "ArcGIS"
         },
         {
-          "en": "Feasibility Analysis",
-          "fr": "Analyse de faisabilité",
-          "nb": "Gjennomførbarhetsstudie",
-          "sv": "Genomförbarhetsanalys"
+          "en": "Multi-Criteria Analysis",
+          "fr": "Analyse multicritère",
+          "nb": "Flerkriterieanalyse",
+          "sv": "Flerkriterieanalys"
         },
         {
           "en": "World Bank",
-          "fr": "World Bank",
-          "nb": "World Bank",
-          "sv": "World Bank"
+          "fr": "Banque mondiale",
+          "nb": "Verdensbanken",
+          "sv": "Världsbanken"
         },
         {
           "en": "Project Management",
           "fr": "Gestion de projet",
-          "nb": "Prosjekthåndtering",
-          "sv": "Project Management"
+          "nb": "Prosjektledelse",
+          "sv": "Projektledning"
         }
       ],
       "link": {
@@ -281,28 +276,23 @@
     },
     {
       "id": "proj-cav-sumo",
-      "categoryClass": "mobility",
       "categoryLabel": {
         "en": "Mobility Systems",
         "fr": "Systèmes de mobilité",
         "nb": "Mobilitetssystemer",
         "sv": "Mobilitetssystem"
       },
-      "gradient": [
-        "#7c3aed",
-        "#a78bfa"
-      ],
       "title": {
         "en": "Impact of CAVs on Urban Ring Roads",
-        "fr": "Impact des CAV sur les rocades urbaines",
-        "nb": "Effekt av KAV-er på urbane ringveier",
-        "sv": "Effekt av KAF på urbana ringleder"
+        "fr": "Impact des véhicules autonomes sur les rocades urbaines",
+        "nb": "Effekten av CAV-er på urbane ringveier",
+        "sv": "Effekten av CAV på urbana ringleder"
       },
       "description": {
-        "en": "Case study on the effect of varying CAV penetration rates on Paris's ring road performance.",
-        "fr": "Étude de l'effet de différents taux de pénétration des véhicules connectés et autonomes sur le périphérique parisien.",
-        "nb": "Casestudie om effekten av varierende KAV-penetrasjonsgrader på ytelsen til Pariss ringvei.",
-        "sv": "Fallstudie om effekten av varierande KAF-penetrationsgrader på Paris ringled."
+        "en": "SUMO microsimulation of 0–100 % connected and autonomous vehicle (CAV) penetration on Paris’s ring road, the Périphérique.",
+        "fr": "Microsimulation SUMO de 0 à 100 % de véhicules connectés et autonomes (CAV) sur le boulevard périphérique parisien.",
+        "nb": "SUMO-mikrosimulering av 0–100 % andel tilkoblede og autonome kjøretøy (CAV) på Paris’ ringvei, Périphérique.",
+        "sv": "SUMO-mikrosimulering av 0–100 % andel uppkopplade och autonoma fordon (CAV) på Paris ringled, Périphérique."
       },
       "techPills": [
         {
@@ -314,7 +304,7 @@
         {
           "en": "Traffic Simulation",
           "fr": "Simulation de trafic",
-          "nb": "Trafikkimulering",
+          "nb": "Trafikksimulering",
           "sv": "Trafiksimulering"
         },
         {
@@ -343,17 +333,12 @@
     },
     {
       "id": "proj-musix",
-      "categoryClass": "dev",
       "categoryLabel": {
         "en": "Personal Dev Project",
         "fr": "Projet perso",
         "nb": "Personlig utviklingsprosjekt",
         "sv": "Personligt utvecklingsprojekt"
       },
-      "gradient": [
-        "#059669",
-        "#34d399"
-      ],
       "title": {
         "en": "Musix — Android Music Streaming App",
         "fr": "Musix — Application Android de streaming musical",
