@@ -25,11 +25,12 @@ function readJson(path) {
 }
 const decode = (s) => s
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
-  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+  .replace(/&nbsp;/g, '\u00a0').replace(/&amp;/g, '&');
 function between(html, name) {
   const re = new RegExp(`<!-- ${name} -->([\\s\\S]*?)<!-- /${name} -->`, 'g');
   return [...html.matchAll(re)].map((m) => m[1]);
 }
+const oneLine = (v) => String(v ?? '').replace(/\s+/g, ' ').trim();
 const pick = (field, lang) => (field && typeof field === 'object') ? (field[lang] || field.en || '') : (field || '');
 
 const data = readJson('data/portfolio.json');
@@ -48,7 +49,7 @@ for (const page of PAGES) {
 
   const seo = (site.seo || {})[page.key] || {};
   const title = (between(html, 'SEO:title')[0] || '').match(/<title>([\s\S]*?)<\/title>/);
-  if (!title || decode(title[1]) !== (seo.title || '')) {
+  if (!title || decode(title[1]) !== oneLine(seo.title)) {
     fail(`${page.path}: <title> ≠ site.json seo.${page.key}.title`);
   }
   for (const [name, attr, key] of [
@@ -58,7 +59,7 @@ for (const page of PAGES) {
   ]) {
     const m = (between(html, name)[0] || '').match(new RegExp(`<meta ${attr} content="([^"]*)">`));
     const expected = seo[key] || (key === 'ogTitle' ? seo.title : key === 'ogDescription' ? seo.description : '') || '';
-    if (!m || decode(m[1]) !== expected) fail(`${page.path}: ${attr} ≠ site.json seo.${page.key}.${key}`);
+    if (!m || decode(m[1]) !== oneLine(expected)) fail(`${page.path}: ${attr} ≠ site.json seo.${page.key}.${key}`);
   }
 
   const theme = site.theme || {};

@@ -346,6 +346,7 @@
 
   // ─── Connect / test token ────────────────────────────────────
   function testConnection() {
+    if (state.busy) return;   // never interfere with a write in progress
     var token = byId('pat-input').value.trim();
     if (!token) { setStatus('err', 'Veuillez coller un token.'); return; }
     state.token = token;
@@ -377,7 +378,7 @@
         byId('publish-bar').hidden = false;
         byId('forget-btn').hidden = false;
         if (!alreadyLoaded) renderAll();
-        setBusy(false);
+        setBusy(state.busy);
       })
       .catch(function (err) {
         setStatus('err', err.message || 'Échec de la connexion.');
@@ -533,8 +534,9 @@
     var alumni = (person.alumniOf || []).filter(Boolean);
     if (alumni.length) obj.alumniOf = alumni.map(function (n) { return { '@type': 'CollegeOrUniversity', name: n }; });
     if (contact.linkedinUrl) obj.sameAs = [normalizeExternalHref(contact.linkedinUrl)];
-    // "</" would end the <script> element early.
-    var json = JSON.stringify(obj, null, 2).replace(/<\//g, '<\\/');
+    // A "<" could end the <script> element early ("</script>") or open an
+    // HTML comment ("<!--") that swallows the rest of the page: escape them all.
+    var json = JSON.stringify(obj, null, 2).replace(/</g, '\\u003c');
     return '<script type="application/ld+json">\n' + json + '\n</script>';
   }
 
@@ -574,8 +576,14 @@
     return html.replace(re, function (all, open, close) { return open + out + close; });
   }
 
+  // Tags in <head> are single-line: line breaks typed in a textarea would end
+  // up (re-indented) inside the attribute value.
+  function oneLine(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+
   function buildPage(page, html, data, site) {
-    var seo = (site.seo && site.seo[page.key]) || {};
+    var raw = (site.seo && site.seo[page.key]) || {};
+    var seo = {};
+    Object.keys(raw).forEach(function (k) { seo[k] = oneLine(raw[k]); });
     html = replaceSentinel(html, 'SEO:title', '<title>' + escapeHtml(seo.title) + '</title>', page.path);
     html = replaceSentinel(html, 'SEO:description', '<meta name="description" content="' + escapeHtml(seo.description) + '">', page.path);
     html = replaceSentinel(html, 'SEO:og-title', '<meta property="og:title" content="' + escapeHtml(seo.ogTitle || seo.title) + '">', page.path);
@@ -1128,7 +1136,7 @@
         ['Image de l’aperçu de partage (adresse complète)', 'ogImage', { check: checks.absoluteImage, placeholder: PAGES_BASE + 'photo_louis.jpg' }]
       ].forEach(function (row) {
         var field = plainField(row[0], seo[row[1]], row[2]);
-        bindLive(field, seo, row[1], function (v) { return row[1] === 'ogImage' ? v.trim() : v; });
+        bindLive(field, seo, row[1], function (v) { return row[1] === 'ogImage' ? v.trim() : v.replace(/[\r\n]+/g, ' '); });
         host.appendChild(field);
       });
     });

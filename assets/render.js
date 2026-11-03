@@ -65,12 +65,16 @@
 
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
 
-  // Skips the assignment when text is missing/empty, so a field absent from
-  // the JSON leaves the text already in the HTML in place instead of blanking it.
+  // A field absent from the JSON (undefined/null) leaves the text already in
+  // the HTML in place; a field present but cleared ('') clears it, so emptying
+  // something in the admin really removes it from the site.
   function setText(doc, id, text) {
     var node = doc.getElementById(id);
-    if (node && text) node.textContent = text;
+    if (!node || text == null) return;
+    node.textContent = text;
   }
+  // Translated field → string, or undefined when the field itself is absent.
+  function maybe(t, field) { return field == null ? undefined : t(field); }
 
   // ─── portfolio.json ─────────────────────────────────────────────
   function renderExperience(doc, t, list, container) {
@@ -189,9 +193,16 @@
 
   // Accessible name must contain the visible text (WCAG 2.5.3), so the label
   // from the JSON is used as a prefix, never as a replacement.
-  function setContactLink(doc, id, href, visible, label) {
+  // value === undefined: leave the link as it is in the HTML; '' : hide it.
+  function setContactLink(doc, id, value, href, visible, label) {
     var a = doc.getElementById(id);
-    if (!a || !href) return;
+    if (!a || value == null) return;
+    if (!String(value).trim()) {
+      a.setAttribute('hidden', '');
+      a.removeAttribute('href');
+      return;
+    }
+    a.removeAttribute('hidden');
     if (visible) a.textContent = visible;
     a.setAttribute('href', href);
     var text = a.textContent;
@@ -220,7 +231,8 @@
         block.appendChild(ul);
       } else if (key === 'tools') {
         var pills = el('div', 'tech-pills');
-        raw.split(',').forEach(function (tool) {
+        // Commas inside parentheses belong to the item: "X (A, B), Y".
+        raw.split(/,(?![^()]*\))/).forEach(function (tool) {
           tool = tool.trim();
           if (tool) pills.appendChild(el('span', 'tech-pill', tool));
         });
@@ -239,24 +251,21 @@
     var t = translator(lang);
     site = site || {};
     var profile = site.profile || {};
-    setText(doc, 'site-headline', t(profile.headline));
-    setText(doc, 'profile-title', t(profile.title));
-    setText(doc, 'profile-description', t(profile.description));
-    setText(doc, 'hero-cta-primary', t(profile.ctaPrimary));
-    setText(doc, 'hero-cta-secondary', t(profile.ctaSecondary));
+    setText(doc, 'site-headline', maybe(t, profile.headline));
+    setText(doc, 'profile-title', maybe(t, profile.title));
+    setText(doc, 'profile-description', maybe(t, profile.description));
+    setText(doc, 'hero-cta-primary', maybe(t, profile.ctaPrimary));
+    setText(doc, 'hero-cta-secondary', maybe(t, profile.ctaSecondary));
 
     var contact = site.contact || {};
-    setText(doc, 'contact-intro', t(contact.intro));
-    if (contact.email) {
-      setContactLink(doc, 'contact-email-link', 'mailto:' + contact.email.trim(), contact.email.trim(), t(contact.emailLabel));
-    }
-    if (contact.phoneDisplay) {
-      var tel = String(contact.phoneHref || contact.phoneDisplay).replace(/[^0-9+]/g, '');
-      setContactLink(doc, 'contact-phone-link', 'tel:' + tel, contact.phoneDisplay, t(contact.phoneLabel));
-    }
-    if (contact.linkedinUrl) {
-      setContactLink(doc, 'contact-linkedin-link', externalHref(contact.linkedinUrl), null, t(contact.linkedinLabel));
-    }
+    setText(doc, 'contact-intro', maybe(t, contact.intro));
+    var email = contact.email == null ? undefined : String(contact.email).trim();
+    setContactLink(doc, 'contact-email-link', email, 'mailto:' + email, email, t(contact.emailLabel));
+    var phone = contact.phoneDisplay == null ? undefined : String(contact.phoneDisplay).trim();
+    var tel = String(contact.phoneHref || contact.phoneDisplay || '').replace(/[^0-9+]/g, '');
+    setContactLink(doc, 'contact-phone-link', phone && tel ? phone : (phone == null ? undefined : ''), 'tel:' + tel, phone, t(contact.phoneLabel));
+    var linkedin = contact.linkedinUrl == null ? undefined : String(contact.linkedinUrl).trim();
+    setContactLink(doc, 'contact-linkedin-link', linkedin, externalHref(linkedin || ''), null, t(contact.linkedinLabel));
 
     var footerLinks = doc.getElementById('footer-links');
     if (footerLinks && site.footerLinks) renderFooterLinks(doc, t, site.footerLinks, footerLinks);
