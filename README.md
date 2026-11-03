@@ -1,8 +1,8 @@
-# Louis Nicard — portfolio website
+# Louis Nicard - portfolio website
 
 Static, multilingual (EN / FR / NB / SV) portfolio, hosted on **GitHub Pages
 from the `dev` branch**: <https://ultra0magnus.github.io/LouisNicard/>.
-No server, no build step at deploy time — every file in the repo is served as is.
+No server, no build step at deploy time - every file in the repo is served as is.
 
 All content, media, SEO and colors are edited from the in-browser editor
 **`admin.html`** (in French), which publishes straight to `dev`.
@@ -15,7 +15,7 @@ All content, media, SEO and colors are edited from the in-browser editor
 | `research.html`, `methodology_en.html` | Project pages (English only): CAV research, Bangladesh solar study |
 | `data/portfolio.json` | Lists: experience, education, skills, projects |
 | `data/site.json` | Everything else: profile, contact, footer links, project-page texts and summaries, SEO per page, structured data (`person`), theme |
-| `assets/render.js` | Renders the JSON into the pages — in the browser **and** in the admin at publish time (same code) |
+| `assets/render.js` | Renders the JSON into the pages - in the browser **and** in the admin at publish time (same code) |
 | `assets/site.js` | Deferred PDF / map iframes, language-aware back links on project pages |
 | `assets/tailwind.css` | Tailwind utilities, compiled once (see below) |
 | `assets/styles.css` | Site styles and design tokens (CSS variables) |
@@ -24,7 +24,7 @@ All content, media, SEO and colors are edited from the in-browser editor
 | `404.html`, `sitemap.xml`, `favicon.svg`, `apple-touch-icon.png`, `.nojekyll` | Site plumbing |
 | `scripts/check-site.mjs`, `.github/workflows/check-site.yml` | Automatic consistency check after each push |
 
-Translated fields are objects keyed by language code — `{"en": …, "fr": …, "nb": …, "sv": …}`
+Translated fields are objects keyed by language code - `{"en": …, "fr": …, "nb": …, "sv": …}`
 (Norwegian is `nb`, never `no`; the file is still called `index_no.html`).
 
 ## How the content reaches the pages
@@ -94,7 +94,7 @@ this repo, nobody can publish.
 
 Fills the empty languages of a field from the last language you typed in (or
 offers to replace the others if all are filled). Works without configuration
-through MyMemory (free, daily quota, ~500 characters per request — longer texts
+through MyMemory (free, daily quota, ~500 characters per request - longer texts
 are split automatically; its error messages are never inserted as
 translations). An optional free **Gemini** key (Google AI Studio) gives better
 results (keeps proper nouns and technical terms); on any Gemini failure the
@@ -114,7 +114,7 @@ check immediately; otherwise use a private window or Ctrl/Cmd+Shift+R.
 GitHub has no “Revert” button for a direct commit, but every publish is one
 commit, so going back is simple:
 
-- **Text content, SEO, theme** — redo the change in the admin (the old values
+- **Text content, SEO, theme** - redo the change in the admin (the old values
   are visible on GitHub: `data/site.json` or `data/portfolio.json` → History →
   pick the commit → view the file). Publishing from the admin rewrites the JSON
   and every page consistently.
@@ -122,7 +122,7 @@ commit, so going back is simple:
   match it. If you really edit a JSON file on GitHub, open the admin afterwards
   and click **Resynchroniser les pages** to rebuild them from the JSON; the
   consistency check e-mails you until that's done.
-- **A media file** — download the old version from its History on GitHub and
+- **A media file** - download the old version from its History on GitHub and
   upload it again in the Médias tab.
 
 ## Consistency check
@@ -150,6 +150,6 @@ npx -y tailwindcss@3.4.17 -c tailwind.config.js -i <(printf '@tailwind base;@tai
 ## Branches
 
 `dev` is the live branch (GitHub Pages source) and the admin's default target
-(`?branch=xxx` on `admin.html` overrides it for tests — the live-site links are
+(`?branch=xxx` on `admin.html` overrides it for tests - the live-site links are
 then hidden). Keep the repository's default branch on `dev` too, so edits made
 on github.com land on the live branch.
