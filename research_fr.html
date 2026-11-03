@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO:title -->
+    <title>Véhicules autonomes et périphérique parisien | Louis Nicard</title>
+    <!-- /SEO:title -->
+    <!-- SEO:description -->
+    <meta name="description" content="Microsimulation SUMO de 0 à 100 % de véhicules connectés et autonomes sur le périphérique parisien, avec les modèles de poursuite Krauss et IDM.">
+    <!-- /SEO:description -->
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Louis Nicard">
+    <meta name="theme-color" content="#1b2d5a">
+
+    <link rel="canonical" href="https://ultra0magnus.github.io/LouisNicard/research_fr.html">
+    <link rel="alternate" hreflang="en" href="https://ultra0magnus.github.io/LouisNicard/research.html">
+    <link rel="alternate" hreflang="fr" href="https://ultra0magnus.github.io/LouisNicard/research_fr.html">
+    <link rel="alternate" hreflang="nb" href="https://ultra0magnus.github.io/LouisNicard/research_no.html">
+    <link rel="alternate" hreflang="sv" href="https://ultra0magnus.github.io/LouisNicard/research_sv.html">
+    <link rel="alternate" hreflang="x-default" href="https://ultra0magnus.github.io/LouisNicard/research.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Louis Nicard">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_GB">
+    <meta property="og:locale:alternate" content="nb_NO">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <!-- SEO:og-title -->
+    <meta property="og:title" content="Véhicules autonomes et périphérique parisien | Louis Nicard">
+    <!-- /SEO:og-title -->
+    <!-- SEO:og-description -->
+    <meta property="og:description" content="Projet de recherche : comment les véhicules connectés et autonomes changent le trafic du périphérique parisien (microsimulation SUMO).">
+    <!-- /SEO:og-description -->
+    <meta property="og:url" content="https://ultra0magnus.github.io/LouisNicard/research_fr.html">
+    <!-- SEO:og-image -->
+    <meta property="og:image" content="https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg">
+    <!-- /SEO:og-image -->
+    <meta property="og:image:alt" content="Portrait de Louis Nicard">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="assets/tailwind.css">
+    <link rel="stylesheet" href="assets/styles.css">
+    <!-- THEME:vars -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;family=Merriweather&amp;display=swap">
+    <style>:root{--navy:#1b2d5a;--navy2:#2c4080;--text:#1c1c1c;--muted:#686868;--bg:#ffffff;--bg-alt:#f5f4f0;--border:#d6d3cb;--font-body:'Roboto', system-ui, sans-serif;--font-heading:'Merriweather', Georgia, serif;}</style>
+    <!-- /THEME:vars -->
+</head>
+<body>
+    <!-- PAGE:body -->
+    <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+    <header class="site-header project-header" role="banner">
+        <div class="page-header-inner container mx-auto px-6 py-5">
+            <div>
+                <h1 id="research-heading" class="page-title text-2xl md:text-3xl">Projet de recherche CAV</h1>
+                <p id="research-subheading" class="page-subtitle text-lg">Étude de cas du boulevard périphérique parisien</p>
+            </div>
+            <div class="project-header-actions">
+                <nav class="lang-nav" aria-label="Langue">
+                    <a href="research.html" hreflang="en" lang="en">EN</a>
+                    <span aria-hidden="true">|</span>
+                    <a href="research_fr.html" hreflang="fr" lang="fr" aria-current="page">FR</a>
+                    <span aria-hidden="true">|</span>
+                    <a href="research_no.html" hreflang="nb" lang="nb">NO</a>
+                    <span aria-hidden="true">|</span>
+                    <a href="research_sv.html" hreflang="sv" lang="sv">SV</a>
+                </nav>
+                <nav aria-label="Navigation de retour">
+                    <a id="research-back-link" href="index_fr.html#projects" class="back-link">← Retour à l’accueil</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="container mx-auto px-6 py-12">
+        <section id="project-details" aria-labelledby="project-title">
+            <div class="text-center mb-10">
+                <span id="research-section-label" class="section-subtitle" aria-hidden="true">Projet de recherche</span>
+                <h2 id="project-title" class="section-title mb-4">Rapport du projet</h2>
+                <p id="research-intro" class="text-xl">L’impact des véhicules connectés et autonomes : étude de cas du boulevard périphérique parisien.</p>
+            </div>
+
+            <div id="research-summary" class="project-summary"><section class="summary-block"><h3 class="summary-heading">Contexte</h3><p>Le boulevard périphérique parisien est une rocade urbaine de 35&nbsp;km qui accueille près d’un quart des déplacements parisiens. En juin 2025, sa vitesse moyenne était de 33,1&nbsp;km/h sur la journée, et tombait à 24,3&nbsp;km/h entre 16&nbsp;h et 20&nbsp;h, avec une congestion de 47,8&nbsp;%.</p><p>Avec l’arrivée des véhicules connectés et autonomes (CAV), les routes accueilleront longtemps un trafic mixte. Or l’effet des interactions entre CAV et conducteurs humains sur des rocades urbaines denses est peu étudié, et aucune étude de cas n’existait pour le périphérique.</p></section><section class="summary-block"><h3 class="summary-heading">Approche</h3><p>Cinq scénarios (0&nbsp;%, 30&nbsp;%, 50&nbsp;%, 70&nbsp;% et 100&nbsp;% de CAV) ont été simulés sous SUMO : d’abord sur un anneau simplifié de 6,6&nbsp;km à 1&nbsp;410&nbsp;véh./h, puis sur un réseau plus grand dessiné à la main, avec cinq échangeurs majeurs, d’environ la moitié de la longueur réelle, à environ 2&nbsp;600&nbsp;véh./h.</p><p>Les CAV et les véhicules conduits par des humains (HDV) ont reçu des paramètres distincts (temps de réaction de 0,6&nbsp;s contre 1,2&nbsp;s), et les modèles de poursuite Krauss et IDM ont été comparés. La vitesse moyenne, le temps d’attente, le temps perdu et le nombre d’arrêts ont été calculés en Python.</p></section><section class="summary-block"><h3 class="summary-heading">Résultats clés</h3><ul class="summary-list"><li>Modèle Krauss : la vitesse moyenne passe de 8,64&nbsp;m/s (0&nbsp;% de CAV) à 12,85&nbsp;m/s (100&nbsp;% de CAV) ; le temps d’attente moyen chute de 257,06&nbsp;s à 9,53&nbsp;s.</li><li>Modèle Krauss : le temps perdu des HDV baisse de 48&nbsp;% (de 315,88&nbsp;s à 164,12&nbsp;s) entre 30&nbsp;% et 70&nbsp;% de CAV, ce qui montre un effet bénéfique pour les conducteurs humains.</li><li>Modèle IDM : le temps perdu moyen passe de 329,28&nbsp;s à 80,48&nbsp;s en automatisation complète, mais le nombre d’arrêts culmine à 30&nbsp;% de CAV (5,09 contre 2,19).</li><li>Modèle IDM : à 50&nbsp;% de CAV, les HDV subissent leur pire temps perdu (384,07&nbsp;s) et leur vitesse la plus basse (8,20&nbsp;m/s) : le trafic mixte peut pénaliser les conducteurs humains.</li><li>Sur la boucle simplifiée de 6,6&nbsp;km, les gains sont marginaux (de 12,21 à 12,82&nbsp;m/s) et proviennent du mélange de véhicules, avec peu de bénéfice pour les HDV.</li></ul></section><section class="summary-block"><h3 class="summary-heading">Outils</h3><div class="tech-pills"><span class="tech-pill">SUMO</span><span class="tech-pill">NETEDIT</span><span class="tech-pill">randomTrips.py</span><span class="tech-pill">modèles de poursuite Krauss et IDM</span><span class="tech-pill">Python</span></div></section></div>
+
+            <div class="site-section report-panel">
+                <div class="deferred-panel" id="research-panel">
+                    <p id="research-deferred-text">Le rapport complet (PDF en anglais, 1,2&nbsp;Mo) ne se charge qu’à votre demande.</p>
+                    <button id="research-load-btn" class="deferred-load-btn" type="button" data-load-target="research-report-frame">Afficher le rapport</button>
+                    <a class="deferred-open-link" href="cav-paris-ring-road-report.pdf" target="_blank" rel="noopener">Ouvrir le PDF dans un nouvel onglet</a>
+                </div>
+                <iframe id="research-report-frame" class="embed-frame" title="Rapport de recherche (PDF)" hidden=""></iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-white py-8 pro-footer" role="contentinfo">
+        <div class="container mx-auto px-6 text-center">
+            <a id="research-download-link" href="cav-paris-ring-road-report.pdf" download="">Télécharger le rapport (PDF en anglais, 1,2&nbsp;Mo)</a>
+            <p class="mt-4 text-sm text-gray-300">© <span id="current-year">2026</span> Louis Nicard. Tous droits réservés.</p>
+        </div>
+    </footer>
+    <!-- /PAGE:body -->
+    <script src="assets/render.js" defer></script>
+    <script src="assets/site.js" defer></script>
+</body>
+</html>

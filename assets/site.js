@@ -43,24 +43,4 @@
       frame.hidden = false;
     });
   });
-
-  // ─── Language-aware back link on the project pages ──────────────
-  // The project pages are English-only; send visitors back to the homepage
-  // language they came from (same site only, no storage).
-  var backLink = byId('research-back-link') || byId('methodology-back-link');
-  if (backLink && document.referrer) {
-    try {
-      var ref = new URL(document.referrer);
-      var dir = location.pathname.replace(/[^\/]*$/, '');
-      if (ref.origin === location.origin && ref.pathname.indexOf(dir) === 0) {
-        var page = ref.pathname.slice(dir.length);
-        if (page === '') page = 'index.html';
-        if (/^index(_fr|_no|_sv)?\.html$/.test(page)) {
-          backLink.setAttribute('href', page + '#projects');
-        }
-      }
-    } catch (_) {
-      // Unparseable referrer: keep the default link.
-    }
-  }
 })();

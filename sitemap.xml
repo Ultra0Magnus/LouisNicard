@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ultra0magnus.github.io/LouisNicard/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ultra0magnus.github.io/LouisNicard/"/>
@@ -34,8 +35,66 @@
   </url>
   <url>
     <loc>https://ultra0magnus.github.io/LouisNicard/research.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ultra0magnus.github.io/LouisNicard/research.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ultra0magnus.github.io/LouisNicard/research_fr.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://ultra0magnus.github.io/LouisNicard/research_no.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ultra0magnus.github.io/LouisNicard/research_sv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ultra0magnus.github.io/LouisNicard/research.html"/>
+  </url>
+  <url>
+    <loc>https://ultra0magnus.github.io/LouisNicard/research_fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ultra0magnus.github.io/LouisNicard/research.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ultra0magnus.github.io/LouisNicard/research_fr.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://ultra0magnus.github.io/LouisNicard/research_no.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ultra0magnus.github.io/LouisNicard/research_sv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ultra0magnus.github.io/LouisNicard/research.html"/>
+  </url>
+  <url>
+    <loc>https://ultra0magnus.github.io/LouisNicard/research_no.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ultra0magnus.github.io/LouisNicard/research.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ultra0magnus.github.io/LouisNicard/research_fr.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://ultra0magnus.github.io/LouisNicard/research_no.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ultra0magnus.github.io/LouisNicard/research_sv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ultra0magnus.github.io/LouisNicard/research.html"/>
+  </url>
+  <url>
+    <loc>https://ultra0magnus.github.io/LouisNicard/research_sv.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ultra0magnus.github.io/LouisNicard/research.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ultra0magnus.github.io/LouisNicard/research_fr.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://ultra0magnus.github.io/LouisNicard/research_no.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ultra0magnus.github.io/LouisNicard/research_sv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ultra0magnus.github.io/LouisNicard/research.html"/>
   </url>
   <url>
     <loc>https://ultra0magnus.github.io/LouisNicard/methodology_en.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ultra0magnus.github.io/LouisNicard/methodology_en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ultra0magnus.github.io/LouisNicard/methodology_fr.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://ultra0magnus.github.io/LouisNicard/methodology_no.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ultra0magnus.github.io/LouisNicard/methodology_sv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ultra0magnus.github.io/LouisNicard/methodology_en.html"/>
+  </url>
+  <url>
+    <loc>https://ultra0magnus.github.io/LouisNicard/methodology_fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ultra0magnus.github.io/LouisNicard/methodology_en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ultra0magnus.github.io/LouisNicard/methodology_fr.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://ultra0magnus.github.io/LouisNicard/methodology_no.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ultra0magnus.github.io/LouisNicard/methodology_sv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ultra0magnus.github.io/LouisNicard/methodology_en.html"/>
+  </url>
+  <url>
+    <loc>https://ultra0magnus.github.io/LouisNicard/methodology_no.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ultra0magnus.github.io/LouisNicard/methodology_en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ultra0magnus.github.io/LouisNicard/methodology_fr.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://ultra0magnus.github.io/LouisNicard/methodology_no.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ultra0magnus.github.io/LouisNicard/methodology_sv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ultra0magnus.github.io/LouisNicard/methodology_en.html"/>
+  </url>
+  <url>
+    <loc>https://ultra0magnus.github.io/LouisNicard/methodology_sv.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ultra0magnus.github.io/LouisNicard/methodology_en.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ultra0magnus.github.io/LouisNicard/methodology_fr.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://ultra0magnus.github.io/LouisNicard/methodology_no.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ultra0magnus.github.io/LouisNicard/methodology_sv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ultra0magnus.github.io/LouisNicard/methodology_en.html"/>
   </url>
 </urlset>

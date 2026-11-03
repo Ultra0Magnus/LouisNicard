@@ -145,6 +145,13 @@ a:focus-visible, button:focus-visible {
   background: transparent;
 }
 .back-link:hover { background: rgba(255,255,255,0.1); }
+.project-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  flex-shrink: 0;
+}
 
 /* ─── Section headings — serif ───────────────────── */
 .section-title {

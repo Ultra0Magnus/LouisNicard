@@ -16,7 +16,31 @@
 
   var DATA_URL = 'data/portfolio.json';
   var SITE_URL = 'data/site.json';
-  var SUMMARY_LABELS = { context: 'Context', approach: 'Approach', results: 'Key results', tools: 'Tools' };
+  var SUMMARY_LABELS = {
+    en: { context: 'Context', approach: 'Approach', results: 'Key results', tools: 'Tools' },
+    fr: { context: 'Contexte', approach: 'Approche', results: 'Résultats clés', tools: 'Outils' },
+    nb: { context: 'Kontekst', approach: 'Tilnærming', results: 'Hovedresultater', tools: 'Verktøy' },
+    sv: { context: 'Sammanhang', approach: 'Metod', results: 'Viktigaste resultat', tools: 'Verktyg' }
+  };
+
+  // Every page exists in the 4 languages. Internal links are stored with the
+  // English file name and pointed at the visitor's language when rendered,
+  // so a French visitor stays in French from the homepage to a project.
+  var LOCALIZED_PAGES = [
+    { en: 'index.html', fr: 'index_fr.html', nb: 'index_no.html', sv: 'index_sv.html' },
+    { en: 'research.html', fr: 'research_fr.html', nb: 'research_no.html', sv: 'research_sv.html' },
+    { en: 'methodology_en.html', fr: 'methodology_fr.html', nb: 'methodology_no.html', sv: 'methodology_sv.html' }
+  ];
+  function localizeHref(href, lang) {
+    var m = /^([^#?]*)(.*)$/.exec(href);
+    for (var i = 0; i < LOCALIZED_PAGES.length; i++) {
+      var set = LOCALIZED_PAGES[i];
+      for (var code in set) {
+        if (set[code] === m[1]) return (set[lang] || set.en) + m[2];
+      }
+    }
+    return href;
+  }
 
   // Pick the string for `lang`, falling back to English then to whatever is
   // available, so a missing translation never renders as blank.
@@ -116,7 +140,7 @@
     });
   }
 
-  function renderProjects(doc, t, list, container) {
+  function renderProjects(doc, t, list, container, lang) {
     var el = makeEl(doc);
     clear(container);
     (list || []).forEach(function (project, index) {
@@ -151,7 +175,7 @@
           a.setAttribute('target', '_blank');
           a.setAttribute('rel', 'noopener noreferrer');
         } else {
-          a.setAttribute('href', safeHref(link.href));
+          a.setAttribute('href', localizeHref(safeHref(link.href), lang));
         }
         body.appendChild(a);
       }
@@ -170,11 +194,11 @@
     var skills = data.skills || {};
     if ((node = doc.getElementById('skills-software'))) renderSkillList(doc, t, skills.software, node);
     if ((node = doc.getElementById('skills-languages'))) renderSkillList(doc, t, skills.languages, node);
-    if ((node = doc.getElementById('projects-grid'))) renderProjects(doc, t, data.projects, node);
+    if ((node = doc.getElementById('projects-grid'))) renderProjects(doc, t, data.projects, node, lang);
   }
 
   // ─── site.json ──────────────────────────────────────────────────
-  function renderFooterLinks(doc, t, list, container) {
+  function renderFooterLinks(doc, t, list, container, lang) {
     var el = makeEl(doc);
     clear(container);
     (list || []).forEach(function (link) {
@@ -184,7 +208,7 @@
         a.setAttribute('target', '_blank');
         a.setAttribute('rel', 'noopener noreferrer');
       } else {
-        a.setAttribute('href', safeHref(link.href));
+        a.setAttribute('href', link.type === 'download' ? safeHref(link.href) : localizeHref(safeHref(link.href), lang));
         if (link.type === 'download') a.setAttribute('download', '');
       }
       container.appendChild(a);
@@ -213,15 +237,16 @@
 
   // One project-page summary: Context / Approach paragraphs (blank line =
   // new paragraph), Key results (one bullet per line), Tools (comma list).
-  function renderSummary(doc, summary, container) {
+  function renderSummary(doc, t, lang, summary, container) {
     var el = makeEl(doc);
+    var labels = SUMMARY_LABELS[lang] || SUMMARY_LABELS.en;
     clear(container);
     summary = summary || {};
     ['context', 'approach', 'results', 'tools'].forEach(function (key) {
-      var raw = (summary[key] || '').trim();
+      var raw = String(t(summary[key]) || '').trim();
       if (!raw) return;
       var block = el('section', 'summary-block');
-      block.appendChild(el('h3', 'summary-heading', SUMMARY_LABELS[key]));
+      block.appendChild(el('h3', 'summary-heading', labels[key]));
       if (key === 'results') {
         var ul = el('ul', 'summary-list');
         raw.split(/\n+/).forEach(function (line) {
@@ -268,36 +293,30 @@
     setContactLink(doc, 'contact-linkedin-link', linkedin, externalHref(linkedin || ''), null, t(contact.linkedinLabel));
 
     var footerLinks = doc.getElementById('footer-links');
-    if (footerLinks && site.footerLinks) renderFooterLinks(doc, t, site.footerLinks, footerLinks);
+    if (footerLinks && site.footerLinks) renderFooterLinks(doc, t, site.footerLinks, footerLinks, lang);
 
     var year = doc.getElementById('current-year');
     if (year) year.textContent = String(new Date().getFullYear());
 
-    // Project pages are English-only: plain strings, not {en,fr,nb,sv}.
+    // Project pages: one file per language, texts are {en,fr,nb,sv} like the
+    // rest (older plain strings still work through t()).
     var pages = site.projectPages || {};
     var research = pages.research || {};
-    setText(doc, 'research-heading', research.heading);
-    setText(doc, 'research-subheading', research.subheading);
-    setText(doc, 'research-back-link', research.backLinkText);
-    setText(doc, 'research-section-label', research.sectionLabel);
-    setText(doc, 'research-intro', research.intro);
-    setText(doc, 'research-deferred-text', research.deferredText);
-    setText(doc, 'research-load-btn', research.loadButtonText);
-    setText(doc, 'research-download-link', research.downloadLinkText);
+    [['research-heading', 'heading'], ['research-subheading', 'subheading'], ['research-back-link', 'backLinkText'],
+      ['research-section-label', 'sectionLabel'], ['research-intro', 'intro'], ['research-deferred-text', 'deferredText'],
+      ['research-load-btn', 'loadButtonText'], ['research-download-link', 'downloadLinkText']
+    ].forEach(function (row) { setText(doc, row[0], maybe(t, research[row[1]])); });
     var researchSummary = doc.getElementById('research-summary');
-    if (researchSummary) renderSummary(doc, research.summary, researchSummary);
+    if (researchSummary) renderSummary(doc, t, lang, research.summary, researchSummary);
 
     var methodology = pages.methodology || {};
-    setText(doc, 'methodology-heading', methodology.heading);
-    setText(doc, 'methodology-subheading', methodology.subheading);
-    setText(doc, 'methodology-back-link', methodology.backLinkText);
-    setText(doc, 'methodology-report-deferred-text', methodology.reportDeferredText);
-    setText(doc, 'methodology-report-load-btn', methodology.reportLoadButtonText);
-    setText(doc, 'methodology-map-deferred-text', methodology.mapDeferredText);
-    setText(doc, 'methodology-map-load-btn', methodology.mapLoadButtonText);
-    setText(doc, 'methodology-download-link', methodology.downloadLinkText);
+    [['methodology-heading', 'heading'], ['methodology-subheading', 'subheading'], ['methodology-back-link', 'backLinkText'],
+      ['methodology-report-deferred-text', 'reportDeferredText'], ['methodology-report-load-btn', 'reportLoadButtonText'],
+      ['methodology-map-deferred-text', 'mapDeferredText'], ['methodology-map-load-btn', 'mapLoadButtonText'],
+      ['methodology-download-link', 'downloadLinkText']
+    ].forEach(function (row) { setText(doc, row[0], maybe(t, methodology[row[1]])); });
     var methodologySummary = doc.getElementById('methodology-summary');
-    if (methodologySummary) renderSummary(doc, methodology.summary, methodologySummary);
+    if (methodologySummary) renderSummary(doc, t, lang, methodology.summary, methodologySummary);
   }
 
   function renderAll(doc, lang, data, site) {
@@ -310,7 +329,8 @@
     renderPortfolio: renderPortfolio,
     renderSite: renderSite,
     safeHref: safeHref,
-    externalHref: externalHref
+    externalHref: externalHref,
+    localizeHref: localizeHref
   };
 
   // ─── Auto-run on a real site page ───────────────────────────────

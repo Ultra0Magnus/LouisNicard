@@ -13,8 +13,14 @@ const PAGES = [
   { key: 'index_fr', path: 'index_fr.html', lang: 'fr', jsonld: true },
   { key: 'index_no', path: 'index_no.html', lang: 'nb', jsonld: true },
   { key: 'index_sv', path: 'index_sv.html', lang: 'sv', jsonld: true },
-  { key: 'research', path: 'research.html', lang: 'en', jsonld: false },
-  { key: 'methodology', path: 'methodology_en.html', lang: 'en', jsonld: false }
+  { key: 'research', path: 'research.html', lang: 'en', project: 'research' },
+  { key: 'research_fr', path: 'research_fr.html', lang: 'fr', project: 'research' },
+  { key: 'research_no', path: 'research_no.html', lang: 'nb', project: 'research' },
+  { key: 'research_sv', path: 'research_sv.html', lang: 'sv', project: 'research' },
+  { key: 'methodology', path: 'methodology_en.html', lang: 'en', project: 'methodology' },
+  { key: 'methodology_fr', path: 'methodology_fr.html', lang: 'fr', project: 'methodology' },
+  { key: 'methodology_no', path: 'methodology_no.html', lang: 'nb', project: 'methodology' },
+  { key: 'methodology_sv', path: 'methodology_sv.html', lang: 'sv', project: 'methodology' }
 ];
 const problems = [];
 const fail = (msg) => problems.push(msg);
@@ -85,6 +91,13 @@ for (const page of PAGES) {
     const profileTitle = pick((site.profile || {}).title, page.lang);
     if (profileTitle && !body.includes(profileTitle)) fail(`${page.path}: titre du profil ≠ site.json (republier depuis l'admin)`);
   }
+  if (site && page.project) {
+    const texts = ((site.projectPages || {})[page.project]) || {};
+    const heading = pick(texts.heading, page.lang);
+    if (heading && !body.includes(heading)) fail(`${page.path}: titre de la page projet ≠ site.json (republier depuis l'admin)`);
+  }
+  const htmlLang = (html.match(/<html lang="([^"]+)"/) || [])[1];
+  if (htmlLang !== page.lang) fail(`${page.path}: <html lang="${htmlLang}"> au lieu de "${page.lang}"`);
 
   // Local link targets must exist.
   for (const m of html.matchAll(/\b(?:href|src)="([^"#?]+)(?:[#?][^"]*)?"/g)) {

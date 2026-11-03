@@ -120,35 +120,155 @@
   ],
   "projectPages": {
     "research": {
-      "heading": "CAV Research Project",
-      "subheading": "Paris Ring Road Case Study",
-      "backLinkText": "Back to Main Page",
-      "sectionLabel": "Research project",
-      "intro": "The Impact of Connected and Autonomous Vehicles: a case study of Paris's ring road, the Périphérique.",
-      "deferredText": "The full report (PDF, 1.2 MB) loads only when you ask for it.",
-      "loadButtonText": "Load report",
-      "downloadLinkText": "Download the report (PDF, 1.2 MB)",
+      "heading": {
+        "en": "CAV Research Project",
+        "fr": "Projet de recherche CAV",
+        "nb": "Forskningsprosjekt om CAV",
+        "sv": "Forskningsprojekt om CAV"
+      },
+      "subheading": {
+        "en": "Paris Ring Road Case Study",
+        "fr": "Étude de cas du boulevard périphérique parisien",
+        "nb": "Casestudie av Paris' ringvei",
+        "sv": "Fallstudie av Paris ringled"
+      },
+      "backLinkText": {
+        "en": "← Back to Home",
+        "fr": "← Retour à l’accueil",
+        "nb": "← Tilbake til forsiden",
+        "sv": "← Tillbaka till startsidan"
+      },
+      "sectionLabel": {
+        "en": "Research project",
+        "fr": "Projet de recherche",
+        "nb": "Forskningsprosjekt",
+        "sv": "Forskningsprojekt"
+      },
+      "intro": {
+        "en": "The Impact of Connected and Autonomous Vehicles: a case study of Paris's ring road, the Périphérique.",
+        "fr": "L’impact des véhicules connectés et autonomes : étude de cas du boulevard périphérique parisien.",
+        "nb": "Effekten av tilkoblede og autonome kjøretøy: en casestudie av Paris' ringvei, Périphérique.",
+        "sv": "Effekten av uppkopplade och autonoma fordon: en fallstudie av Paris ringled, Périphérique."
+      },
+      "deferredText": {
+        "en": "The full report (PDF, 1.2 MB) loads only when you ask for it.",
+        "fr": "Le rapport complet (PDF en anglais, 1,2 Mo) ne se charge qu’à votre demande.",
+        "nb": "Hele rapporten (PDF på engelsk, 1,2 MB) lastes bare inn når du ber om det.",
+        "sv": "Hela rapporten (PDF på engelska, 1,2 MB) laddas bara när du ber om det."
+      },
+      "loadButtonText": {
+        "en": "Load report",
+        "fr": "Afficher le rapport",
+        "nb": "Vis rapporten",
+        "sv": "Visa rapporten"
+      },
+      "downloadLinkText": {
+        "en": "Download the report (PDF, 1.2 MB)",
+        "fr": "Télécharger le rapport (PDF en anglais, 1,2 Mo)",
+        "nb": "Last ned rapporten (PDF på engelsk, 1,2 MB)",
+        "sv": "Ladda ned rapporten (PDF på engelska, 1,2 MB)"
+      },
       "summary": {
-        "context": "Paris's Boulevard Périphérique is a 35 km urban ring road handling nearly a quarter of all Parisian trips. In June 2025 its mean speed was 33.1 km/h over the day, falling to 24.3 km/h between 4 pm and 8 pm, when congestion reached 47.8%.\n\nAs connected and autonomous vehicles (CAVs) arrive, roads will carry mixed traffic for an extended period, yet the effect of CAV–human interactions on dense urban ring roads is little studied, and no case study existed for this ring road.",
-        "approach": "Five scenarios (0%, 30%, 50%, 70% and 100% CAV penetration) were simulated in SUMO: first on a simplified 6.6 km ring at 1,410 veh/h, then on a larger hand-drawn network with five major interchanges, about half the real length, at around 2,600 veh/h.\n\nCAVs and human-driven vehicles (HDVs) received distinct parameters (reaction time 0.6 s vs 1.2 s), and the Krauss and IDM car-following models were compared. Mean speed, waiting time, time loss and stop count were computed in Python.",
-        "results": "Krauss model: mean speed rose from 8.64 m/s (0% CAV) to 12.85 m/s (100% CAV); mean waiting time fell from 257.06 s to 9.53 s.\nKrauss model: HDV time loss fell 48% (315.88 s to 164.12 s) from 30% to 70% CAV, showing spillover benefits for human drivers.\nIDM model: mean time loss fell from 329.28 s to 80.48 s at full automation, but stop count peaked at 30% CAV (5.09 vs 2.19).\nIDM model: at 50% CAV, HDVs had their worst time loss (384.07 s) and lowest speed (8.20 m/s), so mixed traffic can penalise human drivers.\nOn the simplified 6.6 km loop, gains were marginal (12.21 to 12.82 m/s) and came from the vehicle mix, with little benefit to HDVs.",
-        "tools": "SUMO, NETEDIT, randomTrips.py, Krauss and IDM car-following models, Python"
+        "context": {
+          "en": "Paris's Boulevard Périphérique is a 35 km urban ring road handling nearly a quarter of all Parisian trips. In June 2025 its mean speed was 33.1 km/h over the day, falling to 24.3 km/h between 4 pm and 8 pm, when congestion reached 47.8%.\n\nAs connected and autonomous vehicles (CAVs) arrive, roads will carry mixed traffic for an extended period, yet the effect of CAV–human interactions on dense urban ring roads is little studied, and no case study existed for this ring road.",
+          "fr": "Le boulevard périphérique parisien est une rocade urbaine de 35 km qui accueille près d’un quart des déplacements parisiens. En juin 2025, sa vitesse moyenne était de 33,1 km/h sur la journée, et tombait à 24,3 km/h entre 16 h et 20 h, avec une congestion de 47,8 %.\n\nAvec l’arrivée des véhicules connectés et autonomes (CAV), les routes accueilleront longtemps un trafic mixte. Or l’effet des interactions entre CAV et conducteurs humains sur des rocades urbaines denses est peu étudié, et aucune étude de cas n’existait pour le périphérique.",
+          "nb": "Boulevard Périphérique i Paris er en 35 km lang urban ringvei som håndterer nesten en fjerdedel av alle reiser i Paris. I juni 2025 var gjennomsnittsfarten 33,1 km/t over døgnet, og falt til 24,3 km/t mellom kl. 16 og 20, da kødannelsen nådde 47,8 %.\n\nNår tilkoblede og autonome kjøretøy (CAV) kommer, vil veiene ha blandet trafikk i lang tid. Likevel er effekten av samspillet mellom CAV og menneskelige sjåfører på tette urbane ringveier lite studert, og det fantes ingen casestudie for denne ringveien.",
+          "sv": "Boulevard Périphérique i Paris är en 35 km lång urban ringled som hanterar nästan en fjärdedel av alla resor i Paris. I juni 2025 var medelhastigheten 33,1 km/h över dygnet och sjönk till 24,3 km/h mellan kl. 16 och 20, då trängseln nådde 47,8 %.\n\nNär uppkopplade och autonoma fordon (CAV) införs kommer vägarna att ha blandtrafik under lång tid. Ändå är effekten av samspelet mellan CAV och mänskliga förare på täta urbana ringleder lite studerad, och ingen fallstudie fanns för denna ringled."
+        },
+        "approach": {
+          "en": "Five scenarios (0%, 30%, 50%, 70% and 100% CAV penetration) were simulated in SUMO: first on a simplified 6.6 km ring at 1,410 veh/h, then on a larger hand-drawn network with five major interchanges, about half the real length, at around 2,600 veh/h.\n\nCAVs and human-driven vehicles (HDVs) received distinct parameters (reaction time 0.6 s vs 1.2 s), and the Krauss and IDM car-following models were compared. Mean speed, waiting time, time loss and stop count were computed in Python.",
+          "fr": "Cinq scénarios (0 %, 30 %, 50 %, 70 % et 100 % de CAV) ont été simulés sous SUMO : d’abord sur un anneau simplifié de 6,6 km à 1 410 véh./h, puis sur un réseau plus grand dessiné à la main, avec cinq échangeurs majeurs, d’environ la moitié de la longueur réelle, à environ 2 600 véh./h.\n\nLes CAV et les véhicules conduits par des humains (HDV) ont reçu des paramètres distincts (temps de réaction de 0,6 s contre 1,2 s), et les modèles de poursuite Krauss et IDM ont été comparés. La vitesse moyenne, le temps d’attente, le temps perdu et le nombre d’arrêts ont été calculés en Python.",
+          "nb": "Fem scenarier (0 %, 30 %, 50 %, 70 % og 100 % CAV-andel) ble simulert i SUMO: først på en forenklet ring på 6,6 km med 1 410 kjt./t, deretter på et større, håndtegnet nettverk med fem store kryss, omtrent halvparten av den reelle lengden, med rundt 2 600 kjt./t.\n\nCAV og menneskestyrte kjøretøy (HDV) fikk ulike parametere (reaksjonstid 0,6 s mot 1,2 s), og bilfølgemodellene Krauss og IDM ble sammenlignet. Gjennomsnittsfart, ventetid, tidstap og antall stopp ble beregnet i Python.",
+          "sv": "Fem scenarier (0 %, 30 %, 50 %, 70 % och 100 % CAV-andel) simulerades i SUMO: först på en förenklad ring på 6,6 km med 1 410 fordon/h, sedan på ett större, handritat nät med fem större trafikplatser, ungefär halva den verkliga längden, med cirka 2 600 fordon/h.\n\nCAV och människostyrda fordon (HDV) fick olika parametrar (reaktionstid 0,6 s mot 1,2 s), och fordonsföljningsmodellerna Krauss och IDM jämfördes. Medelhastighet, väntetid, tidsförlust och antal stopp beräknades i Python."
+        },
+        "results": {
+          "en": "Krauss model: mean speed rose from 8.64 m/s (0% CAV) to 12.85 m/s (100% CAV); mean waiting time fell from 257.06 s to 9.53 s.\nKrauss model: HDV time loss fell 48% (315.88 s to 164.12 s) from 30% to 70% CAV, showing spillover benefits for human drivers.\nIDM model: mean time loss fell from 329.28 s to 80.48 s at full automation, but stop count peaked at 30% CAV (5.09 vs 2.19).\nIDM model: at 50% CAV, HDVs had their worst time loss (384.07 s) and lowest speed (8.20 m/s), so mixed traffic can penalise human drivers.\nOn the simplified 6.6 km loop, gains were marginal (12.21 to 12.82 m/s) and came from the vehicle mix, with little benefit to HDVs.",
+          "fr": "Modèle Krauss : la vitesse moyenne passe de 8,64 m/s (0 % de CAV) à 12,85 m/s (100 % de CAV) ; le temps d’attente moyen chute de 257,06 s à 9,53 s.\nModèle Krauss : le temps perdu des HDV baisse de 48 % (de 315,88 s à 164,12 s) entre 30 % et 70 % de CAV, ce qui montre un effet bénéfique pour les conducteurs humains.\nModèle IDM : le temps perdu moyen passe de 329,28 s à 80,48 s en automatisation complète, mais le nombre d’arrêts culmine à 30 % de CAV (5,09 contre 2,19).\nModèle IDM : à 50 % de CAV, les HDV subissent leur pire temps perdu (384,07 s) et leur vitesse la plus basse (8,20 m/s) : le trafic mixte peut pénaliser les conducteurs humains.\nSur la boucle simplifiée de 6,6 km, les gains sont marginaux (de 12,21 à 12,82 m/s) et proviennent du mélange de véhicules, avec peu de bénéfice pour les HDV.",
+          "nb": "Krauss-modellen: gjennomsnittsfarten økte fra 8,64 m/s (0 % CAV) til 12,85 m/s (100 % CAV); gjennomsnittlig ventetid falt fra 257,06 s til 9,53 s.\nKrauss-modellen: tidstapet for HDV falt med 48 % (fra 315,88 s til 164,12 s) fra 30 % til 70 % CAV, noe som viser positive ringvirkninger for menneskelige sjåfører.\nIDM-modellen: gjennomsnittlig tidstap falt fra 329,28 s til 80,48 s ved full automatisering, men antall stopp toppet seg ved 30 % CAV (5,09 mot 2,19).\nIDM-modellen: ved 50 % CAV hadde HDV sitt verste tidstap (384,07 s) og laveste fart (8,20 m/s), så blandet trafikk kan straffe menneskelige sjåfører.\nPå den forenklede sløyfen på 6,6 km var gevinstene marginale (fra 12,21 til 12,82 m/s) og kom fra kjøretøysammensetningen, med liten nytte for HDV.",
+          "sv": "Krauss-modellen: medelhastigheten ökade från 8,64 m/s (0 % CAV) till 12,85 m/s (100 % CAV); den genomsnittliga väntetiden sjönk från 257,06 s till 9,53 s.\nKrauss-modellen: tidsförlusten för HDV minskade med 48 % (från 315,88 s till 164,12 s) mellan 30 % och 70 % CAV, vilket visar positiva spridningseffekter för mänskliga förare.\nIDM-modellen: den genomsnittliga tidsförlusten sjönk från 329,28 s till 80,48 s vid full automatisering, men antalet stopp var högst vid 30 % CAV (5,09 mot 2,19).\nIDM-modellen: vid 50 % CAV hade HDV sin sämsta tidsförlust (384,07 s) och lägsta hastighet (8,20 m/s), så blandtrafik kan missgynna mänskliga förare.\nPå den förenklade slingan på 6,6 km var vinsterna marginella (från 12,21 till 12,82 m/s) och berodde på fordonsmixen, med liten nytta för HDV."
+        },
+        "tools": {
+          "en": "SUMO, NETEDIT, randomTrips.py, Krauss and IDM car-following models, Python",
+          "fr": "SUMO, NETEDIT, randomTrips.py, modèles de poursuite Krauss et IDM, Python",
+          "nb": "SUMO, NETEDIT, randomTrips.py, bilfølgemodellene Krauss og IDM, Python",
+          "sv": "SUMO, NETEDIT, randomTrips.py, fordonsföljningsmodellerna Krauss och IDM, Python"
+        }
       }
     },
     "methodology": {
-      "heading": "Solar Power Potential in Bangladesh's Highway Right-of-Way",
-      "subheading": "Group project for the World Bank — report and interactive map",
-      "backLinkText": "← Back to Home",
-      "reportDeferredText": "The full report (PDF, 1.6 MB) loads only when you ask for it.",
-      "reportLoadButtonText": "Load report",
-      "mapDeferredText": "The interactive ArcGIS map is loaded on demand for better speed and resilience on slower networks.",
-      "mapLoadButtonText": "Load map",
-      "downloadLinkText": "Download the report (PDF, 1.6 MB)",
+      "heading": {
+        "en": "Solar Power Potential in Bangladesh's Highway Right-of-Way",
+        "fr": "Potentiel solaire des emprises routières au Bangladesh",
+        "nb": "Solkraftpotensial i veiområdene langs Bangladeshs riksveier",
+        "sv": "Solkraftspotential i vägområdena längs Bangladeshs riksvägar"
+      },
+      "subheading": {
+        "en": "Group project for the World Bank — report and interactive map",
+        "fr": "Projet de groupe pour la Banque mondiale — rapport et carte interactive",
+        "nb": "Gruppeprosjekt for Verdensbanken – rapport og interaktivt kart",
+        "sv": "Grupprojekt för Världsbanken – rapport och interaktiv karta"
+      },
+      "backLinkText": {
+        "en": "← Back to Home",
+        "fr": "← Retour à l’accueil",
+        "nb": "← Tilbake til forsiden",
+        "sv": "← Tillbaka till startsidan"
+      },
+      "reportDeferredText": {
+        "en": "The full report (PDF, 1.6 MB) loads only when you ask for it.",
+        "fr": "Le rapport complet (PDF en anglais, 1,6 Mo) ne se charge qu’à votre demande.",
+        "nb": "Hele rapporten (PDF på engelsk, 1,6 MB) lastes bare inn når du ber om det.",
+        "sv": "Hela rapporten (PDF på engelska, 1,6 MB) laddas bara när du ber om det."
+      },
+      "reportLoadButtonText": {
+        "en": "Load report",
+        "fr": "Afficher le rapport",
+        "nb": "Vis rapporten",
+        "sv": "Visa rapporten"
+      },
+      "mapDeferredText": {
+        "en": "The interactive ArcGIS map is loaded on demand for better speed and resilience on slower networks.",
+        "fr": "La carte interactive ArcGIS ne se charge qu’à votre demande, pour une page plus rapide.",
+        "nb": "Det interaktive ArcGIS-kartet lastes bare inn når du ber om det, slik at siden blir raskere.",
+        "sv": "Den interaktiva ArcGIS-kartan laddas bara när du ber om det, så att sidan blir snabbare."
+      },
+      "mapLoadButtonText": {
+        "en": "Load map",
+        "fr": "Afficher la carte",
+        "nb": "Vis kartet",
+        "sv": "Visa kartan"
+      },
+      "downloadLinkText": {
+        "en": "Download the report (PDF, 1.6 MB)",
+        "fr": "Télécharger le rapport (PDF en anglais, 1,6 Mo)",
+        "nb": "Last ned rapporten (PDF på engelsk, 1,6 MB)",
+        "sv": "Ladda ned rapporten (PDF på engelska, 1,6 MB)"
+      },
       "summary": {
-        "context": "Bangladesh is the world's 7th most densely populated country, with electricity consumption per capita at 17.3% of the world average and an estimated 0.65% of its energy from solar in 2023.\n\nWith land at a premium, national highway right-of-way (ROW) could host solar panels powering road lighting, traffic lights and ITS equipment, or feeding the grid. At the World Bank's request, our group of eight MSc students at Imperial College London assessed highways N1–N8 at macro level for Bangladesh's Roads and Highways Department.",
-        "approach": "Unsuitable areas were excluded with GIS overlays of nine criteria defined with the World Bank, including flood and seismic risk, population density above 1,500 inhab/km², slopes over 5%, protected areas, pipelines and segments under 5 km.\n\nThe 27 remaining segments were ranked with an Analytic Hierarchy Process (AHP) over seven criteria, with separate grid-connected and off-grid scores. Solar yield for three commercial panels was compared with a standardised LED lighting demand, alongside policy, PPP and stakeholder reviews.",
-        "results": "27 candidate segments identified; segment 4 on the N1 (Dhaka–Cumilla–Chattogram–Teknaf) ranked first on both grid-connected (54.57) and off-grid (60.89) indices.\nTotal solar potential of the 27 segments: 329.7–382.8 million kWh/year, depending on panel supplier.\nEstimated national highway lighting demand: 40.7 million kWh/year over 2,185 km, assuming LED lighting 12 hours per night.\nThe top four ranked segments alone exceed this demand; in a worst case (monsoon −36%, soiling −15%), six or seven segments suffice.\nRecommendations: a pilot on N1 segment 4, formal ROW delineation, and Battery-as-a-Service for off-grid sections.",
-        "tools": "ArcGIS Online, GIS exclusion mapping, Analytic Hierarchy Process (AHP), multi-criteria analysis, solar yield estimation, road-lighting demand estimation (BS 5489-1 / BS EN 13201)"
+        "context": {
+          "en": "Bangladesh is the world's 7th most densely populated country, with electricity consumption per capita at 17.3% of the world average and an estimated 0.65% of its energy from solar in 2023.\n\nWith land at a premium, national highway right-of-way (ROW) could host solar panels powering road lighting, traffic lights and ITS equipment, or feeding the grid. At the World Bank's request, our group of eight MSc students at Imperial College London assessed highways N1–N8 at macro level for Bangladesh's Roads and Highways Department.",
+          "fr": "Le Bangladesh est le 7e pays le plus densément peuplé au monde. Sa consommation d’électricité par habitant représente 17,3 % de la moyenne mondiale, et le solaire n’y fournissait qu’environ 0,65 % de l’énergie en 2023.\n\nLe foncier étant rare, les emprises des routes nationales pourraient accueillir des panneaux solaires alimentant l’éclairage, les feux et les équipements ITS, ou injectant leur production sur le réseau. À la demande de la Banque mondiale, notre groupe de huit étudiants en MSc à l’Imperial College London a évalué les routes N1 à N8 à l’échelle macro pour le Roads and Highways Department du Bangladesh.",
+          "nb": "Bangladesh er verdens 7. tettest befolkede land. Strømforbruket per innbygger er 17,3 % av verdensgjennomsnittet, og solenergi utgjorde anslagsvis 0,65 % av energien i 2023.\n\nFordi areal er knapt, kan veiområdene langs riksveiene huse solcellepaneler som forsyner veibelysning, trafikklys og ITS-utstyr, eller leverer til strømnettet. På oppdrag fra Verdensbanken vurderte gruppen vår på åtte MSc-studenter ved Imperial College London riksveiene N1–N8 på overordnet nivå for Bangladeshs Roads and Highways Department.",
+          "sv": "Bangladesh är världens 7:e mest tätbefolkade land. Elförbrukningen per invånare är 17,3 % av världsgenomsnittet, och solenergi stod för uppskattningsvis 0,65 % av energin 2023.\n\nEftersom mark är en bristvara skulle vägområdena längs riksvägarna kunna rymma solpaneler som driver vägbelysning, trafiksignaler och ITS-utrustning, eller matar elnätet. På Världsbankens begäran bedömde vår grupp om åtta MSc-studenter vid Imperial College London riksvägarna N1–N8 på övergripande nivå för Bangladeshs Roads and Highways Department."
+        },
+        "approach": {
+          "en": "Unsuitable areas were excluded with GIS overlays of nine criteria defined with the World Bank, including flood and seismic risk, population density above 1,500 inhab/km², slopes over 5%, protected areas, pipelines and segments under 5 km.\n\nThe 27 remaining segments were ranked with an Analytic Hierarchy Process (AHP) over seven criteria, with separate grid-connected and off-grid scores. Solar yield for three commercial panels was compared with a standardised LED lighting demand, alongside policy, PPP and stakeholder reviews.",
+          "fr": "Les zones inadaptées ont été exclues par superposition SIG de neuf critères définis avec la Banque mondiale, dont les risques d’inondation et sismique, une densité de population supérieure à 1 500 hab./km², des pentes de plus de 5 %, les zones protégées, les pipelines et les segments de moins de 5 km.\n\nLes 27 segments restants ont été classés par analyse hiérarchique multicritère (AHP) sur sept critères, avec des scores distincts pour le raccordement au réseau et le fonctionnement autonome. Le rendement solaire de trois panneaux du commerce a été comparé à une demande standardisée d’éclairage LED, en parallèle d’analyses des politiques publiques, des PPP et des parties prenantes.",
+          "nb": "Uegnede områder ble utelukket med GIS-overlegg av ni kriterier fastsatt sammen med Verdensbanken, blant annet flom- og jordskjelvrisiko, befolkningstetthet over 1 500 innb./km², helning over 5 %, verneområder, rørledninger og strekninger under 5 km.\n\nDe 27 gjenværende strekningene ble rangert med en analytisk hierarkiprosess (AHP) over sju kriterier, med egne poeng for nettilkoblet og frittstående drift. Solutbyttet for tre kommersielle paneler ble sammenlignet med et standardisert behov for LED-belysning, sammen med gjennomganger av politikk, OPS og interessenter.",
+          "sv": "Olämpliga områden uteslöts med GIS-överlägg av nio kriterier som fastställts med Världsbanken, bland annat översvämnings- och jordbävningsrisk, befolkningstäthet över 1 500 inv./km², lutning över 5 %, skyddade områden, rörledningar och sträckor kortare än 5 km.\n\nDe 27 återstående sträckorna rangordnades med en analytisk hierarkisk process (AHP) över sju kriterier, med separata poäng för nätanslutning och fristående drift. Solutbytet för tre kommersiella paneler jämfördes med ett standardiserat behov av LED-belysning, tillsammans med genomgångar av policy, OPS och intressenter."
+        },
+        "results": {
+          "en": "27 candidate segments identified; segment 4 on the N1 (Dhaka–Cumilla–Chattogram–Teknaf) ranked first on both grid-connected (54.57) and off-grid (60.89) indices.\nTotal solar potential of the 27 segments: 329.7–382.8 million kWh/year, depending on panel supplier.\nEstimated national highway lighting demand: 40.7 million kWh/year over 2,185 km, assuming LED lighting 12 hours per night.\nThe top four ranked segments alone exceed this demand; in a worst case (monsoon −36%, soiling −15%), six or seven segments suffice.\nRecommendations: a pilot on N1 segment 4, formal ROW delineation, and Battery-as-a-Service for off-grid sections.",
+          "fr": "27 segments candidats identifiés ; le segment 4 de la N1 (Dhaka–Cumilla–Chattogram–Teknaf) arrive premier sur l’indice « raccordé au réseau » (54,57) comme sur l’indice « autonome » (60,89).\nPotentiel solaire total des 27 segments : 329,7 à 382,8 millions de kWh/an selon le fournisseur de panneaux.\nDemande estimée d’éclairage des routes nationales : 40,7 millions de kWh/an sur 2 185 km, avec un éclairage LED 12 heures par nuit.\nLes quatre segments les mieux classés couvrent à eux seuls cette demande ; dans le pire cas (mousson −36 %, salissure −15 %), six ou sept segments suffisent.\nRecommandations : un projet pilote sur le segment 4 de la N1, une délimitation formelle des emprises et le Battery-as-a-Service pour les sections hors réseau.",
+          "nb": "27 kandidatstrekninger identifisert; strekning 4 på N1 (Dhaka–Cumilla–Chattogram–Teknaf) ble rangert først både på indeksen for nettilkobling (54,57) og for frittstående drift (60,89).\nSamlet solkraftpotensial for de 27 strekningene: 329,7–382,8 millioner kWh/år, avhengig av panelleverandør.\nAnslått behov for belysning av riksveiene: 40,7 millioner kWh/år over 2 185 km, med LED-belysning 12 timer per natt.\nDe fire høyest rangerte strekningene dekker alene dette behovet; i verste fall (monsun −36 %, tilsmussing −15 %) er seks eller sju strekninger nok.\nAnbefalinger: et pilotprosjekt på strekning 4 av N1, formell avgrensning av veiområdene og Battery-as-a-Service for frittstående strekninger.",
+          "sv": "27 kandidatsträckor identifierades; sträcka 4 på N1 (Dhaka–Cumilla–Chattogram–Teknaf) rankades först både på indexet för nätanslutning (54,57) och för fristående drift (60,89).\nTotal solkraftspotential för de 27 sträckorna: 329,7–382,8 miljoner kWh/år, beroende på panelleverantör.\nUppskattat behov av belysning för riksvägarna: 40,7 miljoner kWh/år över 2 185 km, med LED-belysning 12 timmar per natt.\nDe fyra högst rankade sträckorna täcker ensamma detta behov; i värsta fall (monsun −36 %, nedsmutsning −15 %) räcker sex eller sju sträckor.\nRekommendationer: ett pilotprojekt på sträcka 4 av N1, formell avgränsning av vägområdena och Battery-as-a-Service för fristående sträckor."
+        },
+        "tools": {
+          "en": "ArcGIS Online, GIS exclusion mapping, Analytic Hierarchy Process (AHP), multi-criteria analysis, solar yield estimation, road-lighting demand estimation (BS 5489-1 / BS EN 13201)",
+          "fr": "ArcGIS Online, cartographie d’exclusion SIG, analyse hiérarchique multicritère (AHP), analyse multicritère, estimation du rendement solaire, estimation de la demande d’éclairage routier (BS 5489-1 / BS EN 13201)",
+          "nb": "ArcGIS Online, GIS-basert eksklusjonskartlegging, analytisk hierarkiprosess (AHP), flerkriterieanalyse, beregning av solutbytte, beregning av behov for veibelysning (BS 5489-1 / BS EN 13201)",
+          "sv": "ArcGIS Online, GIS-baserad uteslutningskartering, analytisk hierarkisk process (AHP), flerkriterieanalys, beräkning av solutbyte, beräkning av behov av vägbelysning (BS 5489-1 / BS EN 13201)"
+        }
       }
     }
   },
@@ -193,6 +313,48 @@
       "description": "Group study for the World Bank mapping solar power potential in Bangladesh’s national highway right-of-way using GIS exclusion and AHP ranking.",
       "ogTitle": "Bangladesh Highway Solar Potential | Louis Nicard",
       "ogDescription": "Group study for the World Bank: solar power potential in Bangladesh’s highway right-of-way, with report and interactive map.",
+      "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
+    },
+    "research_fr": {
+      "title": "Véhicules autonomes et périphérique parisien | Louis Nicard",
+      "description": "Microsimulation SUMO de 0 à 100 % de véhicules connectés et autonomes sur le périphérique parisien, avec les modèles de poursuite Krauss et IDM.",
+      "ogTitle": "Véhicules autonomes et périphérique parisien | Louis Nicard",
+      "ogDescription": "Projet de recherche : comment les véhicules connectés et autonomes changent le trafic du périphérique parisien (microsimulation SUMO).",
+      "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
+    },
+    "research_no": {
+      "title": "CAV-er på Paris' ringvei | Louis Nicard",
+      "description": "SUMO-mikrosimulering av 0–100 % tilkoblede og autonome kjøretøy på Paris' ringvei, med Krauss- og IDM-modeller for bilfølging.",
+      "ogTitle": "CAV-er på Paris' ringvei | Louis Nicard",
+      "ogDescription": "Forskningsprosjekt: hvordan tilkoblede og autonome kjøretøy endrer trafikken på Paris' ringvei (SUMO-mikrosimulering).",
+      "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
+    },
+    "research_sv": {
+      "title": "CAV på Paris ringled | Louis Nicard",
+      "description": "SUMO-mikrosimulering av 0–100 % uppkopplade och autonoma fordon på Paris ringled, med Krauss- och IDM-modeller för fordonsföljning.",
+      "ogTitle": "CAV på Paris ringled | Louis Nicard",
+      "ogDescription": "Forskningsprojekt: hur uppkopplade och autonoma fordon förändrar trafiken på Paris ringled (SUMO-mikrosimulering).",
+      "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
+    },
+    "methodology_fr": {
+      "title": "Potentiel solaire des routes du Bangladesh | Louis Nicard",
+      "description": "Étude de groupe pour la Banque mondiale : potentiel solaire des emprises des routes nationales du Bangladesh, par exclusion SIG et classement AHP.",
+      "ogTitle": "Potentiel solaire des routes du Bangladesh | Louis Nicard",
+      "ogDescription": "Étude de groupe pour la Banque mondiale : potentiel solaire des emprises routières au Bangladesh, avec rapport et carte interactive.",
+      "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
+    },
+    "methodology_no": {
+      "title": "Solkraft langs Bangladeshs riksveier | Louis Nicard",
+      "description": "Gruppestudie for Verdensbanken som kartlegger solkraftpotensialet i veiområdene langs Bangladeshs riksveier med GIS-eksklusjon og AHP-rangering.",
+      "ogTitle": "Solkraft langs Bangladeshs riksveier | Louis Nicard",
+      "ogDescription": "Gruppestudie for Verdensbanken: solkraftpotensial i veiområdene i Bangladesh, med rapport og interaktivt kart.",
+      "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
+    },
+    "methodology_sv": {
+      "title": "Solkraft längs Bangladeshs riksvägar | Louis Nicard",
+      "description": "Gruppstudie för Världsbanken som kartlägger solkraftspotentialen i vägområdena längs Bangladeshs riksvägar med GIS-uteslutning och AHP-rangordning.",
+      "ogTitle": "Solkraft längs Bangladeshs riksvägar | Louis Nicard",
+      "ogDescription": "Gruppstudie för Världsbanken: solkraftspotential i vägområdena i Bangladesh, med rapport och interaktiv karta.",
       "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
     }
   },

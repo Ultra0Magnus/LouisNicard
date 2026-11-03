@@ -32,8 +32,35 @@
     { key: 'index_fr', path: 'index_fr.html', lang: 'fr', label: 'Accueil FR', jsonld: true },
     { key: 'index_no', path: 'index_no.html', lang: 'nb', label: 'Accueil NO', jsonld: true },
     { key: 'index_sv', path: 'index_sv.html', lang: 'sv', label: 'Accueil SV', jsonld: true },
-    { key: 'research', path: 'research.html', lang: 'en', label: 'Projet CAV', jsonld: false },
-    { key: 'methodology', path: 'methodology_en.html', lang: 'en', label: 'Projet Bangladesh', jsonld: false }
+    { key: 'research', path: 'research.html', lang: 'en', label: 'Projet CAV EN', jsonld: false },
+    { key: 'research_fr', path: 'research_fr.html', lang: 'fr', label: 'Projet CAV FR', jsonld: false },
+    { key: 'research_no', path: 'research_no.html', lang: 'nb', label: 'Projet CAV NO', jsonld: false },
+    { key: 'research_sv', path: 'research_sv.html', lang: 'sv', label: 'Projet CAV SV', jsonld: false },
+    { key: 'methodology', path: 'methodology_en.html', lang: 'en', label: 'Projet Bangladesh EN', jsonld: false },
+    { key: 'methodology_fr', path: 'methodology_fr.html', lang: 'fr', label: 'Projet Bangladesh FR', jsonld: false },
+    { key: 'methodology_no', path: 'methodology_no.html', lang: 'nb', label: 'Projet Bangladesh NO', jsonld: false },
+    { key: 'methodology_sv', path: 'methodology_sv.html', lang: 'sv', label: 'Projet Bangladesh SV', jsonld: false }
+  ];
+  // Texts of the project pages (one HTML file per language, like the homepages).
+  var PROJECT_PAGE_FIELDS = {
+    research: [
+      ['heading', 'Titre'], ['subheading', 'Sous-titre'], ['backLinkText', 'Texte du lien retour'],
+      ['sectionLabel', 'Libellé de section'], ['intro', 'Phrase d’intro'],
+      ['deferredText', 'Texte du panneau du rapport'], ['loadButtonText', 'Texte du bouton'],
+      ['downloadLinkText', 'Texte du lien de téléchargement']
+    ],
+    methodology: [
+      ['heading', 'Titre'], ['subheading', 'Sous-titre'], ['backLinkText', 'Texte du lien retour'],
+      ['reportDeferredText', 'Texte du panneau du rapport'], ['reportLoadButtonText', 'Texte du bouton (rapport)'],
+      ['mapDeferredText', 'Texte du panneau de la carte'], ['mapLoadButtonText', 'Texte du bouton (carte)'],
+      ['downloadLinkText', 'Texte du lien de téléchargement']
+    ]
+  };
+  var SUMMARY_FIELDS = [
+    ['context', 'Résumé — Contexte (paragraphes séparés par une ligne vide)'],
+    ['approach', 'Résumé — Approche'],
+    ['results', 'Résumé — Résultats clés (un par ligne)'],
+    ['tools', 'Résumé — Outils (séparés par des virgules)']
   ];
 
   // Replaceable media: fixed filenames, so replacing one keeps every reference
@@ -454,11 +481,19 @@
       s.contact[k] = s.contact[k] || emptyLang();
     });
     s.footerLinks = s.footerLinks || [];
+    // Project-page texts are {en,fr,nb,sv}; an older plain string becomes the English text.
+    var asLang = function (v) {
+      if (v && typeof v === 'object') return v;
+      var o = emptyLang();
+      o.en = v || '';
+      return o;
+    };
     s.projectPages = s.projectPages || {};
-    ['research', 'methodology'].forEach(function (k) {
+    Object.keys(PROJECT_PAGE_FIELDS).forEach(function (k) {
       var page = s.projectPages[k] = s.projectPages[k] || {};
+      PROJECT_PAGE_FIELDS[k].forEach(function (f) { page[f[0]] = asLang(page[f[0]]); });
       page.summary = page.summary || {};
-      ['context', 'approach', 'results', 'tools'].forEach(function (f) { page.summary[f] = page.summary[f] || ''; });
+      SUMMARY_FIELDS.forEach(function (f) { page.summary[f[0]] = asLang(page.summary[f[0]]); });
     });
     s.seo = s.seo || {};
     PAGES.forEach(function (p) { s.seo[p.key] = s.seo[p.key] || {}; });
@@ -1071,37 +1106,20 @@
     var host = byId('project-pages-fields');
     clear(host);
     var pages = state.site.projectPages;
-    var summaryRows = [
-      ['context', 'Résumé — Contexte (paragraphes séparés par une ligne vide)', 4],
-      ['approach', 'Résumé — Approche', 4],
-      ['results', 'Résumé — Résultats clés (un par ligne)', 4],
-      ['tools', 'Résumé — Outils (séparés par des virgules)', 1]
-    ];
-    [
-      ['research', 'research.html (projet CAV)', [
-        ['Titre', 'heading'], ['Sous-titre', 'subheading'], ['Texte du lien retour', 'backLinkText'],
-        ['Libellé de section', 'sectionLabel'], ['Phrase d’intro', 'intro'],
-        ['Texte du panneau du rapport', 'deferredText'], ['Texte du bouton', 'loadButtonText'],
-        ['Texte du lien de téléchargement', 'downloadLinkText']
-      ]],
-      ['methodology', 'methodology_en.html (projet Bangladesh)', [
-        ['Titre', 'heading'], ['Sous-titre', 'subheading'], ['Texte du lien retour', 'backLinkText'],
-        ['Texte du panneau du rapport', 'reportDeferredText'], ['Texte du bouton (rapport)', 'reportLoadButtonText'],
-        ['Texte du panneau de la carte', 'mapDeferredText'], ['Texte du bouton (carte)', 'mapLoadButtonText'],
-        ['Texte du lien de téléchargement', 'downloadLinkText']
-      ]]
+    [['research', 'Projet CAV (research.html, research_fr.html…)'],
+      ['methodology', 'Projet Bangladesh (methodology_en.html, methodology_fr.html…)']
     ].forEach(function (def) {
       var page = pages[def[0]];
       host.appendChild(el('h3', 'subsection-title', def[1]));
-      def[2].forEach(function (row) {
-        var field = plainField(row[0], page[row[1]]);
-        bindLive(field, page, row[1]);
-        host.appendChild(field);
+      PROJECT_PAGE_FIELDS[def[0]].forEach(function (row) {
+        var group = buildLangGroup(row[1], page[row[0]], false);
+        bindLangGroupLive(group, page, row[0]);
+        host.appendChild(group);
       });
-      summaryRows.forEach(function (row) {
-        var field = plainField(row[1], page.summary[row[0]], { multiline: true, rows: row[2] });
-        bindLive(field, page.summary, row[0]);
-        host.appendChild(field);
+      SUMMARY_FIELDS.forEach(function (row) {
+        var group = buildLangGroup(row[1], page.summary[row[0]], true);
+        bindLangGroupLive(group, page.summary, row[0]);
+        host.appendChild(group);
       });
     });
   }
@@ -1125,9 +1143,12 @@
     });
     host.appendChild(alumni);
 
-    PAGES.forEach(function (page) {
+    PAGES.forEach(function (page, index) {
       var seo = state.site.seo[page.key];
-      host.appendChild(el('h3', 'subsection-title', page.path + ' — ' + page.label));
+      var box = el('details', 'seo-page');
+      if (index === 0) box.open = true;
+      box.appendChild(el('summary', 'subsection-title', page.label + ' — ' + page.path));
+      host.appendChild(box);
       [
         ['Titre de l’onglet et de Google (<title>)', 'title', { max: SEO_LIMITS.title }],
         ['Description pour Google', 'description', { max: SEO_LIMITS.description, multiline: true, rows: 2 }],
@@ -1137,7 +1158,7 @@
       ].forEach(function (row) {
         var field = plainField(row[0], seo[row[1]], row[2]);
         bindLive(field, seo, row[1], function (v) { return row[1] === 'ogImage' ? v.trim() : v.replace(/[\r\n]+/g, ' '); });
-        host.appendChild(field);
+        box.appendChild(field);
       });
     });
   }

@@ -12,11 +12,12 @@ All content, media, SEO and colors are edited from the in-browser editor
 | Path | Role |
 | --- | --- |
 | `index.html`, `index_fr.html`, `index_no.html` (`lang="nb"`), `index_sv.html` | Homepages, one per language |
-| `research.html`, `methodology_en.html` | Project pages (English only): CAV research, Bangladesh solar study |
+| `research.html`, `research_fr.html`, `research_no.html`, `research_sv.html` | CAV research project page, one per language |
+| `methodology_en.html`, `methodology_fr.html`, `methodology_no.html`, `methodology_sv.html` | Bangladesh solar study project page, one per language |
 | `data/portfolio.json` | Lists: experience, education, skills, projects |
 | `data/site.json` | Everything else: profile, contact, footer links, project-page texts and summaries, SEO per page, structured data (`person`), theme |
 | `assets/render.js` | Renders the JSON into the pages - in the browser **and** in the admin at publish time (same code) |
-| `assets/site.js` | Deferred PDF / map iframes, language-aware back links on project pages |
+| `assets/site.js` | Deferred PDF / map iframes on project pages |
 | `assets/tailwind.css` | Tailwind utilities, compiled once (see below) |
 | `assets/styles.css` | Site styles and design tokens (CSS variables) |
 | `admin.html`, `assets/admin.js`, `assets/admin.css` | The editor |
@@ -25,7 +26,14 @@ All content, media, SEO and colors are edited from the in-browser editor
 | `scripts/check-site.mjs`, `.github/workflows/check-site.yml` | Automatic consistency check after each push |
 
 Translated fields are objects keyed by language code - `{"en": …, "fr": …, "nb": …, "sv": …}`
-(Norwegian is `nb`, never `no`; the file is still called `index_no.html`).
+(Norwegian is `nb`, never `no`; the files still end in `_no.html`).
+
+Internal links follow the page language: on `index_fr.html`, a project card or
+footer link written as `research.html` is rendered as `research_fr.html`
+(`localizeHref` in `render.js`). Always enter the **English** file name in the
+admin; the other languages are derived. Each project page has an EN | FR | NO | SV
+switcher and a back link to the homepage in the same language. The PDF reports
+and the ArcGIS map exist in English only.
 
 ## How the content reaches the pages
 
@@ -33,10 +41,10 @@ Each page contains **sentinel comments** that mark the parts the admin rewrites:
 
 | Sentinel | Where | Content |
 | --- | --- | --- |
-| `<!-- SEO:title -->`, `SEO:description`, `SEO:og-title`, `SEO:og-description`, `SEO:og-image` | `<head>` of all 6 pages | Tags from `site.json → seo.<page>` |
+| `<!-- SEO:title -->`, `SEO:description`, `SEO:og-title`, `SEO:og-description`, `SEO:og-image` | `<head>` of all 12 pages | Tags from `site.json → seo.<page>` |
 | `<!-- SEO:jsonld -->` | `<head>` of the 4 homepages | Person structured data from `site.json → person` |
-| `<!-- THEME:vars -->` | `<head>` of all 6 pages | Google Fonts link + `:root{…}` color/font variables from `site.json → theme` |
-| `<!-- PAGE:body -->` … `<!-- /PAGE:body -->` | `<body>` of all 6 pages | The whole visible page, re-rendered with `render.js` |
+| `<!-- THEME:vars -->` | `<head>` of all 12 pages | Google Fonts link + `:root{…}` color/font variables from `site.json → theme` |
+| `<!-- PAGE:body -->` … `<!-- /PAGE:body -->` | `<body>` of all 12 pages | The whole visible page, re-rendered with `render.js` |
 
 At publish time the admin downloads each page, renders the JSON into it with
 `render.js` (on a parsed copy), and writes the result back. So the **HTML files
