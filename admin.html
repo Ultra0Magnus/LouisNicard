@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin — Portfolio Louis Nicard</title>
     <meta name="robots" content="noindex, nofollow">
+    <!-- The admin only ever talks to GitHub, the two translation services and Google Fonts. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ultra0magnus.github.io; connect-src https://api.github.com https://generativelanguage.googleapis.com https://api.mymemory.translated.net; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,19 +15,19 @@
     <link rel="stylesheet" href="assets/styles.css">
     <link rel="stylesheet" href="assets/admin.css">
 </head>
-<body class="bg-gray-100 text-gray-800">
+<body class="admin-body">
 
     <div class="admin-wrap">
         <h1 class="admin-title">Éditeur de contenu</h1>
-        <p class="admin-subtitle">Gérez le profil, le contact, la formation, les expériences, compétences et projets du portfolio, puis publiez directement en ligne.</p>
+        <p class="admin-subtitle">Modifiez le contenu, les médias et l’apparence du portfolio, vérifiez avec « Aperçu », puis publiez directement en ligne.</p>
 
         <!-- ── Token bar ─────────────────────────────── -->
         <div class="token-bar">
             <label for="pat-input">Token GitHub (fine-grained, permission « Contents: Read and write »)</label>
             <div class="token-row">
                 <input type="password" id="pat-input" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
-                <button class="admin-btn" id="connect-btn">Tester la connexion</button>
-                <button class="admin-btn secondary" id="forget-btn" hidden>Oublier le token</button>
+                <button type="button" class="admin-btn" id="connect-btn">Tester la connexion</button>
+                <button type="button" class="admin-btn secondary" id="forget-btn" hidden>Oublier le token</button>
             </div>
             <div class="status-banner" id="conn-status" role="status" aria-live="polite"></div>
 
@@ -35,7 +38,8 @@
                     <li>Nom : ex. « LouisNicard admin » &nbsp;·&nbsp; Expiration : courte (7–30 jours)</li>
                     <li>Repository access → <strong>Only select repositories</strong> → <code>Ultra0Magnus/LouisNicard</code></li>
                     <li>Permissions → Repository permissions → <strong>Contents: Read and write</strong></li>
-                    <li>Generate token, copiez-le, collez-le ci-dessus (il n'est stocké que dans cet onglet, jamais enregistré).</li>
+                    <li>Generate token, copiez-le, collez-le ci-dessus (il n’est gardé que dans cet onglet, jamais enregistré).</li>
+                    <li>Quand il expire, collez-en simplement un nouveau et cliquez « Tester la connexion » : les modifications en cours sont conservées.</li>
                 </ol>
             </details>
         </div>
@@ -51,28 +55,28 @@
                 <summary>Comment obtenir cette clé ? (facultatif)</summary>
                 <ol>
                     <li>Le bouton « Traduire » fonctionne déjà sans aucune clé, via le service gratuit MyMemory
-                        (aucune inscription) — qualité correcte mais parfois approximative.</li>
+                        (aucune inscription) — qualité correcte mais parfois approximative, quota limité par jour.</li>
                     <li>Pour une meilleure qualité (préserve les noms propres et termes techniques), ouvrez
                         <code>aistudio.google.com</code> → « Get API key » → « Create API key » (palier gratuit,
                         sans carte bancaire).</li>
-                    <li>Copiez-la et collez-la ci-dessus (stockée uniquement dans cet onglet, jamais enregistrée).
-                        Si l'appel à Gemini échoue pour une raison quelconque, le bouton bascule automatiquement
-                        sur MyMemory.</li>
+                    <li>Copiez-la et collez-la ci-dessus (gardée uniquement dans cet onglet, jamais enregistrée).
+                        Si Gemini échoue, le bouton bascule automatiquement sur MyMemory et indique pourquoi.</li>
+                    <li>Confidentialité : le texte à traduire est envoyé à Google (Gemini) ou à MyMemory.</li>
                 </ol>
             </details>
         </div>
 
         <!-- ── Editor ────────────────────────────────── -->
-        <div id="editor" class="locked">
-            <div class="tabs" role="tablist">
-                <button class="tab-btn active" data-tab="site" role="tab">Site</button>
-                <button class="tab-btn" data-tab="experience" role="tab">Expériences</button>
-                <button class="tab-btn" data-tab="education" role="tab">Formation</button>
-                <button class="tab-btn" data-tab="skills" role="tab">Compétences</button>
-                <button class="tab-btn" data-tab="projects" role="tab">Projets</button>
-                <button class="tab-btn" data-tab="medias" role="tab">Médias</button>
-                <button class="tab-btn" data-tab="seo" role="tab">SEO</button>
-                <button class="tab-btn" data-tab="theme" role="tab">Thème</button>
+        <div id="editor" class="locked" inert>
+            <div class="tabs" role="tablist" aria-label="Sections à modifier">
+                <button type="button" class="tab-btn active" data-tab="site" role="tab">Site</button>
+                <button type="button" class="tab-btn" data-tab="experience" role="tab">Expériences</button>
+                <button type="button" class="tab-btn" data-tab="education" role="tab">Formation</button>
+                <button type="button" class="tab-btn" data-tab="skills" role="tab">Compétences</button>
+                <button type="button" class="tab-btn" data-tab="projects" role="tab">Projets</button>
+                <button type="button" class="tab-btn" data-tab="medias" role="tab">Médias</button>
+                <button type="button" class="tab-btn" data-tab="seo" role="tab">SEO</button>
+                <button type="button" class="tab-btn" data-tab="theme" role="tab">Thème</button>
             </div>
 
             <section class="tab-panel active" data-tab-panel="site">
@@ -84,27 +88,28 @@
 
                 <h2 class="subsection-title">Liens du pied de page</h2>
                 <div class="list-toolbar">
-                    <button class="admin-btn" data-add="footer-links">+ Ajouter un lien</button>
+                    <button type="button" class="admin-btn" data-add="footer-links">+ Ajouter un lien</button>
                 </div>
                 <div id="list-footer-links"></div>
 
                 <h2 class="subsection-title">Pages projet (anglais uniquement)</h2>
-                <p style="color:var(--muted);font-size:0.82rem;margin-bottom:0.75rem;">
-                    research.html et methodology_en.html n'existent qu'en anglais — pas de champs par langue ici.
+                <p class="panel-help">
+                    research.html et methodology_en.html n’existent qu’en anglais — pas de champs par langue ici.
+                    Le résumé s’affiche au-dessus du rapport PDF.
                 </p>
                 <div id="project-pages-fields"></div>
             </section>
 
             <section class="tab-panel" data-tab-panel="experience">
                 <div class="list-toolbar">
-                    <button class="admin-btn" data-add="experience">+ Ajouter une expérience</button>
+                    <button type="button" class="admin-btn" data-add="experience">+ Ajouter une expérience</button>
                 </div>
                 <div id="list-experience"></div>
             </section>
 
             <section class="tab-panel" data-tab-panel="education">
                 <div class="list-toolbar">
-                    <button class="admin-btn" data-add="education">+ Ajouter une formation</button>
+                    <button type="button" class="admin-btn" data-add="education">+ Ajouter une formation</button>
                 </div>
                 <div id="list-education"></div>
             </section>
@@ -112,49 +117,48 @@
             <section class="tab-panel" data-tab-panel="skills">
                 <h2 class="subsection-title">Logiciels</h2>
                 <div class="list-toolbar">
-                    <button class="admin-btn" data-add="skills-software">+ Ajouter un logiciel</button>
+                    <button type="button" class="admin-btn" data-add="skills-software">+ Ajouter un logiciel</button>
                 </div>
                 <div id="list-skills-software"></div>
 
                 <h2 class="subsection-title">Langues</h2>
                 <div class="list-toolbar">
-                    <button class="admin-btn" data-add="skills-languages">+ Ajouter une langue</button>
+                    <button type="button" class="admin-btn" data-add="skills-languages">+ Ajouter une langue</button>
                 </div>
                 <div id="list-skills-languages"></div>
             </section>
 
             <section class="tab-panel" data-tab-panel="projects">
                 <div class="list-toolbar">
-                    <button class="admin-btn" data-add="projects">+ Ajouter un projet</button>
+                    <button type="button" class="admin-btn" data-add="projects">+ Ajouter un projet</button>
                 </div>
                 <div id="list-projects"></div>
             </section>
 
             <section class="tab-panel" data-tab-panel="medias">
-                <p style="color:var(--muted);font-size:0.82rem;margin-bottom:0.75rem;">
-                    Remplacez la photo de profil, l'image de fond ou les rapports PDF. Le nom de
-                    fichier reste le même, donc tous les liens et images du site continuent de
-                    fonctionner. Chaque envoi est publié immédiatement (indépendamment du bouton
-                    « Publier les modifications »). Taille max : 5 Mo. Formats : JPEG pour les
-                    images, PDF pour les rapports.
+                <p class="panel-help">
+                    Remplacez la photo de profil, l’image de fond ou les rapports PDF. Le nom de fichier reste le même,
+                    donc tous les liens et images du site continuent de fonctionner. Chaque envoi est publié
+                    immédiatement (indépendamment du bouton « Publier les modifications »). Les images sont
+                    redimensionnées et nettoyées de leurs métadonnées (appareil, position GPS) avant l’envoi.
+                    Taille max : 5 Mo.
                 </p>
                 <div id="media-cards"></div>
             </section>
 
             <section class="tab-panel" data-tab-panel="seo">
-                <p style="color:var(--muted);font-size:0.82rem;margin-bottom:0.75rem;">
-                    Titre, description et aperçu réseaux sociaux (og:*) de chaque page. Ces balises sont
-                    réécrites directement dans le HTML de la page au moment de la publication — c'est ce
-                    que voient Google et les aperçus de liens (Facebook, LinkedIn, etc.).
+                <p class="panel-help">
+                    Ce que voient Google et les aperçus de liens (LinkedIn, WhatsApp…). Ces balises sont écrites
+                    directement dans le code de chaque page à la publication. Les compteurs indiquent les longueurs
+                    conseillées (au-delà, Google coupe le texte).
                 </p>
                 <div id="seo-fields"></div>
             </section>
 
             <section class="tab-panel" data-tab-panel="theme">
-                <p style="color:var(--muted);font-size:0.82rem;margin-bottom:0.75rem;">
-                    Couleurs et polices du site. Comme pour le SEO, ces valeurs sont écrites
-                    directement dans le HTML de chaque page à la publication (pas de scintillement
-                    au chargement). Le rayon des coins reste volontairement fixe (coins droits).
+                <p class="panel-help">
+                    Couleurs et polices du site, appliquées à toutes les pages à la publication (sans scintillement
+                    au chargement). L’aperçu ci-dessous se met à jour en direct. Les coins restent volontairement droits.
                 </p>
                 <div id="theme-fields"></div>
             </section>
@@ -162,8 +166,16 @@
 
         <!-- ── Publish bar ───────────────────────────── -->
         <div class="publish-bar" id="publish-bar" hidden>
-            <span class="dirty-note" id="dirty-note">Aucune modification en attente.</span>
-            <button class="admin-btn" id="publish-btn" disabled>Publier les modifications</button>
+            <div class="publish-row">
+                <span class="dirty-note" id="dirty-note">Aucune modification en attente.</span>
+                <label class="visually-hidden" for="preview-page">Page à prévisualiser</label>
+                <select id="preview-page"></select>
+                <button type="button" class="admin-btn secondary" id="preview-btn">Aperçu</button>
+                <button type="button" class="admin-btn secondary" id="discard-btn" disabled>Abandonner mes modifications</button>
+                <button type="button" class="admin-btn secondary" id="resync-btn" title="Reconstruit toutes les pages à partir des données publiées (utile après une modification faite directement sur GitHub)">Resynchroniser les pages</button>
+                <button type="button" class="admin-btn" id="publish-btn" disabled>Publier les modifications</button>
+            </div>
+            <div class="publish-status" id="publish-status" role="status" aria-live="polite"></div>
         </div>
     </div>
 
@@ -182,19 +194,26 @@
     <!-- ── Conflict modal ───────────────────────────── -->
     <div class="modal-overlay" id="conflict-overlay">
         <div class="modal" role="dialog" aria-modal="true" aria-labelledby="conflict-title">
-            <h3 id="conflict-title">Conflit de version</h3>
-            <p style="color:var(--muted);font-size:0.9rem;line-height:1.6;">
-                Le fichier a changé sur GitHub depuis son chargement. Pour éviter d'écraser
-                ces changements, choisissez une option :
+            <h3 id="conflict-title">Le site a changé depuis votre chargement</h3>
+            <p class="panel-help">
+                <strong id="conflict-file"></strong> a été modifié sur GitHub depuis que vous avez ouvert l’éditeur
+                (le plus souvent : une publication faite depuis un autre onglet ou un autre appareil). Rien n’a été publié.
             </p>
-            <div class="modal-actions" style="justify-content:flex-start;flex-wrap:wrap;">
-                <button class="admin-btn secondary" type="button" id="conflict-export">Exporter mes modifications (JSON)</button>
-                <button class="admin-btn danger" type="button" id="conflict-reload">Recharger la version distante (abandonner mes modifs)</button>
+            <ul class="conflict-choices">
+                <li><strong>Écraser</strong> : publie votre version telle qu’elle est à l’écran ; les changements faits ailleurs entre-temps sont perdus.</li>
+                <li><strong>Recharger</strong> : récupère la version en ligne ; vos modifications de cet onglet sont perdues.</li>
+                <li><strong>Exporter</strong> : télécharge vos modifications dans un fichier, pour les garder de côté.</li>
+            </ul>
+            <div class="modal-actions modal-actions-start">
+                <button class="admin-btn" type="button" id="conflict-overwrite">Écraser avec mes modifications</button>
+                <button class="admin-btn danger" type="button" id="conflict-reload">Recharger la version en ligne</button>
+                <button class="admin-btn secondary" type="button" id="conflict-export">Exporter mes modifications</button>
                 <button class="admin-btn secondary" type="button" id="conflict-close">Fermer</button>
             </div>
         </div>
     </div>
 
-    <script src="assets/admin.js" defer></script>
+    <script src="assets/render.js"></script>
+    <script src="assets/admin.js"></script>
 </body>
 </html>
