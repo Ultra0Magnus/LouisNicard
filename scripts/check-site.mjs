@@ -1,0 +1,114 @@
+// Consistency check for the static site (run by .github/workflows/check-site.yml
+// on every push to dev, or locally with `node scripts/check-site.mjs`).
+// No dependencies. Exits 1 and prints every problem found.
+//
+// It catches the classic ways the site can drift: invalid JSON, a sentinel
+// comment deleted or duplicated by a hand edit, SEO/theme values in the HTML
+// that no longer match data/site.json (e.g. site.json edited directly on
+// GitHub instead of through admin.html), and links to files that don't exist.
+import { readFileSync, existsSync } from 'node:fs';
+
+const PAGES = [
+  { key: 'index', path: 'index.html', lang: 'en', jsonld: true },
+  { key: 'index_fr', path: 'index_fr.html', lang: 'fr', jsonld: true },
+  { key: 'index_no', path: 'index_no.html', lang: 'nb', jsonld: true },
+  { key: 'index_sv', path: 'index_sv.html', lang: 'sv', jsonld: true },
+  { key: 'research', path: 'research.html', lang: 'en', jsonld: false },
+  { key: 'methodology', path: 'methodology_en.html', lang: 'en', jsonld: false }
+];
+const problems = [];
+const fail = (msg) => problems.push(msg);
+
+function readJson(path) {
+  try { return JSON.parse(readFileSync(path, 'utf8')); }
+  catch (e) { fail(`${path}: JSON invalide (${e.message})`); return null; }
+}
+const decode = (s) => s
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+function between(html, name) {
+  const re = new RegExp(`<!-- ${name} -->([\\s\\S]*?)<!-- /${name} -->`, 'g');
+  return [...html.matchAll(re)].map((m) => m[1]);
+}
+const pick = (field, lang) => (field && typeof field === 'object') ? (field[lang] || field.en || '') : (field || '');
+
+const data = readJson('data/portfolio.json');
+const site = readJson('data/site.json');
+
+for (const page of PAGES) {
+  if (!existsSync(page.path)) { fail(`${page.path}: fichier manquant`); continue; }
+  const html = readFileSync(page.path, 'utf8');
+  const required = ['SEO:title', 'SEO:description', 'SEO:og-title', 'SEO:og-description', 'SEO:og-image', 'THEME:vars', 'PAGE:body']
+    .concat(page.jsonld ? ['SEO:jsonld'] : []);
+  for (const name of required) {
+    const n = between(html, name).length;
+    if (n !== 1) fail(`${page.path}: le repère « ${name} » apparaît ${n} fois (attendu : 1)`);
+  }
+  if (!site) continue;
+
+  const seo = (site.seo || {})[page.key] || {};
+  const title = (between(html, 'SEO:title')[0] || '').match(/<title>([\s\S]*?)<\/title>/);
+  if (!title || decode(title[1]) !== (seo.title || '')) {
+    fail(`${page.path}: <title> ≠ site.json seo.${page.key}.title`);
+  }
+  for (const [name, attr, key] of [
+    ['SEO:description', 'name="description"', 'description'],
+    ['SEO:og-title', 'property="og:title"', 'ogTitle'],
+    ['SEO:og-description', 'property="og:description"', 'ogDescription']
+  ]) {
+    const m = (between(html, name)[0] || '').match(new RegExp(`<meta ${attr} content="([^"]*)">`));
+    const expected = seo[key] || (key === 'ogTitle' ? seo.title : key === 'ogDescription' ? seo.description : '') || '';
+    if (!m || decode(m[1]) !== expected) fail(`${page.path}: ${attr} ≠ site.json seo.${page.key}.${key}`);
+  }
+
+  const theme = site.theme || {};
+  const block = between(html, 'THEME:vars')[0] || '';
+  for (const [key, css] of [['navy', '--navy'], ['navy2', '--navy2'], ['text', '--text'], ['muted', '--muted'],
+    ['bg', '--bg'], ['bgAlt', '--bg-alt'], ['border', '--border']]) {
+    if (theme[key] && !block.includes(`${css}:${theme[key]};`)) fail(`${page.path}: couleur ${css} ≠ site.json theme.${key}`);
+  }
+  for (const font of [theme.fontBody, theme.fontHeading]) {
+    if (font && !block.includes(`'${font}'`)) fail(`${page.path}: police « ${font} » absente du bloc THEME`);
+  }
+
+  // Static content generated at publish: spot-check it matches the JSON.
+  const body = decode(between(html, 'PAGE:body')[0] || '');
+  if (data && page.key.startsWith('index')) {
+    for (const exp of data.experience || []) {
+      if (exp.org && !body.includes(exp.org)) fail(`${page.path}: expérience « ${exp.org} » absente du HTML (republier depuis l'admin)`);
+    }
+    for (const proj of data.projects || []) {
+      const t = pick(proj.title, page.lang);
+      if (t && !body.includes(t)) fail(`${page.path}: projet « ${t} » absent du HTML (republier depuis l'admin)`);
+    }
+    const profileTitle = pick((site.profile || {}).title, page.lang);
+    if (profileTitle && !body.includes(profileTitle)) fail(`${page.path}: titre du profil ≠ site.json (republier depuis l'admin)`);
+  }
+
+  // Local link targets must exist.
+  for (const m of html.matchAll(/\b(?:href|src)="([^"#?]+)(?:[#?][^"]*)?"/g)) {
+    const target = m[1];
+    if (/^(https?:|mailto:|tel:|\/\/|data:)/.test(target) || target === '') continue;
+    if (!existsSync(target.replace(/^\.?\//, ''))) fail(`${page.path}: lien vers « ${target} » introuvable`);
+  }
+}
+
+if (site) {
+  for (const link of site.footerLinks || []) {
+    if (link.type !== 'external' && link.href && !existsSync(link.href.split('#')[0])) {
+      fail(`data/site.json: lien de pied de page « ${link.href} » introuvable`);
+    }
+  }
+}
+if (data) {
+  for (const proj of data.projects || []) {
+    const href = proj.link && proj.link.type === 'internal' ? proj.link.href : null;
+    if (href && !existsSync(href.split('#')[0])) fail(`data/portfolio.json: lien du projet « ${href} » introuvable`);
+  }
+}
+
+if (problems.length) {
+  console.error(`✗ ${problems.length} problème(s) trouvé(s) :\n- ` + problems.join('\n- '));
+  process.exit(1);
+}
+console.log('✓ Site cohérent : JSON valides, repères présents, SEO/thème/contenu alignés sur data/*.json, liens OK.');

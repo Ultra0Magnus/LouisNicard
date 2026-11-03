@@ -1,201 +1,155 @@
-# Louis Nicard Portfolio Website
+# Louis Nicard — portfolio website
 
-Static multilingual (EN/FR/NB/SV) portfolio website built with HTML + Tailwind CDN.
+Static, multilingual (EN / FR / NB / SV) portfolio, hosted on **GitHub Pages
+from the `dev` branch**: <https://ultra0magnus.github.io/LouisNicard/>.
+No server, no build step at deploy time — every file in the repo is served as is.
+
+All content, media, SEO and colors are edited from the in-browser editor
+**`admin.html`** (in French), which publishes straight to `dev`.
 
 ## Structure
 
-- `index.html`: English homepage
-- `index_fr.html`: French homepage
-- `index_no.html`: Norwegian (Bokmål) homepage
-- `index_sv.html`: Swedish homepage
-- `research.html`: CAV research project page
-- `methodology_en.html`: Bangladesh project page
-- `data/portfolio.json`: Editable list content (experience, education, skills, projects) — one multilingual data file for all languages
-- `data/site.json`: Editable singleton content (hero profile, contact info, footer links)
-- `assets/render.js`: Renders the data-driven sections (profile, contact, footer links, experience, education, skills, projects) on each homepage
-- `assets/styles.css`: Shared site styles
-- `assets/site.js`: Shared behavior (year, analytics events, deferred embeds)
-- `admin.html` + `assets/admin.js` + `assets/admin.css`: In-browser content editor (see below)
+| Path | Role |
+| --- | --- |
+| `index.html`, `index_fr.html`, `index_no.html` (`lang="nb"`), `index_sv.html` | Homepages, one per language |
+| `research.html`, `methodology_en.html` | Project pages (English only): CAV research, Bangladesh solar study |
+| `data/portfolio.json` | Lists: experience, education, skills, projects |
+| `data/site.json` | Everything else: profile, contact, footer links, project-page texts and summaries, SEO per page, structured data (`person`), theme |
+| `assets/render.js` | Renders the JSON into the pages — in the browser **and** in the admin at publish time (same code) |
+| `assets/site.js` | Deferred PDF / map iframes, language-aware back links on project pages |
+| `assets/tailwind.css` | Tailwind utilities, compiled once (see below) |
+| `assets/styles.css` | Site styles and design tokens (CSS variables) |
+| `admin.html`, `assets/admin.js`, `assets/admin.css` | The editor |
+| `photo_louis.jpg`, `background.jpg`, `cav-paris-ring-road-report.pdf`, `project-report.pdf` | Media, replaceable from the admin (fixed names) |
+| `404.html`, `sitemap.xml`, `favicon.svg`, `apple-touch-icon.png`, `.nojekyll` | Site plumbing |
+| `scripts/check-site.mjs`, `.github/workflows/check-site.yml` | Automatic consistency check after each push |
 
-## Run locally
+Translated fields are objects keyed by language code — `{"en": …, "fr": …, "nb": …, "sv": …}`
+(Norwegian is `nb`, never `no`; the file is still called `index_no.html`).
 
-From the project root directory:
+## How the content reaches the pages
+
+Each page contains **sentinel comments** that mark the parts the admin rewrites:
+
+| Sentinel | Where | Content |
+| --- | --- | --- |
+| `<!-- SEO:title -->`, `SEO:description`, `SEO:og-title`, `SEO:og-description`, `SEO:og-image` | `<head>` of all 6 pages | Tags from `site.json → seo.<page>` |
+| `<!-- SEO:jsonld -->` | `<head>` of the 4 homepages | Person structured data from `site.json → person` |
+| `<!-- THEME:vars -->` | `<head>` of all 6 pages | Google Fonts link + `:root{…}` color/font variables from `site.json → theme` |
+| `<!-- PAGE:body -->` … `<!-- /PAGE:body -->` | `<body>` of all 6 pages | The whole visible page, re-rendered with `render.js` |
+
+At publish time the admin downloads each page, renders the JSON into it with
+`render.js` (on a parsed copy), and writes the result back. So the **HTML files
+always contain the real content**: search engines, link previews and visitors
+without JavaScript see it, and there is no flash on load. On page load,
+`render.js` re-renders from the JSON as a safety net (same output).
+
+Never delete or duplicate a sentinel when editing HTML by hand: the admin
+refuses to publish a page with a missing sentinel (nothing is written), and the
+consistency check flags it.
+
+## The editor (`admin.html`)
+
+Open `https://ultra0magnus.github.io/LouisNicard/admin.html`, paste a token,
+click **Tester la connexion**. Tabs: Site (profile, contact, footer links,
+project pages), Expériences, Formation, Compétences, Projets, Médias, SEO, Thème.
+
+- **Publier les modifications** writes every changed file (JSON + the pages
+  that depend on it) in **one commit**, through the Git Data API (blobs → tree →
+  commit → fast-forward of `dev`). Either everything lands or nothing does. The
+  editor is locked while it runs.
+- **Aperçu** opens the chosen page with the unpublished changes in a new tab.
+- **Abandonner mes modifications** reloads the published version.
+- **Resynchroniser les pages** rebuilds every page from the published JSON
+  (after a JSON file was edited directly on GitHub); it writes nothing if the
+  pages are already up to date.
+- If `data/*.json` changed on GitHub since the editor was opened (another tab,
+  another device), publishing stops and offers: overwrite with my version,
+  reload the published version, or export my changes to a file.
+- Closing the tab with unpublished changes asks for confirmation.
+- **Médias**: replaces the photo, background image or a PDF in place (same file
+  name, so every link keeps working); images are resized and their metadata
+  (camera, GPS) stripped in the browser; 5 MB max; one commit per upload.
+- **SEO**: title/description/share preview per page with length counters, plus
+  the job title / employer / schools used in the structured data.
+- **Thème**: 7 colors and 2 fonts (closed lists), with a live preview. Corners
+  stay sharp (`--radius: 0` is not editable).
+
+### Token
+
+1. <https://github.com/settings/personal-access-tokens/new>
+2. Expiration: short (7–30 days)
+3. Repository access → **Only select repositories** → `Ultra0Magnus/LouisNicard`
+4. Repository permissions → **Contents: Read and write** (the only permission needed)
+
+The token stays in the tab's `sessionStorage` (gone when the tab closes), is
+only sent to `api.github.com`, and is never written to the repo. When it
+expires mid-session, paste a new one and click **Tester la connexion**:
+unpublished changes are kept. `admin.html` has a strict Content-Security-Policy
+(scripts from the site only, network only to GitHub and the translation
+services). It doesn't need to be hidden: without a token with write access to
+this repo, nobody can publish.
+
+### Translation (“Traduire”)
+
+Fills the empty languages of a field from the last language you typed in (or
+offers to replace the others if all are filled). Works without configuration
+through MyMemory (free, daily quota, ~500 characters per request — longer texts
+are split automatically; its error messages are never inserted as
+translations). An optional free **Gemini** key (Google AI Studio) gives better
+results (keeps proper nouns and technical terms); on any Gemini failure the
+button falls back to MyMemory and says why. The text is sent to the chosen
+service. Always proofread.
+
+### Timing and cache
+
+After a publish, GitHub Pages rebuilds the site in about **1 to 5 minutes**.
+Then every page and file is served with `cache-control: max-age=600`, so a
+browser that already had the page can show the old version for up to
+**10 minutes**. The admin's **Voir … →** links add a cache-busting parameter to
+check immediately; otherwise use a private window or Ctrl/Cmd+Shift+R.
+
+## Undoing a bad edit
+
+GitHub has no “Revert” button for a direct commit, but every publish is one
+commit, so going back is simple:
+
+- **Text content, SEO, theme** — redo the change in the admin (the old values
+  are visible on GitHub: `data/site.json` or `data/portfolio.json` → History →
+  pick the commit → view the file). Publishing from the admin rewrites the JSON
+  and every page consistently.
+- **Do not** restore `data/site.json` alone on GitHub: the pages would no longer
+  match it. If you really edit a JSON file on GitHub, open the admin afterwards
+  and click **Resynchroniser les pages** to rebuild them from the JSON; the
+  consistency check e-mails you until that's done.
+- **A media file** — download the old version from its History on GitHub and
+  upload it again in the Médias tab.
+
+## Consistency check
+
+`.github/workflows/check-site.yml` runs `node scripts/check-site.mjs` on every
+push to `dev`: valid JSON, each sentinel present exactly once, SEO and theme in
+the HTML identical to `site.json`, homepages containing the current experience,
+project titles and profile title, and every local link target existing. A
+failure sends GitHub's usual e-mail; it never blocks or reverts anything. Run
+it locally with `node scripts/check-site.mjs`.
+
+## Local development
 
 ```bash
-python -m http.server 8080
+python3 -m http.server 8080   # then open http://localhost:8080
 ```
 
-Then open `http://localhost:8080`.
+`assets/tailwind.css` is compiled from the utility classes used in the HTML and
+`render.js`. After adding new Tailwind classes, rebuild it once:
 
-## Content model
-
-All text-driven sections on the four homepages are rendered at page load by
-`assets/render.js`, from two JSON files. Each translated field is an object
-keyed by language code (`en`, `fr`, `nb`, `sv`) matching the page's
-`<html lang="...">`.
-
-- **`data/portfolio.json`** — list content: `experience`, `education`,
-  `skills.{software,languages}`, `projects`. Education entries have an
-  `institution` field that is a plain string like `org` on experience
-  entries (a proper noun, identical across languages) plus a `country`
-  field that IS translated (e.g. "UK" / "Royaume-Uni" / "Storbritannia" /
-  "Storbritannien").
-- **`data/site.json`** — singleton content: `profile` (hero title,
-  description, CTA button labels), `contact` (intro text, email, phone,
-  LinkedIn URL, and their accessibility labels — note email/phone/LinkedIn
-  values themselves are plain strings, not translated; only the
-  `aria-label`s are), `footerLinks` (the reorderable list of footer
-  links/downloads), `projectPages` (English-only text for `research.html`/
-  `methodology_en.html`), `seo` (see below), and `theme` (see below).
-
-If `data/site.json` fails to load, the hardcoded text already in each HTML
-file (identical to the JSON's English defaults) stays visible instead of
-going blank — the profile/contact markup is never emptied up front, only
-overwritten on a successful fetch.
-
-## Admin content editor
-
-`admin.html` is a self-contained, in-browser CRUD tool for editing
-`data/portfolio.json` and `data/site.json` — add/edit/delete/reorder
-experiences, education, skills, projects, and footer links, plus direct
-fields for the profile and contact info, filling all four languages side by
-side, then publish directly to the live site. The publish button commits
-whichever of the two files actually changed (independently, so an edit to
-just one doesn't create a no-op commit on the other).
-
-It commits straight to the `dev` branch through the GitHub REST Contents API
-— **`dev` is the branch GitHub Pages actually deploys** (check Settings →
-Pages if this ever changes), so a published change appears on the live site
-within about a minute. The target branch can be overridden for testing via
-a `?branch=xxx` URL parameter on `admin.html`; it defaults to `dev`.
-
-### Authentication
-
-There is no backend. To write to the repo you paste a **GitHub fine-grained
-personal access token** into the page each session:
-
-1. Open `https://github.com/settings/personal-access-tokens/new`
-2. Token name: e.g. "LouisNicard admin" · Expiration: keep it short (7–30 days)
-3. Repository access → **Only select repositories** → `Ultra0Magnus/LouisNicard`
-4. Permissions → Repository permissions → **Contents: Read and write** (the only
-   permission needed)
-5. Generate the token, copy it, and paste it into the token field on `admin.html`,
-   then click **Tester la connexion**.
-
-The token is held only in the browser tab's `sessionStorage` — it is never
-written to any file in the repo, never logged, and is discarded when the tab is
-closed. It is sent only in the `Authorization` header of requests to
-`api.github.com`.
-
-### Security note
-
-`admin.html` does not need to be hidden. The GitHub Contents API enforces real
-repository permissions server-side: a visitor who opens `admin.html` cannot
-write anything unless they supply a token with push access to this specific
-private repo. Publishing goes directly to `dev` (the live branch) with no
-review step, so double-check entries before clicking **Publier les
-modifications**.
-
-### Auto-translation
-
-Every 4-language field in the editor (profile, contact, footer links,
-experience, education, skills, project text, tech pills) has a **Traduire**
-button. Click it after typing text in any one
-language — it detects which field you filled in and translates into
-whichever of the other three are still empty. It never overwrites a field
-that already has text; clear a field first if you want to regenerate it.
-
-**Works with zero configuration**, via [MyMemory](https://mymemory.translated.net/)
-— free, no signup, no key. Quality is variable and it has no way to be told
-to leave proper nouns or technical terms untranslated, so double-check the
-result.
-
-For better quality (preserves proper nouns/technical terms like SUMO,
-ArcGIS, Kotlin), optionally paste a free **Gemini API key** (Google AI
-Studio, `aistudio.google.com` → Get API key — no credit card) into the
-second field at the top of `admin.html`. Same security model as the GitHub
-token: held only in `sessionStorage`, sent only to
-`generativelanguage.googleapis.com`, never written to the repo. If the
-Gemini call fails for any reason — including the real possibility that
-Google's API rejects direct browser requests, since their docs warn against
-client-side keys and don't confirm CORS support the way Anthropic's does —
-the button automatically falls back to MyMemory; the status message under
-each field says which service actually produced the result.
-
-### SEO tags
-
-Each page's `<title>`, meta description, and `og:title`/`og:description`/
-`og:image` (homepages only) are editable from the **SEO** tab. Unlike every
-other field in the admin, these are **not** rendered by `assets/render.js` at
-page load — a crawler or a social-media link preview never runs JavaScript,
-so injecting them client-side would make them invisible to exactly the
-audience they're for. Instead, `data/site.json`'s `seo` object is the source
-of truth, and publishing an SEO edit rewrites the real tag directly inside
-the target HTML file (via GitHub Contents API) between a pair of sentinel
-comments already present in each `<head>`, e.g.:
-
-```html
-<!-- SEO:title -->
-<title>Louis Nicard | Transport &amp; Civil Engineer</title>
-<!-- /SEO:title -->
+```bash
+npx -y tailwindcss@3.4.17 -c tailwind.config.js -i <(printf '@tailwind base;@tailwind components;@tailwind utilities;') -o assets/tailwind.css --minify
 ```
 
-Publishing therefore commits `data/site.json` *and* every HTML page whose
-SEO you touched, independently. `canonical`, `hreflang` alternates,
-`og:type`, `og:url`, `twitter:card`, and the JSON-LD block are structural
-(derived from the filename/page) and stay hardcoded — out of scope here.
+## Branches
 
-**GitHub Pages serves every page (not just `data/*.json`) with
-`cache-control: max-age=600`.** A plain reload within ~10 minutes of
-publishing an SEO change can still show the previous cached page — this is
-normal, the file on GitHub is already correct (verify with `curl`, or just
-wait it out). Use a hard reload (Ctrl/Cmd+Shift+R) or a private window to
-see it immediately. After a successful SEO publish, the admin's status
-banner also shows a **"Vérifier … →"** link per republished page, with a
-cache-busting query string appended — clicking it opens the live page in a
-new tab guaranteed to bypass the browser cache, no manual hard reload
-needed.
-
-### Media (photo, background, PDFs)
-
-The **Médias** tab replaces the four fixed media files in place:
-`photo_louis.jpg` (profile photo), `background.jpg` (hero background),
-`CID06025197-Research-Paper-Quddus.pdf` (CAV report), and
-`project-report.pdf` (Bangladesh report). Because the filename never
-changes, every reference to a file (image `src`, `og:image`, footer
-download links, and the deferred-iframe allowlist in `assets/site.js`)
-keeps working with no edit needed.
-
-Each card shows the current file, lets you pick a replacement, and uploads
-it. Constraints: **max 5 MB**, **JPEG only** for the two image slots (keeps
-the `.jpg` content-type correct) and **PDF only** for the two report slots.
-Unlike text edits, a media upload **commits immediately** — it does its own
-GitHub API write on the **Remplacer** click and is independent of the
-**Publier les modifications** button. The same 10-minute page/CDN cache
-applies, so after a successful upload the card shows a cache-busting
-**"Vérifier … →"** link to confirm the new file right away.
-
-### Theme (colors & fonts)
-
-The **Thème** tab edits the site's 7 color variables (navy/navy2/text/
-muted/bg/bg-alt/border — the same custom properties `assets/styles.css`
-already defines under `:root`) plus the body and heading fonts, picked from
-a small closed list of Google Fonts that are always preloaded (so switching
-never needs a new font request and can't reference an unknown family). A
-**Réinitialiser** button restores the shipped defaults. The corner radius
-(`--radius: 0`, i.e. sharp corners) is intentionally not exposed here — it's
-a fixed design decision, not a themeable color.
-
-Like SEO, theme values are **not** applied by JavaScript at render time —
-publishing writes a `<style>:root{…}</style>` block directly into every
-page's `<head>` between `<!-- THEME:vars -->` sentinels, right after the
-`assets/styles.css` `<link>` so it wins the cascade. Because it's static
-HTML rather than a runtime injection, there's no flash of the old colors
-before the new ones apply. Publishing a theme change touches all six pages
-at once (index × 4 languages + the two project pages) and shows the usual
-cache-busting verification links.
-
-## Analytics hook
-
-Pages include a lightweight tracking hook via `assets/site.js`.
-Set the `meta[name="analytics-endpoint"]` value in each page to your endpoint to receive events.
+`dev` is the live branch (GitHub Pages source) and the admin's default target
+(`?branch=xxx` on `admin.html` overrides it for tests — the live-site links are
+then hidden). Keep the repository's default branch on `dev` too, so edits made
+on github.com land on the live branch.

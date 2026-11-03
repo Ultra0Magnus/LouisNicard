@@ -1,0 +1,22 @@
+name: Vérification du site
+
+# Runs after every publish from admin.html (and any other push to dev).
+# A failure sends GitHub's usual e-mail; it never blocks or undoes anything.
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-site.mjs
