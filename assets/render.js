@@ -373,10 +373,15 @@
   //  - a block whose first line is a short label (no ":" and no final
   //    punctuation) followed by other lines starts with a subheading
   //    ("Weather" / "Excellent, clear and sunny");
-  //  - such a label further down a block ("D1" before a timetable) is bold.
+  //  - such a label further down a block is bold when it introduces a list
+  //    of "label: value" lines ("D1" before a timetable), so that a plain
+  //    short line ("Quite cold") inside a paragraph stays plain.
   function isLabelLine(lines, i) {
     var line = lines[i];
-    return i < lines.length - 1 && line.length <= 50 && line.indexOf(':') === -1 && !/[.,;!?…]$/.test(line);
+    return i < lines.length - 1 && line.length <= 60 && line.indexOf(':') === -1 && !/[.,;!?…]$/.test(line);
+  }
+  function isInnerLabel(lines, i) {
+    return isLabelLine(lines, i) && lines[i + 1].indexOf(':') !== -1;
   }
   function storyBlocks(doc, el, text) {
     var out = [];
@@ -390,7 +395,7 @@
       var p = el('p');
       lines.forEach(function (line, i) {
         if (i > 0) p.appendChild(doc.createElement('br'));
-        if (isLabelLine(lines, i)) p.appendChild(el('strong', 'outing-label', line));
+        if (isInnerLabel(lines, i)) p.appendChild(el('strong', 'outing-label', line));
         else p.appendChild(doc.createTextNode(line));
       });
       out.push(p);
@@ -452,9 +457,10 @@
 
     outings.forEach(function (outing, index) {
       // A report is shown in the page language when its title is translated,
-      // otherwise entirely in English (dates and numbers included).
+      // otherwise entirely in English (or, failing that, the language it is
+      // written in), dates and numbers included.
       var title = outing.title || {};
-      var contentLang = title[lang] ? lang : 'en';
+      var contentLang = fieldLang(title, lang);
       var t = translator(contentLang);
       var anchor = outingAnchor(outing, index);
 
