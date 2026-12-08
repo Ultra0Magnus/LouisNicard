@@ -68,7 +68,9 @@ a:focus-visible, button:focus-visible {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 10;
+  /* Above every page layer (the hero content uses z-index 10), below the
+     skip link (50): content scrolls under the bar, never over it. */
+  z-index: 40;
   background: var(--navy);
   box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
