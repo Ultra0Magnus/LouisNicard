@@ -535,56 +535,50 @@ a:focus-visible, button:focus-visible {
   text-align: center;
   color: var(--muted);
 }
-.outings-toc {
-  max-width: 56rem;
-  margin: 0 auto 2.5rem;
-  padding: 1.25rem 1.5rem;
-  background: var(--bg-alt);
-  border: 1px solid var(--border);
-}
-.outings-toc-title {
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
-  font-weight: 400;
-  color: var(--navy);
-  margin-bottom: 0.5rem;
-}
-.outings-toc-list { list-style: none; }
-.outings-toc-list li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 1rem;
-  padding: 0.45rem 0;
-  border-top: 1px solid var(--border);
-}
-.outings-toc-list li:first-child { border-top: none; }
-.outings-toc-date {
-  min-width: 9.5rem;
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-.outings-toc-list a {
-  font-weight: 600;
-  color: var(--navy);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.outings-toc-list a:hover { color: var(--muted); }
-
 .outings-list {
   max-width: 56rem;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 1rem;
 }
 .outings-list:empty { display: none; }
 .outing {
   background: var(--bg);
   border: 1px solid var(--border);
-  padding: 2rem;
+  transition: border-color 0.15s;
 }
+.outing:hover { border-color: var(--navy); }
+/* Collapsible report: the summary is the clickable header. */
+.outing-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.25rem;
+  padding: 1.5rem 2rem;
+  cursor: pointer;
+  list-style: none;
+}
+.outing-head::-webkit-details-marker { display: none; }
+.outing-head > * { grid-column: 1; }
+.outing-head::after {
+  content: '';
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-bottom: 0.35rem;
+  border-right: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+.outing-details[open] > .outing-head::after { transform: rotate(-135deg); margin: 0.35rem 0 0; }
+.outing-head:hover { background: var(--bg-alt); }
+.outing-head:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
+.outing-body { padding: 0.25rem 2rem 2rem; }
 .outing-date {
+  display: block;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -594,11 +588,16 @@ a:focus-visible, button:focus-visible {
 }
 .outing-title {
   font-family: var(--font-heading);
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   font-weight: 400;
   line-height: 1.3;
   color: var(--navy);
-  margin-bottom: 1.25rem;
+}
+.outing-meta {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 .outing-facts {
   display: grid;
@@ -730,9 +729,9 @@ a:focus-visible, button:focus-visible {
   .btn-secondary      { width: 100%; justify-content: center; }
   .project-header     { position: static; }
   .page-header-inner  { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
-  .outing             { padding: 1.25rem; }
-  .outing-title       { font-size: 1.35rem; }
-  .outings-toc        { padding: 1rem 1.25rem; }
+  .outing-head        { padding: 1.1rem 1.25rem; }
+  .outing-body        { padding: 0.25rem 1.25rem 1.25rem; }
+  .outing-title       { font-size: 1.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

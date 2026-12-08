@@ -434,27 +434,6 @@
       if (outings.length) empty.setAttribute('hidden', ''); else empty.removeAttribute('hidden');
     }
 
-    var toc = doc.getElementById('outings-toc');
-    var tocList = null;
-    if (toc) {
-      clear(toc);
-      if (outings.length > 1) {
-        toc.removeAttribute('hidden');
-        var tocLabel = translator(lang)(page.tocLabel);
-        toc.setAttribute('aria-label', tocLabel || 'Reports');
-        if (tocLabel) {
-          var tocTitle = el('h2', 'outings-toc-title', tocLabel);
-          var tocLang = fieldLang(page.tocLabel, lang);
-          if (tocLang !== lang) tocTitle.setAttribute('lang', tocLang);
-          toc.appendChild(tocTitle);
-        }
-        tocList = el('ol', 'outings-toc-list');
-        toc.appendChild(tocList);
-      } else {
-        toc.setAttribute('hidden', '');
-      }
-    }
-
     outings.forEach(function (outing, index) {
       // A report is shown in the page language when its title is translated,
       // otherwise entirely in English (or, failing that, the language it is
@@ -464,19 +443,27 @@
       var t = translator(contentLang);
       var anchor = outingAnchor(outing, index);
 
+      // Each report is a collapsible block (<details>): closed, it shows the
+      // date, the title and a one-line summary; open, the whole report.
+      // Native element: works without JavaScript, with the keyboard and
+      // screen readers, and photos of a closed report are not downloaded.
       var article = el('article', 'outing');
       article.id = anchor;
       if (contentLang !== lang) article.setAttribute('lang', contentLang);
       var headingId = anchor + '-title';
       article.setAttribute('aria-labelledby', headingId);
 
-      var head = el('header', 'outing-head');
+      var details = el('details', 'outing-details');
+      var head = el('summary', 'outing-head');
       var date = formatDate(outing.date, contentLang);
-      if (date) head.appendChild(el('p', 'outing-date', date));
+      if (date) head.appendChild(el('span', 'outing-date', date));
       var h = el('h2', 'outing-title', t(outing.title));
       h.id = headingId;
       head.appendChild(h);
-      article.appendChild(head);
+      details.appendChild(head);
+      var body = el('div', 'outing-body');
+      details.appendChild(body);
+      article.appendChild(details);
 
       var facts = [];
       var summit = t(outing.summit);
@@ -492,6 +479,11 @@
       if (duration) facts.push(['duration', duration]);
       var difficulty = String(outing.difficulty || '').trim();
       if (difficulty) facts.push(['difficulty', difficulty]);
+      var meta = [];
+      if (facts.length && facts[0][0] === 'summit') meta.push(facts[0][1]);
+      facts.forEach(function (f) { if (f[0] === 'elevationGain' || f[0] === 'difficulty') meta.push(f[1]); });
+      if (meta.length) head.appendChild(el('span', 'outing-meta', meta.join(' · ')));
+
       if (facts.length) {
         var dl = el('dl', 'outing-facts');
         facts.forEach(function (f) {
@@ -503,12 +495,12 @@
           item.appendChild(el('dd', null, f[1]));
           dl.appendChild(item);
         });
-        article.appendChild(dl);
+        body.appendChild(dl);
       }
 
       var story = el('div', 'outing-story');
       storyBlocks(doc, el, t(outing.story)).forEach(function (node) { story.appendChild(node); });
-      if (story.firstChild) article.appendChild(story);
+      if (story.firstChild) body.appendChild(story);
 
       var photos = (outing.photos || []).filter(function (p) { return photoPath(p.file); });
       if (photos.length) {
@@ -534,7 +526,7 @@
           if (caption) fig.appendChild(el('figcaption', null, caption));
           gallery.appendChild(fig);
         });
-        article.appendChild(gallery);
+        body.appendChild(gallery);
       }
 
       // Link to the same outing on Camptocamp (opens in a new tab).
@@ -551,24 +543,10 @@
         sourceLink.setAttribute('target', '_blank');
         sourceLink.setAttribute('rel', 'noopener noreferrer');
         source.appendChild(sourceLink);
-        article.appendChild(source);
+        body.appendChild(source);
       }
 
       list.appendChild(article);
-
-      if (tocList) {
-        var li = el('li');
-        var link = el('a', null, t(outing.title));
-        link.setAttribute('href', '#' + anchor);
-        if (contentLang !== lang) link.setAttribute('lang', contentLang);
-        if (date) {
-          var when = el('span', 'outings-toc-date', date);
-          if (contentLang !== lang) when.setAttribute('lang', contentLang);
-          li.appendChild(when);
-        }
-        li.appendChild(link);
-        tocList.appendChild(li);
-      }
     });
   }
 
@@ -608,8 +586,17 @@
   // The static HTML already holds the content; on error keep it as-is.
   function report(err) { if (root.console && console.error) console.error(err); }
   if (hasOutings) {
+    // A link to one report (mountaineering.html#outing-…) opens it.
+    var openFromHash = function () {
+      var id = decodeURIComponent((root.location.hash || '').slice(1));
+      var target = id && doc.getElementById(id);
+      var details = target && target.querySelector('details.outing-details');
+      if (details && !details.open) { details.open = true; target.scrollIntoView(); }
+    };
+    root.addEventListener('hashchange', openFromHash);
+    openFromHash();
     Promise.all([fetchJson(DATA_URL), fetchJson(SITE_URL)])
-      .then(function (json) { renderAll(doc, lang, json[0], json[1]); })
+      .then(function (json) { renderAll(doc, lang, json[0], json[1]); openFromHash(); })
       .catch(report);
     return;
   }

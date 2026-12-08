@@ -73,7 +73,6 @@
     ['heading', 'Titre de la page', false],
     ['subheading', 'Sous-titre', false],
     ['intro', 'Phrase d’introduction', true],
-    ['tocLabel', 'Titre du sommaire (affiché dès 2 récits)', false],
     ['emptyText', 'Texte affiché tant qu’il n’y a aucun récit', false],
     ['camptocampLinkText', 'Texte du lien vers Camptocamp (en bas de chaque récit qui en a un)', false],
     ['backLinkText', 'Texte du lien retour', false]

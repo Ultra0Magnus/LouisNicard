@@ -91,8 +91,10 @@ project pages), Expériences, Formation, Compétences, Projets, Montagne, Média
 
 ### Mountaineering reports
 
-- Shown newest first on `mountaineering*.html`; a table of contents appears
-  from 2 reports on. The homepage menu links to the page in its own language.
+- Shown newest first on `mountaineering*.html`, each as a collapsible block
+  (`<details>`): closed, it shows the date, title and a one-line summary
+  (summit, elevation gain, grade); a link to `#outing-…` opens that report.
+  The homepage menu links to the page in its own language.
 - Written in English for now: a language left empty falls back to English, and
   the element is marked `lang="en"` (a report is shown entirely in English,
   dates included, until its title is translated). Translating later only means
