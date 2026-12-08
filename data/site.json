@@ -432,10 +432,10 @@
       "sv": "← Tillbaka till startsidan"
     },
     "intro": {
-      "en": "Reports from my mountain outings: the route, the key facts and a few photos.",
-      "fr": "Les récits de mes sorties en montagne : l’itinéraire, les informations clés et quelques photos.",
-      "nb": "Rapporter fra fjellturene mine: ruten, nøkkelinformasjon og noen bilder.",
-      "sv": "Rapporter från mina bergsturer: rutten, de viktigaste fakta och några bilder."
+      "en": "Here you will find my reports on high-mountain climbs. I am not a professional mountaineer, but simply an enthusiast. My favorite mountain range is the Mont-Blanc massif, where I discovered the mountains, climbing, and then mountaineering.",
+      "fr": "Vous trouverez ici mes rapports de courses en haute montagne. Je ne suis pas professionnel de la montagne mais un simple passionné. Mon massif de coeur est celui du Mont-Blanc, où j'ai découvert la montagne, l'escalade puis l'alpinisme.",
+      "nb": "Her finner du rapportene mine fra turer i høyfjellet. Jeg er ikke en profesjonell fjellklatrer, men bare en entusiast. Mitt favorittfjellområde er Mont-Blanc-massivet, der jeg oppdaget fjellet, klatring og deretter fjellsport.",
+      "sv": "Här hittar du mina rapporter från turer på hög höjd. Jag är inte en professionell bergsbestigare utan bara en entusiast. Mitt favoritmassiv är Mont-Blanc, där jag upptäckte bergen, klättringen och sedan alpinismen."
     },
     "emptyText": {
       "en": "The first reports are coming soon.",
@@ -444,10 +444,10 @@
       "sv": "De första rapporterna kommer snart."
     },
     "camptocampLinkText": {
-      "en": "View this outing on Camptocamp",
-      "fr": "Voir cette sortie sur Camptocamp",
-      "nb": "Se turen på Camptocamp",
-      "sv": "Se turen på Camptocamp"
+      "en": "Camptocamp link",
+      "fr": "Lien Camptocamp",
+      "nb": "Lenke til Camptocamp",
+      "sv": "Länk till Camptocamp"
     },
     "labels": {
       "date": {
