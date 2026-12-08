@@ -7,6 +7,7 @@
 // that no longer match data/site.json (e.g. site.json edited directly on
 // GitHub instead of through admin.html), and links to files that don't exist.
 import { readFileSync, existsSync } from 'node:fs';
+import { ASSET_REF, assetVersion, htmlFiles } from './stamp-assets.mjs';
 
 const PAGES = [
   { key: 'index', path: 'index.html', lang: 'en', jsonld: true },
@@ -120,6 +121,18 @@ for (const page of PAGES) {
     const target = m[1];
     if (/^(https?:|mailto:|tel:|\/\/|data:)/.test(target) || target === '') continue;
     if (!existsSync(target.replace(/^\.?\//, ''))) fail(`${page.path}: lien vers « ${target} » introuvable`);
+  }
+}
+
+// Links to assets/* must carry the current version tag (see stamp-assets.mjs),
+// otherwise browsers may run an old cached render.js on a new page.
+for (const file of htmlFiles()) {
+  const html = readFileSync(file, 'utf8');
+  for (const m of html.matchAll(ASSET_REF)) {
+    const name = m[2];
+    if (!existsSync('assets/' + name)) continue;   // reported by the link check
+    const tag = (m[0].match(/\?v=([0-9a-f]*)"/) || [])[1];
+    if (tag !== assetVersion(name)) fail(`${file}: assets/${name} sans la bonne version (lancer node scripts/stamp-assets.mjs)`);
   }
 }
 

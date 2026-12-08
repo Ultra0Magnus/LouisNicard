@@ -892,7 +892,7 @@
       // content is already in the HTML, and it would otherwise replace it
       // with the published (older) JSON.
       html = html.replace(/<head([^>]*)>/i, '<head$1>\n<base href="' + PAGES_BASE + '">');
-      html = html.replace(/<script[^>]*src="assets\/render\.js"[^>]*><\/script>\s*/i, '');
+      html = html.replace(/<script[^>]*src="assets\/render\.js(?:\?[^"]*)?"[^>]*><\/script>\s*/i, '');
       // Photos not published yet are not on the site: embed them.
       Object.keys(state.pendingPhotos).forEach(function (path) {
         html = html.split('"' + path + '"').join('"data:image/jpeg;base64,' + state.pendingPhotos[path] + '"');

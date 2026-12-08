@@ -26,6 +26,7 @@ All content, media, SEO and colors are edited from the in-browser editor
 | `photo_louis.jpg`, `background.jpg`, `cav-paris-ring-road-report.pdf`, `project-report.pdf` | Media, replaceable from the admin (fixed names) |
 | `404.html`, `sitemap.xml`, `favicon.svg`, `apple-touch-icon.png`, `.nojekyll` | Site plumbing |
 | `scripts/check-site.mjs`, `.github/workflows/check-site.yml` | Automatic consistency check after each push |
+| `scripts/stamp-assets.mjs` | Adds the version tag to links to `assets/*` (run after changing a file there) |
 
 Translated fields are objects keyed by language code - `{"en": …, "fr": …, "nb": …, "sv": …}`
 (Norwegian is `nb`, never `no`; the files still end in `_no.html`).
@@ -165,6 +166,16 @@ the HTML identical to `site.json`, homepages containing the current experience,
 project titles and profile title, and every local link target existing. A
 failure sends GitHub's usual e-mail; it never blocks or reverts anything. Run
 it locally with `node scripts/check-site.mjs`.
+
+### Asset versions
+
+Pages link to `assets/render.js?v=1a2b3c4d` (and the same for every CSS/JS
+file), the tag being derived from the file's content. GitHub Pages lets
+browsers keep files for 10 minutes; without the tag a browser could run its old
+cached `render.js` on a newly published page and redraw it the old way. After
+changing anything in `assets/`, run `node scripts/stamp-assets.mjs`; the
+consistency check fails if a tag is out of date. The admin only rewrites the
+parts between sentinels, so it keeps the tags as they are.
 
 ## Local development
 
