@@ -368,10 +368,34 @@
   }
 
   // ─── Mountaineering page (needs both JSON files) ────────────────
-  function paragraphs(el, text) {
-    return String(text || '').trim().split(/\n\s*\n/).map(function (para) {
-      return para.trim();
-    }).filter(Boolean).map(function (para) { return el('p', null, para); });
+  // A report is typed as plain text in the admin; its layout is kept:
+  //  - blank line = new paragraph, single line break = line break;
+  //  - a block whose first line is a short label (no ":" and no final
+  //    punctuation) followed by other lines starts with a subheading
+  //    ("Weather" / "Excellent, clear and sunny");
+  //  - such a label further down a block ("D1" before a timetable) is bold.
+  function isLabelLine(lines, i) {
+    var line = lines[i];
+    return i < lines.length - 1 && line.length <= 50 && line.indexOf(':') === -1 && !/[.,;!?…]$/.test(line);
+  }
+  function storyBlocks(doc, el, text) {
+    var out = [];
+    String(text || '').replace(/\r\n?/g, '\n').split(/\n[ \t]*\n/).forEach(function (block) {
+      var lines = block.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+      if (!lines.length) return;
+      if (isLabelLine(lines, 0)) {
+        out.push(el('h3', 'outing-subheading', lines[0]));
+        lines = lines.slice(1);
+      }
+      var p = el('p');
+      lines.forEach(function (line, i) {
+        if (i > 0) p.appendChild(doc.createElement('br'));
+        if (isLabelLine(lines, i)) p.appendChild(el('strong', 'outing-label', line));
+        else p.appendChild(doc.createTextNode(line));
+      });
+      out.push(p);
+    });
+    return out;
   }
 
   // Only files kept in the site's mountaineering/ folder are ever shown.
@@ -474,7 +498,7 @@
       }
 
       var story = el('div', 'outing-story');
-      paragraphs(el, t(outing.story)).forEach(function (p) { story.appendChild(p); });
+      storyBlocks(doc, el, t(outing.story)).forEach(function (node) { story.appendChild(node); });
       if (story.firstChild) article.appendChild(story);
 
       var photos = (outing.photos || []).filter(function (p) { return photoPath(p.file); });

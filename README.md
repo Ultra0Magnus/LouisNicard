@@ -109,6 +109,11 @@ project pages), Expériences, Formation, Compétences, Projets, Montagne, Média
 3. Repository access → **Only select repositories** → `Ultra0Magnus/LouisNicard`
 4. Repository permissions → **Contents: Read and write** (the only permission needed)
 
+"Public repositories" access gives a read-only token: it connects, but GitHub
+refuses every write ("Resource not accessible by personal access token").
+**Tester la connexion** therefore checks write access for real, by creating an
+unreferenced git blob (invisible, garbage-collected by GitHub).
+
 The token stays in the tab's `sessionStorage` (gone when the tab closes), is
 only sent to `api.github.com`, and is never written to the repo. When it
 expires mid-session, paste a new one and click **Tester la connexion**:

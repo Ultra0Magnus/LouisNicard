@@ -248,6 +248,19 @@
     return err;
   }
 
+  // GitHub answers 403 "Resource not accessible by personal access token"
+  // when the token may read but not write (or doesn't cover this repository).
+  var TOKEN_SCOPE_MSG = 'Votre token GitHub ne peut pas écrire sur le dépôt : il est en lecture seule ou ne donne pas accès ' +
+    'à Ultra0Magnus/LouisNicard. Créez-en un nouveau (« Comment créer le token ? » en haut de la page) avec ' +
+    '« Only select repositories » → LouisNicard et « Contents: Read and write », collez-le, puis cliquez ' +
+    '« Tester la connexion » : vos modifications non publiées sont conservées.';
+  function tokenScopeError() {
+    var err = new Error(TOKEN_SCOPE_MSG);
+    err.status = 403;
+    err.tokenScope = true;
+    return err;
+  }
+
   // JSON wrapper: parses the body, throws an Error carrying .status on failure.
   function api(path, options) {
     return gh(path, options).then(function (res) {
@@ -255,6 +268,9 @@
       return res.text().then(function (txt) {
         var body = null;
         try { body = txt ? JSON.parse(txt) : null; } catch (e) { body = null; }
+        if (res.status === 403 && body && /not accessible by (personal access|integration)/i.test(body.message || '')) {
+          throw tokenScopeError();
+        }
         if (!res.ok) {
           var err = new Error((body && body.message) || ('Erreur GitHub ' + res.status));
           err.status = res.status;
@@ -422,6 +438,14 @@
         if (!repo.permissions || repo.permissions.push !== true) {
           throw new Error('Token connecté mais sans droit d’écriture — activez « Contents: Read and write ».');
         }
+        // repo.permissions describes the account, not the token: a read-only
+        // token still reports push: true. Check by really writing something
+        // invisible — an unreferenced blob, which changes nothing in the repo
+        // and is garbage-collected by GitHub.
+        return api(REPO_PATH + '/git/blobs', { method: 'POST', body: { content: 'admin write check', encoding: 'utf-8' } })
+          .then(function () { return repo; });
+      })
+      .then(function () {
         sessionStorage.setItem('gh_pat', token);
         // A new token after expiry must not wipe unpublished work.
         return alreadyLoaded ? null : loadAllData();
@@ -812,7 +836,9 @@
           byId('conflict-overwrite').focus();
           setPublishStatus('err', 'Conflit : ' + err.message + ' Rien n’a été publié.');
         } else {
-          setPublishStatus('err', ((err && err.message) || 'Erreur de publication.') + (err && err.tokenExpired ? '' : ' Rien n’a été publié.'));
+          setPublishStatus('err', (err && (err.tokenExpired || err.tokenScope)
+            ? 'Rien n’a été publié. ' + err.message
+            : ((err && err.message) || 'Erreur de publication.') + ' Rien n’a été publié.'));
         }
       })
       .then(function () { setBusy(false); });
@@ -1845,7 +1871,7 @@
       form.appendChild(form._duration);
       form._difficulty = plainField('Difficulté (non traduite, ex. « PD+ » ou « AD, IV »)', o.difficulty);
       form.appendChild(form._difficulty);
-      form._story = buildLangGroup('Récit (paragraphes séparés par une ligne vide)', o.story, true);
+      form._story = buildLangGroup('Récit — ligne vide = nouveau paragraphe ; une ligne courte sans ponctuation suivie d’autres lignes (ex. « Météo ») = intertitre ; les retours à la ligne sont conservés', o.story, true);
       form._story.querySelectorAll('textarea').forEach(function (t) { t.rows = 10; });
       form.appendChild(form._story);
 

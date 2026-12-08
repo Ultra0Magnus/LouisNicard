@@ -623,6 +623,22 @@ a:focus-visible, button:focus-visible {
 }
 .outing-story p { line-height: 1.75; }
 .outing-story p + p { margin-top: 0.9rem; }
+.outing-subheading {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--navy);
+  margin: 1.6rem 0 0.35rem;
+}
+.outing-story > .outing-subheading:first-child { margin-top: 0; }
+.outing-label {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.outing-story p > .outing-label:first-child { margin-top: 0; }
 .outing-gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
