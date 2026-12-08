@@ -663,6 +663,15 @@ a:focus-visible, button:focus-visible {
   line-height: 1.4;
   color: var(--muted);
 }
+.outing-source { margin-top: 1.5rem; }
+.outing-source a {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.outing-source a:hover { color: var(--muted); }
 .outings-empty {
   max-width: 48rem;
   margin: 0 auto;

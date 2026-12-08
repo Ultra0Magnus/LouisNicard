@@ -75,6 +75,7 @@
     ['intro', 'Phrase d’introduction', true],
     ['tocLabel', 'Titre du sommaire (affiché dès 2 récits)', false],
     ['emptyText', 'Texte affiché tant qu’il n’y a aucun récit', false],
+    ['camptocampLinkText', 'Texte du lien vers Camptocamp (en bas de chaque récit qui en a un)', false],
     ['backLinkText', 'Texte du lien retour', false]
   ];
   var MOUNTAIN_LABEL_FIELDS = [
@@ -1871,6 +1872,14 @@
       form.appendChild(form._duration);
       form._difficulty = plainField('Difficulté (non traduite, ex. « PD+ » ou « AD, IV »)', o.difficulty);
       form.appendChild(form._difficulty);
+      form._c2c = plainField('Lien vers la sortie sur Camptocamp (facultatif)', o.camptocampUrl, {
+        placeholder: 'https://www.camptocamp.org/outings/…',
+        check: function (v) {
+          if (!v) return '';
+          return /^(https:\/\/)?(www\.)?camptocamp\.org\/outings\/\d+/i.test(v) ? '' : 'Collez l’adresse de la sortie, ex. https://www.camptocamp.org/outings/1939761';
+        }
+      });
+      form.appendChild(form._c2c);
       form._story = buildLangGroup('Récit — ligne vide = nouveau paragraphe ; une ligne courte sans ponctuation suivie d’autres lignes (ex. « Météo ») = intertitre ; les retours à la ligne sont conservés', o.story, true);
       form._story.querySelectorAll('textarea').forEach(function (t) { t.rows = 10; });
       form.appendChild(form._story);
@@ -1983,6 +1992,8 @@
       o.area = readLangGroup(form._area);
       o.duration = readLangGroup(form._duration);
       o.difficulty = form._difficulty._input.value.trim();
+      var c2c = form._c2c._input.value.trim();
+      o.camptocampUrl = c2c ? normalizeExternalHref(c2c) : '';
       o.story = readLangGroup(form._story);
       o.photos = photos;
       if (isNew) state.data.outings.push(o);

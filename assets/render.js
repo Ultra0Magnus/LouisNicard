@@ -496,7 +496,10 @@
         var dl = el('dl', 'outing-facts');
         facts.forEach(function (f) {
           var item = el('div', 'outing-fact');
-          item.appendChild(el('dt', null, t(labels[f[0]]) || f[0]));
+          var dt = el('dt', null, t(labels[f[0]]) || f[0]);
+          var dtLang = fieldLang(labels[f[0]], contentLang);
+          if (dtLang !== contentLang) dt.setAttribute('lang', dtLang);
+          item.appendChild(dt);
           item.appendChild(el('dd', null, f[1]));
           dl.appendChild(item);
         });
@@ -532,6 +535,23 @@
           gallery.appendChild(fig);
         });
         article.appendChild(gallery);
+      }
+
+      // Link to the same outing on Camptocamp (opens in a new tab).
+      var c2c = String(outing.camptocampUrl || '').trim();
+      if (c2c) {
+        var source = el('p', 'outing-source');
+        var sourceLink = el('a', null, (translator(contentLang)(page.camptocampLinkText) || 'Camptocamp') + ' ');
+        var arrow = el('span', null, '↗');
+        arrow.setAttribute('aria-hidden', 'true');
+        sourceLink.appendChild(arrow);
+        var linkLang = fieldLang(page.camptocampLinkText, contentLang);
+        if (linkLang !== contentLang) sourceLink.setAttribute('lang', linkLang);
+        sourceLink.setAttribute('href', externalHref(c2c));
+        sourceLink.setAttribute('target', '_blank');
+        sourceLink.setAttribute('rel', 'noopener noreferrer');
+        source.appendChild(sourceLink);
+        article.appendChild(source);
       }
 
       list.appendChild(article);

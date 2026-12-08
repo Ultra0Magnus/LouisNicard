@@ -82,7 +82,7 @@ project pages), Expériences, Formation, Compétences, Projets, Montagne, Média
   name, so every link keeps working); images are resized and their metadata
   (camera, GPS) stripped in the browser; 5 MB max; one commit per upload.
 - **Montagne**: mountaineering reports (date, title, summit + altitude, area,
-  elevation gain, duration, difficulty, story, photos with captions) and the
+  elevation gain, duration, difficulty, Camptocamp link, story, photos with captions) and the
   page's own texts. See below.
 - **SEO**: title/description/share preview per page with length counters, plus
   the job title / employer / schools used in the structured data.
