@@ -14,8 +14,10 @@ All content, media, SEO and colors are edited from the in-browser editor
 | `index.html`, `index_fr.html`, `index_no.html` (`lang="nb"`), `index_sv.html` | Homepages, one per language |
 | `research.html`, `research_fr.html`, `research_no.html`, `research_sv.html` | CAV research project page, one per language |
 | `methodology_en.html`, `methodology_fr.html`, `methodology_no.html`, `methodology_sv.html` | Bangladesh solar study project page, one per language |
-| `data/portfolio.json` | Lists: experience, education, skills, projects |
-| `data/site.json` | Everything else: profile, contact, footer links, project-page texts and summaries, SEO per page, structured data (`person`), theme |
+| `mountaineering.html`, `mountaineering_fr.html`, `mountaineering_no.html`, `mountaineering_sv.html` | Mountaineering reports, one per language (linked from the homepage menu) |
+| `mountaineering/` | Report photos, added from the admin (`<name>.jpg` + `<name>-sm.jpg` thumbnail) |
+| `data/portfolio.json` | Lists: experience, education, skills, projects, mountaineering reports (`outings`) |
+| `data/site.json` | Everything else: profile, contact, footer links, project-page and mountaineering-page texts, SEO per page, structured data (`person`), theme |
 | `assets/render.js` | Renders the JSON into the pages - in the browser **and** in the admin at publish time (same code) |
 | `assets/site.js` | Deferred PDF / map iframes on project pages |
 | `assets/tailwind.css` | Tailwind utilities, compiled once (see below) |
@@ -41,10 +43,10 @@ Each page contains **sentinel comments** that mark the parts the admin rewrites:
 
 | Sentinel | Where | Content |
 | --- | --- | --- |
-| `<!-- SEO:title -->`, `SEO:description`, `SEO:og-title`, `SEO:og-description`, `SEO:og-image` | `<head>` of all 12 pages | Tags from `site.json → seo.<page>` |
+| `<!-- SEO:title -->`, `SEO:description`, `SEO:og-title`, `SEO:og-description`, `SEO:og-image` | `<head>` of all 16 pages | Tags from `site.json → seo.<page>` |
 | `<!-- SEO:jsonld -->` | `<head>` of the 4 homepages | Person structured data from `site.json → person` |
-| `<!-- THEME:vars -->` | `<head>` of all 12 pages | Google Fonts link + `:root{…}` color/font variables from `site.json → theme` |
-| `<!-- PAGE:body -->` … `<!-- /PAGE:body -->` | `<body>` of all 12 pages | The whole visible page, re-rendered with `render.js` |
+| `<!-- THEME:vars -->` | `<head>` of all 16 pages | Google Fonts link + `:root{…}` color/font variables from `site.json → theme` |
+| `<!-- PAGE:body -->` … `<!-- /PAGE:body -->` | `<body>` of all 16 pages | The whole visible page, re-rendered with `render.js` |
 
 At publish time the admin downloads each page, renders the JSON into it with
 `render.js` (on a parsed copy), and writes the result back. So the **HTML files
@@ -60,7 +62,7 @@ consistency check flags it.
 
 Open `https://ultra0magnus.github.io/LouisNicard/admin.html`, paste a token,
 click **Tester la connexion**. Tabs: Site (profile, contact, footer links,
-project pages), Expériences, Formation, Compétences, Projets, Médias, SEO, Thème.
+project pages), Expériences, Formation, Compétences, Projets, Montagne, Médias, SEO, Thème.
 
 - **Publier les modifications** writes every changed file (JSON + the pages
   that depend on it) in **one commit**, through the Git Data API (blobs → tree →
@@ -78,10 +80,27 @@ project pages), Expériences, Formation, Compétences, Projets, Médias, SEO, Th
 - **Médias**: replaces the photo, background image or a PDF in place (same file
   name, so every link keeps working); images are resized and their metadata
   (camera, GPS) stripped in the browser; 5 MB max; one commit per upload.
+- **Montagne**: mountaineering reports (date, title, summit + altitude, area,
+  elevation gain, duration, difficulty, story, photos with captions) and the
+  page's own texts. See below.
 - **SEO**: title/description/share preview per page with length counters, plus
   the job title / employer / schools used in the structured data.
 - **Thème**: 7 colors and 2 fonts (closed lists), with a live preview. Corners
   stay sharp (`--radius: 0` is not editable).
+
+### Mountaineering reports
+
+- Shown newest first on `mountaineering*.html`; a table of contents appears
+  from 2 reports on. The homepage menu links to the page in its own language.
+- Written in English for now: a language left empty falls back to English, and
+  the element is marked `lang="en"` (a report is shown entirely in English,
+  dates included, until its title is translated). Translating later only means
+  filling the other languages in the admin.
+- Photos are resized in the browser (1800 px box + 720 px thumbnail, JPEG, GPS
+  and camera metadata dropped), kept in memory, and committed together with
+  the JSON and pages by **Publier les modifications**. Removing a photo or a
+  report deletes its files in that same commit. Max 20 photos per report.
+  HEIC files from iPhones must be exported as JPEG first.
 
 ### Token
 

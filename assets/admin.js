@@ -6,7 +6,7 @@
  *   snapshot and writes them all in ONE commit (Git Data API: blobs → tree →
  *   commit → fast-forward the branch). One publish = one commit = one Pages
  *   build, and either everything lands or nothing does.
- * - The 6 HTML pages are regenerated at publish time: SEO tags, JSON-LD and
+ * - The 16 HTML pages are regenerated at publish time: SEO tags, JSON-LD and
  *   theme in <head> (between sentinel comments), and the whole body content
  *   (between <!-- PAGE:body --> sentinels) rendered by assets/render.js — the
  *   same code the live pages run — so crawlers and no-JS visitors see it.
@@ -39,7 +39,11 @@
     { key: 'methodology', path: 'methodology_en.html', lang: 'en', label: 'Projet Bangladesh EN', jsonld: false },
     { key: 'methodology_fr', path: 'methodology_fr.html', lang: 'fr', label: 'Projet Bangladesh FR', jsonld: false },
     { key: 'methodology_no', path: 'methodology_no.html', lang: 'nb', label: 'Projet Bangladesh NO', jsonld: false },
-    { key: 'methodology_sv', path: 'methodology_sv.html', lang: 'sv', label: 'Projet Bangladesh SV', jsonld: false }
+    { key: 'methodology_sv', path: 'methodology_sv.html', lang: 'sv', label: 'Projet Bangladesh SV', jsonld: false },
+    { key: 'mountaineering', path: 'mountaineering.html', lang: 'en', label: 'Montagne EN', jsonld: false },
+    { key: 'mountaineering_fr', path: 'mountaineering_fr.html', lang: 'fr', label: 'Montagne FR', jsonld: false },
+    { key: 'mountaineering_no', path: 'mountaineering_no.html', lang: 'nb', label: 'Montagne NO', jsonld: false },
+    { key: 'mountaineering_sv', path: 'mountaineering_sv.html', lang: 'sv', label: 'Montagne SV', jsonld: false }
   ];
   // Texts of the project pages (one HTML file per language, like the homepages).
   var PROJECT_PAGE_FIELDS = {
@@ -62,6 +66,29 @@
     ['results', 'Résumé — Résultats clés (un par ligne)'],
     ['tools', 'Résumé — Outils (séparés par des virgules)']
   ];
+
+  // Mountaineering page: its texts (site.json) and the labels of the key facts.
+  var MOUNTAIN_PAGE_FIELDS = [
+    ['navLabel', 'Libellé du lien dans le menu des pages d’accueil', false],
+    ['heading', 'Titre de la page', false],
+    ['subheading', 'Sous-titre', false],
+    ['intro', 'Phrase d’introduction', true],
+    ['tocLabel', 'Titre du sommaire (affiché dès 2 récits)', false],
+    ['emptyText', 'Texte affiché tant qu’il n’y a aucun récit', false],
+    ['backLinkText', 'Texte du lien retour', false]
+  ];
+  var MOUNTAIN_LABEL_FIELDS = [
+    ['date', 'Libellé « Date »'], ['summit', 'Libellé « Sommet »'], ['area', 'Libellé « Secteur »'],
+    ['elevationGain', 'Libellé « Dénivelé positif »'], ['duration', 'Libellé « Durée »'], ['difficulty', 'Libellé « Difficulté »']
+  ];
+  // Outing photos: stored under mountaineering/ with a unique name, in two
+  // sizes (thumbnail for the page, large one opened on click). Re-encoded in
+  // the browser, which also drops metadata such as the GPS position.
+  var PHOTO_DIR = 'mountaineering';
+  var PHOTO_FULL_BOX = 1800;
+  var PHOTO_THUMB_BOX = 720;
+  var PHOTO_MAX_PER_OUTING = 20;
+  var PHOTO_PATH_RE = /^mountaineering\/[a-z0-9_-]+\.jpg$/i;
 
   // Replaceable media: fixed filenames, so replacing one keeps every reference
   // (img src, og:image, download links, iframe allowlist) working unchanged.
@@ -129,6 +156,7 @@
     baseSite: null,
     loadedShaPortfolio: null,
     loadedShaSite: null,
+    pendingPhotos: {},     // path → base64: photos added but not published yet
     busy: false
   };
 
@@ -258,7 +286,7 @@
   }
 
   // Writes several files in ONE commit on BRANCH.
-  // prepare(commitSha, progress) → Promise<[{path, text} | {path, base64}]>,
+  // prepare(commitSha, progress) → Promise<[{path, text} | {path, base64} | {path, remove: true}]>,
   // computed from the files as they are at that commit (so it can be re-run if
   // the branch moved in the meantime). Resolves { changed, files, commitSha }.
   function commitChanges(prepare, message, progress) {
@@ -271,6 +299,7 @@
           if (!files.length) return { changed: false, files: [] };
           progress('Envoi de ' + files.length + ' fichier' + (files.length > 1 ? 's' : '') + '…');
           return Promise.all(files.map(function (f) {
+            if (f.remove) return { path: f.path, mode: '100644', type: 'blob', sha: null };
             if (f.base64 != null) {
               return api(REPO_PATH + '/git/blobs', { method: 'POST', body: { content: f.base64, encoding: 'base64' } })
                 .then(function (blob) { return { path: f.path, mode: '100644', type: 'blob', sha: blob.sha }; });
@@ -421,6 +450,7 @@
     state.site = null;
     state.baseData = null;
     state.baseSite = null;
+    state.pendingPhotos = {};
     byId('pat-input').value = '';
     byId('editor').classList.add('locked');
     byId('editor').inert = true;
@@ -450,7 +480,32 @@
       delete p.gradient;
       delete p.categoryClass;
     });
+    d.outings = d.outings || [];
+    d.outings.forEach(function (o) {
+      ['title', 'summit', 'area', 'duration', 'story'].forEach(function (k) { o[k] = asLang(o[k]); });
+      o.photos = (o.photos || []).filter(function (ph) { return ph && PHOTO_PATH_RE.test(ph.file || ''); });
+      o.photos.forEach(function (ph) { ph.caption = asLang(ph.caption); });
+    });
     return d;
+  }
+
+  // {en,fr,nb,sv}; an older plain string becomes the English text.
+  function asLang(v) {
+    if (v && typeof v === 'object') return v;
+    var o = emptyLang();
+    o.en = v || '';
+    return o;
+  }
+
+  // Every photo file an outing list points to (large + thumbnail).
+  function outingPhotoPaths(outings) {
+    var set = {};
+    (outings || []).forEach(function (o) {
+      (o.photos || []).forEach(function (ph) {
+        [ph.file, ph.thumb].forEach(function (path) { if (PHOTO_PATH_RE.test(path || '')) set[path] = true; });
+      });
+    });
+    return set;
   }
 
   function sanitizeColor(value, fallback) {
@@ -482,12 +537,6 @@
     });
     s.footerLinks = s.footerLinks || [];
     // Project-page texts are {en,fr,nb,sv}; an older plain string becomes the English text.
-    var asLang = function (v) {
-      if (v && typeof v === 'object') return v;
-      var o = emptyLang();
-      o.en = v || '';
-      return o;
-    };
     s.projectPages = s.projectPages || {};
     Object.keys(PROJECT_PAGE_FIELDS).forEach(function (k) {
       var page = s.projectPages[k] = s.projectPages[k] || {};
@@ -495,6 +544,10 @@
       page.summary = page.summary || {};
       SUMMARY_FIELDS.forEach(function (f) { page.summary[f[0]] = asLang(page.summary[f[0]]); });
     });
+    var mountain = s.mountaineeringPage = s.mountaineeringPage || {};
+    MOUNTAIN_PAGE_FIELDS.forEach(function (f) { mountain[f[0]] = asLang(mountain[f[0]]); });
+    mountain.labels = mountain.labels || {};
+    MOUNTAIN_LABEL_FIELDS.forEach(function (f) { mountain.labels[f[0]] = asLang(mountain.labels[f[0]]); });
     s.seo = s.seo || {};
     PAGES.forEach(function (p) { s.seo[p.key] = s.seo[p.key] || {}; });
     s.person = s.person || {};
@@ -516,6 +569,7 @@
         // Baseline after normalization, so filling in defaults isn't "a change".
         state.baseData = JSON.stringify(state.data);
         state.baseSite = JSON.stringify(state.site);
+        state.pendingPhotos = {};
         updateDirty();
       });
   }
@@ -644,9 +698,11 @@
   // Builds the full list of files to write from a frozen snapshot, against the
   // files as they are at `ref`. Every page depends on both JSON files, so both
   // must be unchanged since loading (unless the user chose to overwrite).
-  function preparePublish(dataSnap, siteSnap, force) {
+  // photos: { add: [{path, base64}], remove: [path] } (see photoPlan).
+  function preparePublish(dataSnap, siteSnap, force, photos) {
     var dataText = stringifyJson(dataSnap);
     var siteText = stringifyJson(siteSnap);
+    photos = photos || { add: [], remove: [] };
     return function (ref, progress) {
       progress('Lecture des fichiers actuels…');
       var paths = [FILE_PATH, SITE_FILE_PATH].concat(PAGES.map(function (p) { return p.path; }));
@@ -667,9 +723,40 @@
           var built = buildPage(page, current.text, dataSnap, siteSnap);
           if (built !== current.text) files.push({ path: page.path, text: built });
         });
-        return files;
+        photos.add.forEach(function (ph) { files.push({ path: ph.path, base64: ph.base64 }); });
+        if (!photos.remove.length) return files;
+        // Only delete files that really are there (a tree entry deleting a
+        // missing path is an error).
+        return listRemoteDir(PHOTO_DIR, ref).then(function (names) {
+          photos.remove.forEach(function (path) {
+            if (names[path.slice(PHOTO_DIR.length + 1)]) files.push({ path: path, remove: true });
+          });
+          return files;
+        });
       });
     };
+  }
+
+  // Names of the files in a folder at `ref` ({} if the folder doesn't exist).
+  function listRemoteDir(dir, ref) {
+    return api(REPO_PATH + '/contents/' + encodePath(dir) + '?ref=' + encodeURIComponent(ref))
+      .then(function (items) {
+        var names = {};
+        (Array.isArray(items) ? items : []).forEach(function (it) { if (it.type === 'file') names[it.name] = true; });
+        return names;
+      })
+      .catch(function (err) { if (err.status === 404) return {}; throw err; });
+  }
+
+  // Photos to send (added in the editor and still used) and to delete (used
+  // by the published version, no longer used by this one).
+  function photoPlan(dataSnap) {
+    var now = outingPhotoPaths(dataSnap.outings);
+    var before = outingPhotoPaths(state.baseData ? JSON.parse(state.baseData).outings : []);
+    var add = Object.keys(state.pendingPhotos).filter(function (path) { return now[path]; })
+      .map(function (path) { return { path: path, base64: state.pendingPhotos[path] }; });
+    var remove = Object.keys(before).filter(function (path) { return !now[path] && !state.pendingPhotos[path]; });
+    return { add: add, remove: remove };
   }
 
   // force: overwrite data/*.json even if they changed on GitHub (conflict
@@ -683,16 +770,19 @@
     // Frozen copy taken at click time; the editor is locked until done anyway.
     var dataSnap = clone(state.data);
     var siteSnap = clone(state.site);
+    var photos = photoPlan(dataSnap);
     setBusy(true);
     setPublishStatus('info', 'Publication…');
     var progress = function (msg) { setPublishStatus('info', msg); };
 
     enqueueWrite(function () {
-      return commitChanges(preparePublish(dataSnap, siteSnap, force), 'Update site via admin UI', progress);
+      return commitChanges(preparePublish(dataSnap, siteSnap, force, photos), 'Update site via admin UI', progress);
     })
       .then(function (result) {
         state.baseData = JSON.stringify(dataSnap);
         state.baseSite = JSON.stringify(siteSnap);
+        // Those photos are now on GitHub: no longer pending.
+        photos.add.forEach(function (ph) { delete state.pendingPhotos[ph.path]; });
         // After this commit the remote JSON files hold exactly our snapshot.
         return Promise.all([gitBlobSha(stringifyJson(dataSnap)), gitBlobSha(stringifyJson(siteSnap))])
           .then(function (shas) {
@@ -777,6 +867,10 @@
       // with the published (older) JSON.
       html = html.replace(/<head([^>]*)>/i, '<head$1>\n<base href="' + PAGES_BASE + '">');
       html = html.replace(/<script[^>]*src="assets\/render\.js"[^>]*><\/script>\s*/i, '');
+      // Photos not published yet are not on the site: embed them.
+      Object.keys(state.pendingPhotos).forEach(function (path) {
+        html = html.split('"' + path + '"').join('"data:image/jpeg;base64,' + state.pendingPhotos[path] + '"');
+      });
       var url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
       win.location.href = url;
       setPublishStatus('info', 'Aperçu ouvert dans un nouvel onglet (non publié).');
@@ -952,6 +1046,8 @@
     renderSkillList('software');
     renderSkillList('languages');
     renderProjectList();
+    renderOutingsList();
+    renderMountainPageForm();
     renderProfileForm();
     renderContactForm();
     renderFooterLinksList();
@@ -975,6 +1071,7 @@
       ['Éditer', 'secondary', 'Éditer « ' + label + ' »', handlers.edit],
       ['Supprimer', 'danger', 'Supprimer « ' + label + ' »', handlers.del]
     ].forEach(function (b) {
+      if (!b[3]) return;
       var btn = el('button', 'admin-btn small ' + b[1], b[0]);
       btn.type = 'button';
       btn.setAttribute('aria-label', b[2]);
@@ -1039,6 +1136,47 @@
     renderList('list-footer-links', state.site.footerLinks, function (l) {
       return [firstLang(l.label), joinParts([typeNames[l.type] || l.type, l.href])];
     }, openFooterLinkForm, renderFooterLinksList);
+  }
+
+  // Outings are always shown newest first (on the site too): no ↑/↓.
+  function renderOutingsList() {
+    var host = byId('list-outings');
+    clear(host);
+    var list = state.data.outings;
+    if (!list.length) host.appendChild(el('p', 'empty-note', 'Aucun récit pour l’instant.'));
+    list.slice().sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); })
+      .forEach(function (o) {
+        var title = firstLang(o.title);
+        var n = (o.photos || []).length;
+        var sub = joinParts([o.date ? window.SiteRender.formatDate(o.date, 'fr') : 'sans date', firstLang(o.summit),
+          n ? n + ' photo' + (n > 1 ? 's' : '') : '']);
+        host.appendChild(entryRow(title, sub, {
+          edit: function () { openOutingForm(o); },
+          del: function () {
+            if (!window.confirm('Supprimer le récit « ' + (title || 'sans titre') + ' » et ses photos ?')) return;
+            list.splice(list.indexOf(o), 1);
+            markDirty();
+            renderOutingsList();
+          }
+        }));
+      });
+  }
+
+  function renderMountainPageForm() {
+    var host = byId('mountain-page-fields');
+    clear(host);
+    var page = state.site.mountaineeringPage;
+    MOUNTAIN_PAGE_FIELDS.forEach(function (row) {
+      var group = buildLangGroup(row[1], page[row[0]], row[2]);
+      bindLangGroupLive(group, page, row[0]);
+      host.appendChild(group);
+    });
+    host.appendChild(el('h3', 'subsection-title', 'Libellés des informations clés'));
+    MOUNTAIN_LABEL_FIELDS.forEach(function (row) {
+      var group = buildLangGroup(row[1], page.labels[row[0]], false);
+      bindLangGroupLive(group, page.labels, row[0]);
+      host.appendChild(group);
+    });
   }
 
   // ─── Site tab: profile / contact / project pages ─────────────
@@ -1500,6 +1638,7 @@
     clear(form);
     buildForm(form);
     currentSave = onSave;
+    byId('modal-save').disabled = false;
     byId('modal-overlay').classList.add('show');
     var first = form.querySelector('input:not([type="radio"]), textarea, select') || form.querySelector('input');
     if (first) first.focus();
@@ -1652,6 +1791,180 @@
     });
   }
 
+  // ─── Mountaineering outing modal ─────────────────────────────
+  function numberField(labelText, value, help) {
+    var group = plainField(labelText, value == null ? '' : String(value), {
+      help: help,
+      check: function (v) { return v && !/^\d{1,5}$/.test(v.replace(/[\s.,']/g, '')) ? 'Un nombre entier de mètres (ex. 4248).' : ''; }
+    });
+    group._input.inputMode = 'numeric';
+    return group;
+  }
+  function readNumber(group) {
+    var v = group._input.value.replace(/[\s.,']/g, '');
+    return /^\d{1,5}$/.test(v) ? parseInt(v, 10) : null;
+  }
+
+  function photoSrc(path) {
+    return state.pendingPhotos[path] ? 'data:image/jpeg;base64,' + state.pendingPhotos[path] : PAGES_BASE + path;
+  }
+
+  function randomName() {
+    var a = new Uint8Array(4);
+    crypto.getRandomValues(a);
+    return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+
+  function openOutingForm(existing) {
+    var isNew = !existing;
+    var o = existing || {
+      id: uuid(), date: '', title: emptyLang(), summit: emptyLang(), altitude: null, area: emptyLang(),
+      elevationGain: null, duration: emptyLang(), difficulty: '', story: emptyLang(), photos: []
+    };
+    // Photos are edited on a copy: "Annuler" leaves the report untouched.
+    var photos = clone(o.photos || []);
+    var processing = 0;
+
+    openModal(isNew ? 'Nouveau récit' : 'Modifier le récit', function (form) {
+      form._date = plainField('Date de la sortie', o.date);
+      form._date._input.type = 'date';
+      form.appendChild(form._date);
+      form._title = buildLangGroup('Titre du récit', o.title, false);
+      form.appendChild(form._title);
+      form._summit = buildLangGroup('Sommet ou objectif (ex. « Mont Blanc du Tacul »)', o.summit, false);
+      form.appendChild(form._summit);
+      var row = el('div', 'inline-fields');
+      form._altitude = numberField('Altitude du sommet (m)', o.altitude);
+      form._gain = numberField('Dénivelé positif (m)', o.elevationGain);
+      row.appendChild(form._altitude);
+      row.appendChild(form._gain);
+      form.appendChild(row);
+      form._area = buildLangGroup('Secteur / massif (ex. « Massif du Mont-Blanc »)', o.area, false);
+      form.appendChild(form._area);
+      form._duration = buildLangGroup('Durée (ex. « 2 jours » ou « 7 h 30 »)', o.duration, false);
+      form.appendChild(form._duration);
+      form._difficulty = plainField('Difficulté (non traduite, ex. « PD+ » ou « AD, IV »)', o.difficulty);
+      form.appendChild(form._difficulty);
+      form._story = buildLangGroup('Récit (paragraphes séparés par une ligne vide)', o.story, true);
+      form._story.querySelectorAll('textarea').forEach(function (t) { t.rows = 10; });
+      form.appendChild(form._story);
+
+      // Photos
+      var wrap = el('div', 'field-group');
+      wrap.appendChild(el('span', 'field-label', 'Photos (dans l’ordre d’affichage)'));
+      var list = el('div', 'photo-list');
+      wrap.appendChild(list);
+      var inputId = nextId('photos');
+      var addLabel = el('label', 'field-label', 'Ajouter des photos (JPEG, PNG ou WebP ; redimensionnées et nettoyées de leurs métadonnées, dont la position GPS)');
+      addLabel.htmlFor = inputId;
+      wrap.appendChild(addLabel);
+      var fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.id = inputId;
+      fileInput.accept = 'image/*';
+      fileInput.multiple = true;
+      wrap.appendChild(fileInput);
+      var status = el('div', 'field-hint');
+      status.setAttribute('aria-live', 'polite');
+      wrap.appendChild(status);
+      form.appendChild(wrap);
+
+      function drawPhotos() {
+        clear(list);
+        if (!photos.length) list.appendChild(el('p', 'empty-note', 'Aucune photo.'));
+        photos.forEach(function (ph, i) {
+          var item = el('div', 'photo-row');
+          var img = el('img');
+          img.src = photoSrc(ph.thumb || ph.file);
+          img.alt = '';
+          item.appendChild(img);
+          var body = el('div', 'photo-row-body');
+          var cap = buildLangGroup('Légende de la photo ' + (i + 1) + ' (facultative, sert aussi de texte alternatif)', ph.caption, false);
+          cap.querySelectorAll('[data-lang]').forEach(function (inp) {
+            inp.addEventListener('input', function () { ph.caption = readLangGroup(cap); });
+          });
+          body.appendChild(cap);
+          var actions = el('div', 'entry-actions');
+          [['↑', 'secondary', 'Monter la photo ' + (i + 1), function () { move(photos, i, -1); drawPhotos(); }],
+            ['↓', 'secondary', 'Descendre la photo ' + (i + 1), function () { move(photos, i, 1); drawPhotos(); }],
+            ['Retirer', 'danger', 'Retirer la photo ' + (i + 1), function () { photos.splice(i, 1); drawPhotos(); }]
+          ].forEach(function (b) {
+            var btn = el('button', 'admin-btn small ' + b[1], b[0]);
+            btn.type = 'button';
+            btn.setAttribute('aria-label', b[2]);
+            btn.title = b[2];
+            btn.addEventListener('click', b[3]);
+            actions.appendChild(btn);
+          });
+          body.appendChild(actions);
+          item.appendChild(body);
+          list.appendChild(item);
+        });
+      }
+      drawPhotos();
+
+      fileInput.addEventListener('change', function () {
+        var files = Array.prototype.slice.call(fileInput.files || []);
+        fileInput.value = '';
+        if (!files.length) return;
+        var room = PHOTO_MAX_PER_OUTING - photos.length;
+        if (room <= 0) { status.textContent = 'Maximum ' + PHOTO_MAX_PER_OUTING + ' photos par récit.'; status.classList.add('warn'); return; }
+        var skipped = files.length - room;
+        files = files.slice(0, room);
+        processing += 1;
+        byId('modal-save').disabled = true;
+        status.classList.remove('warn');
+        var done = 0, failed = [];
+        status.textContent = 'Préparation des photos… 0 / ' + files.length;
+        // One at a time: decoding several large phone photos at once can
+        // exhaust memory on a phone.
+        files.reduce(function (chain, file) {
+          return chain.then(function () {
+            if (!/^image\//.test(file.type)) { failed.push(file.name); return; }
+            return Promise.all([prepareImage(file, PHOTO_FULL_BOX, PHOTO_FULL_BOX), prepareImage(file, PHOTO_THUMB_BOX, PHOTO_THUMB_BOX)])
+              .then(function (out) {
+                if (out[0].bytes > MEDIA_MAX_BYTES) throw new Error('trop lourde');
+                var base = PHOTO_DIR + '/' + String(o.id).replace(/[^a-z0-9]/gi, '').slice(0, 8).toLowerCase() + '-' + randomName();
+                var full = base + '.jpg', thumb = base + '-sm.jpg';
+                state.pendingPhotos[full] = out[0].base64;
+                state.pendingPhotos[thumb] = out[1].base64;
+                photos.push({ file: full, thumb: thumb, width: out[0].width, height: out[0].height,
+                  thumbWidth: out[1].width, thumbHeight: out[1].height, caption: emptyLang() });
+              })
+              .catch(function () { failed.push(file.name); })
+              .then(function () {
+                done += 1;
+                status.textContent = 'Préparation des photos… ' + done + ' / ' + files.length;
+              });
+          });
+        }, Promise.resolve()).then(function () {
+          processing -= 1;
+          if (!processing) byId('modal-save').disabled = false;
+          drawPhotos();
+          var msg = [];
+          if (failed.length) msg.push('Illisible(s) : ' + failed.join(', ') + ' (format HEIC d’iPhone : exportez en JPEG).');
+          if (skipped > 0) msg.push(skipped + ' photo(s) non ajoutée(s) : maximum ' + PHOTO_MAX_PER_OUTING + ' par récit.');
+          status.textContent = msg.length ? msg.join(' ') : 'Photos ajoutées. Elles seront mises en ligne avec « Publier les modifications ».';
+          status.classList.toggle('warn', msg.length > 0);
+        });
+      });
+    }, function (form) {
+      o.date = form._date._input.value;
+      o.title = readLangGroup(form._title);
+      o.summit = readLangGroup(form._summit);
+      o.altitude = readNumber(form._altitude);
+      o.elevationGain = readNumber(form._gain);
+      o.area = readLangGroup(form._area);
+      o.duration = readLangGroup(form._duration);
+      o.difficulty = form._difficulty._input.value.trim();
+      o.story = readLangGroup(form._story);
+      o.photos = photos;
+      if (isNew) state.data.outings.push(o);
+      markDirty();
+      renderOutingsList();
+    });
+  }
+
   // ─── Media (replace in place, one commit per upload) ─────────
   function setCardStatus(node, kind, msg, links) { fillStatus(node, kind, msg, links); }
 
@@ -1664,16 +1977,16 @@
     });
   }
 
-  // Re-encodes an image as JPEG, at most maxWidth wide. Also drops metadata
-  // (camera, GPS) that phone photos carry.
-  function prepareImage(file, maxWidth) {
+  // Re-encodes an image as JPEG, at most maxWidth wide (and maxHeight high,
+  // when given). Also drops metadata (camera, GPS) that phone photos carry.
+  function prepareImage(file, maxWidth, maxHeight) {
     return new Promise(function (resolve, reject) {
       var url = URL.createObjectURL(file);
       var img = new Image();
       img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('Ce fichier n’est pas une image lisible.')); };
       img.onload = function () {
         URL.revokeObjectURL(url);
-        var scale = Math.min(1, maxWidth / img.naturalWidth);
+        var scale = Math.min(1, maxWidth / img.naturalWidth, (maxHeight || Infinity) / img.naturalHeight);
         var w = Math.round(img.naturalWidth * scale);
         var h = Math.round(img.naturalHeight * scale);
         var canvas = document.createElement('canvas');
@@ -1833,6 +2146,7 @@
         else if (target === 'skills-languages') openSkillForm('languages', null);
         else if (target === 'projects') openProjectForm(null);
         else if (target === 'footer-links') openFooterLinkForm(null);
+        else if (target === 'outings') openOutingForm(null);
       });
     });
 

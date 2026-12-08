@@ -97,4 +97,36 @@
     <xhtml:link rel="alternate" hreflang="sv" href="https://ultra0magnus.github.io/LouisNicard/methodology_sv.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ultra0magnus.github.io/LouisNicard/methodology_en.html"/>
   </url>
+  <url>
+    <loc>https://ultra0magnus.github.io/LouisNicard/mountaineering.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ultra0magnus.github.io/LouisNicard/mountaineering.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ultra0magnus.github.io/LouisNicard/mountaineering_fr.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://ultra0magnus.github.io/LouisNicard/mountaineering_no.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ultra0magnus.github.io/LouisNicard/mountaineering_sv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ultra0magnus.github.io/LouisNicard/mountaineering.html"/>
+  </url>
+  <url>
+    <loc>https://ultra0magnus.github.io/LouisNicard/mountaineering_fr.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ultra0magnus.github.io/LouisNicard/mountaineering.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ultra0magnus.github.io/LouisNicard/mountaineering_fr.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://ultra0magnus.github.io/LouisNicard/mountaineering_no.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ultra0magnus.github.io/LouisNicard/mountaineering_sv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ultra0magnus.github.io/LouisNicard/mountaineering.html"/>
+  </url>
+  <url>
+    <loc>https://ultra0magnus.github.io/LouisNicard/mountaineering_no.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ultra0magnus.github.io/LouisNicard/mountaineering.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ultra0magnus.github.io/LouisNicard/mountaineering_fr.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://ultra0magnus.github.io/LouisNicard/mountaineering_no.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ultra0magnus.github.io/LouisNicard/mountaineering_sv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ultra0magnus.github.io/LouisNicard/mountaineering.html"/>
+  </url>
+  <url>
+    <loc>https://ultra0magnus.github.io/LouisNicard/mountaineering_sv.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ultra0magnus.github.io/LouisNicard/mountaineering.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ultra0magnus.github.io/LouisNicard/mountaineering_fr.html"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://ultra0magnus.github.io/LouisNicard/mountaineering_no.html"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ultra0magnus.github.io/LouisNicard/mountaineering_sv.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ultra0magnus.github.io/LouisNicard/mountaineering.html"/>
+  </url>
 </urlset>

@@ -29,8 +29,32 @@
   var LOCALIZED_PAGES = [
     { en: 'index.html', fr: 'index_fr.html', nb: 'index_no.html', sv: 'index_sv.html' },
     { en: 'research.html', fr: 'research_fr.html', nb: 'research_no.html', sv: 'research_sv.html' },
-    { en: 'methodology_en.html', fr: 'methodology_fr.html', nb: 'methodology_no.html', sv: 'methodology_sv.html' }
+    { en: 'methodology_en.html', fr: 'methodology_fr.html', nb: 'methodology_no.html', sv: 'methodology_sv.html' },
+    { en: 'mountaineering.html', fr: 'mountaineering_fr.html', nb: 'mountaineering_no.html', sv: 'mountaineering_sv.html' }
   ];
+
+  // Mountaineering reports: dates and numbers are formatted in the language
+  // the report is written in (a report not yet translated stays fully English).
+  var MONTHS = {
+    en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+    nb: ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'],
+    sv: ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december']
+  };
+  function formatDate(iso, lang) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return iso || '';
+    var day = String(parseInt(m[3], 10));
+    var month = (MONTHS[lang] || MONTHS.en)[parseInt(m[2], 10) - 1];
+    if (!month) return iso;
+    return (lang === 'nb' ? day + '. ' : day + ' ') + month + ' ' + m[1];
+  }
+  function formatMeters(n, lang) {
+    var v = Math.round(Number(n));
+    if (!isFinite(v)) return '';
+    var sep = lang === 'en' ? ',' : ' ';
+    return String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, sep) + ' m';
+  }
   function localizeHref(href, lang) {
     var m = /^([^#?]*)(.*)$/.exec(href);
     for (var i = 0; i < LOCALIZED_PAGES.length; i++) {
@@ -96,6 +120,23 @@
     var node = doc.getElementById(id);
     if (!node || text == null) return;
     node.textContent = text;
+  }
+  // Same, for a translated field: when the page language is missing and the
+  // text falls back to another language, the element says so (lang="en"), so
+  // screen readers pronounce it correctly.
+  function setTextLang(doc, id, field, lang) {
+    var node = doc.getElementById(id);
+    if (!node || field == null) return;
+    var used = fieldLang(field, lang);
+    node.textContent = translator(lang)(field);
+    if (used && used !== lang) node.setAttribute('lang', used); else node.removeAttribute('lang');
+  }
+  function fieldLang(field, lang) {
+    if (!field || typeof field !== 'object') return lang;
+    if (field[lang]) return lang;
+    if (field.en) return 'en';
+    for (var k in field) if (Object.prototype.hasOwnProperty.call(field, k) && field[k]) return k;
+    return lang;
   }
   // Translated field → string, or undefined when the field itself is absent.
   function maybe(t, field) { return field == null ? undefined : t(field); }
@@ -317,11 +358,174 @@
     ].forEach(function (row) { setText(doc, row[0], maybe(t, methodology[row[1]])); });
     var methodologySummary = doc.getElementById('methodology-summary');
     if (methodologySummary) renderSummary(doc, t, lang, methodology.summary, methodologySummary);
+
+    // Mountaineering: link in the homepage menu + the page's own texts.
+    // Texts not translated yet are shown in English, marked lang="en".
+    var mountain = site.mountaineeringPage || {};
+    [['nav-mountaineering', 'navLabel'], ['mountaineering-heading', 'heading'], ['mountaineering-subheading', 'subheading'],
+      ['mountaineering-back-link', 'backLinkText'], ['mountaineering-intro', 'intro']
+    ].forEach(function (row) { setTextLang(doc, row[0], mountain[row[1]], lang); });
+  }
+
+  // ─── Mountaineering page (needs both JSON files) ────────────────
+  function paragraphs(el, text) {
+    return String(text || '').trim().split(/\n\s*\n/).map(function (para) {
+      return para.trim();
+    }).filter(Boolean).map(function (para) { return el('p', null, para); });
+  }
+
+  // Only files kept in the site's mountaineering/ folder are ever shown.
+  function photoPath(path) {
+    return typeof path === 'string' && /^mountaineering\/[a-z0-9_-]+\.jpg$/i.test(path) ? path : '';
+  }
+
+  function outingAnchor(outing, index) {
+    return 'outing-' + (String(outing.id || index).replace(/[^a-zA-Z0-9_-]/g, '') || index);
+  }
+
+  // Newest first; reports without a date go last.
+  function sortedOutings(list) {
+    return (list || []).slice().sort(function (a, b) {
+      return String(b.date || '').localeCompare(String(a.date || ''));
+    });
+  }
+
+  function renderOutings(doc, lang, data, site) {
+    var list = doc.getElementById('outings-list');
+    if (!list) return;
+    var el = makeEl(doc);
+    var page = (site && site.mountaineeringPage) || {};
+    var labels = page.labels || {};
+    var outings = sortedOutings(data && data.outings);
+    clear(list);
+
+    var empty = doc.getElementById('outings-empty');
+    if (empty) {
+      if (page.emptyText != null) setTextLang(doc, 'outings-empty', page.emptyText, lang);
+      if (outings.length) empty.setAttribute('hidden', ''); else empty.removeAttribute('hidden');
+    }
+
+    var toc = doc.getElementById('outings-toc');
+    var tocList = null;
+    if (toc) {
+      clear(toc);
+      if (outings.length > 1) {
+        toc.removeAttribute('hidden');
+        var tocLabel = translator(lang)(page.tocLabel);
+        toc.setAttribute('aria-label', tocLabel || 'Reports');
+        if (tocLabel) {
+          var tocTitle = el('h2', 'outings-toc-title', tocLabel);
+          var tocLang = fieldLang(page.tocLabel, lang);
+          if (tocLang !== lang) tocTitle.setAttribute('lang', tocLang);
+          toc.appendChild(tocTitle);
+        }
+        tocList = el('ol', 'outings-toc-list');
+        toc.appendChild(tocList);
+      } else {
+        toc.setAttribute('hidden', '');
+      }
+    }
+
+    outings.forEach(function (outing, index) {
+      // A report is shown in the page language when its title is translated,
+      // otherwise entirely in English (dates and numbers included).
+      var title = outing.title || {};
+      var contentLang = title[lang] ? lang : 'en';
+      var t = translator(contentLang);
+      var anchor = outingAnchor(outing, index);
+
+      var article = el('article', 'outing');
+      article.id = anchor;
+      if (contentLang !== lang) article.setAttribute('lang', contentLang);
+      var headingId = anchor + '-title';
+      article.setAttribute('aria-labelledby', headingId);
+
+      var head = el('header', 'outing-head');
+      var date = formatDate(outing.date, contentLang);
+      if (date) head.appendChild(el('p', 'outing-date', date));
+      var h = el('h2', 'outing-title', t(outing.title));
+      h.id = headingId;
+      head.appendChild(h);
+      article.appendChild(head);
+
+      var facts = [];
+      var summit = t(outing.summit);
+      var altitude = outing.altitude != null && outing.altitude !== '' ? formatMeters(outing.altitude, contentLang) : '';
+      if (summit || altitude) facts.push(['summit', summit && altitude ? summit + ' (' + altitude + ')' : (summit || altitude)]);
+      var area = t(outing.area);
+      if (area) facts.push(['area', area]);
+      if (outing.elevationGain != null && outing.elevationGain !== '') {
+        var gain = formatMeters(outing.elevationGain, contentLang);
+        if (gain) facts.push(['elevationGain', '+' + gain]);
+      }
+      var duration = t(outing.duration);
+      if (duration) facts.push(['duration', duration]);
+      var difficulty = String(outing.difficulty || '').trim();
+      if (difficulty) facts.push(['difficulty', difficulty]);
+      if (facts.length) {
+        var dl = el('dl', 'outing-facts');
+        facts.forEach(function (f) {
+          var item = el('div', 'outing-fact');
+          item.appendChild(el('dt', null, t(labels[f[0]]) || f[0]));
+          item.appendChild(el('dd', null, f[1]));
+          dl.appendChild(item);
+        });
+        article.appendChild(dl);
+      }
+
+      var story = el('div', 'outing-story');
+      paragraphs(el, t(outing.story)).forEach(function (p) { story.appendChild(p); });
+      if (story.firstChild) article.appendChild(story);
+
+      var photos = (outing.photos || []).filter(function (p) { return photoPath(p.file); });
+      if (photos.length) {
+        var gallery = el('div', 'outing-gallery');
+        photos.forEach(function (photo, i) {
+          var fig = el('figure', 'outing-photo');
+          var a = el('a');
+          a.setAttribute('href', photoPath(photo.file));
+          a.setAttribute('target', '_blank');
+          a.setAttribute('rel', 'noopener');
+          var img = el('img');
+          img.setAttribute('src', photoPath(photo.thumb) || photoPath(photo.file));
+          var caption = t(photo.caption);
+          img.setAttribute('alt', caption || (t(outing.title) + ' — ' + (i + 1)));
+          img.setAttribute('loading', 'lazy');
+          img.setAttribute('decoding', 'async');
+          if (photo.thumbWidth && photo.thumbHeight) {
+            img.setAttribute('width', String(photo.thumbWidth));
+            img.setAttribute('height', String(photo.thumbHeight));
+          }
+          a.appendChild(img);
+          fig.appendChild(a);
+          if (caption) fig.appendChild(el('figcaption', null, caption));
+          gallery.appendChild(fig);
+        });
+        article.appendChild(gallery);
+      }
+
+      list.appendChild(article);
+
+      if (tocList) {
+        var li = el('li');
+        var link = el('a', null, t(outing.title));
+        link.setAttribute('href', '#' + anchor);
+        if (contentLang !== lang) link.setAttribute('lang', contentLang);
+        if (date) {
+          var when = el('span', 'outings-toc-date', date);
+          if (contentLang !== lang) when.setAttribute('lang', contentLang);
+          li.appendChild(when);
+        }
+        li.appendChild(link);
+        tocList.appendChild(li);
+      }
+    });
   }
 
   function renderAll(doc, lang, data, site) {
     if (data) renderPortfolio(doc, lang, data);
     if (site) renderSite(doc, lang, site);
+    if (data && site) renderOutings(doc, lang, data, site);
   }
 
   root.SiteRender = {
@@ -330,7 +534,9 @@
     renderSite: renderSite,
     safeHref: safeHref,
     externalHref: externalHref,
-    localizeHref: localizeHref
+    localizeHref: localizeHref,
+    formatDate: formatDate,
+    formatMeters: formatMeters
   };
 
   // ─── Auto-run on a real site page ───────────────────────────────
@@ -341,19 +547,22 @@
   var lang = doc.documentElement.lang || 'en';
   var hasPortfolioTargets = !!doc.getElementById('experience-list') || !!doc.getElementById('projects-grid');
   var hasSiteTargets = hasPortfolioTargets || !!doc.getElementById('research-heading') || !!doc.getElementById('methodology-heading');
+  var hasOutings = !!doc.getElementById('outings-list');
 
-  function load(url, fn) {
-    fetch(url, { cache: 'no-cache' })
-      .then(function (res) {
-        if (!res.ok) throw new Error('Failed to load ' + url + ': ' + res.status);
-        return res.json();
-      })
-      .then(function (json) { fn(doc, lang, json); })
-      .catch(function (err) {
-        // The static HTML already holds the content; keep it as-is.
-        if (root.console && console.error) console.error(err);
-      });
+  function fetchJson(url) {
+    return fetch(url, { cache: 'no-cache' }).then(function (res) {
+      if (!res.ok) throw new Error('Failed to load ' + url + ': ' + res.status);
+      return res.json();
+    });
   }
-  if (hasPortfolioTargets) load(DATA_URL, renderPortfolio);
-  if (hasSiteTargets) load(SITE_URL, renderSite);
+  // The static HTML already holds the content; on error keep it as-is.
+  function report(err) { if (root.console && console.error) console.error(err); }
+  if (hasOutings) {
+    Promise.all([fetchJson(DATA_URL), fetchJson(SITE_URL)])
+      .then(function (json) { renderAll(doc, lang, json[0], json[1]); })
+      .catch(report);
+    return;
+  }
+  if (hasPortfolioTargets) fetchJson(DATA_URL).then(function (json) { renderPortfolio(doc, lang, json); }).catch(report);
+  if (hasSiteTargets) fetchJson(SITE_URL).then(function (json) { renderSite(doc, lang, json); }).catch(report);
 })(window);

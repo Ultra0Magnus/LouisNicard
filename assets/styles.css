@@ -526,13 +526,144 @@ a:focus-visible, button:focus-visible {
   .project-split-main > .project-summary .summary-block + .summary-block { margin-top: 0; }
 }
 
+/* ─── Mountaineering reports (filled by render.js) ── */
+.outings-intro {
+  max-width: 48rem;
+  margin: 0 auto 2rem;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--muted);
+}
+.outings-toc {
+  max-width: 56rem;
+  margin: 0 auto 2.5rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+}
+.outings-toc-title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+.outings-toc-list { list-style: none; }
+.outings-toc-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--border);
+}
+.outings-toc-list li:first-child { border-top: none; }
+.outings-toc-date {
+  min-width: 9.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.outings-toc-list a {
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.outings-toc-list a:hover { color: var(--muted); }
+
+.outings-list {
+  max-width: 56rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+.outings-list:empty { display: none; }
+.outing {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 2rem;
+}
+.outing-date {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+.outing-title {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--navy);
+  margin-bottom: 1.25rem;
+}
+.outing-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0 1rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+.outing-fact { padding: 0.75rem 0; }
+.outing-fact dt {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.outing-fact dd {
+  margin-top: 0.15rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.outing-story p { line-height: 1.75; }
+.outing-story p + p { margin-top: 0.9rem; }
+.outing-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+.outing-photo a { display: block; }
+.outing-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  transition: opacity 0.15s;
+}
+.outing-photo a:hover img { opacity: 0.88; }
+.outing-photo figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.outings-empty {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+}
+
 /* ─── Responsive ─────────────────────────────────── */
 @media (max-width: 899.98px) {
   .project-split-columns { flex-direction: column; }
 }
 
-/* Compact header: name + language on one row, nav as one scrollable row. */
-@media (max-width: 1023.98px) {
+/* Compact header: name + language on one row, nav as one scrollable row.
+   Up to 1280px: below that, the 6 menu links no longer fit beside the name. */
+@media (max-width: 1279.98px) {
   :root { --header-offset: 6.5rem; }
   .header-inner {
     flex-wrap: wrap;
@@ -574,6 +705,9 @@ a:focus-visible, button:focus-visible {
   .btn-secondary      { width: 100%; justify-content: center; }
   .project-header     { position: static; }
   .page-header-inner  { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  .outing             { padding: 1.25rem; }
+  .outing-title       { font-size: 1.35rem; }
+  .outings-toc        { padding: 1rem 1.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

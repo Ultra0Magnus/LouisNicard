@@ -20,7 +20,11 @@ const PAGES = [
   { key: 'methodology', path: 'methodology_en.html', lang: 'en', project: 'methodology' },
   { key: 'methodology_fr', path: 'methodology_fr.html', lang: 'fr', project: 'methodology' },
   { key: 'methodology_no', path: 'methodology_no.html', lang: 'nb', project: 'methodology' },
-  { key: 'methodology_sv', path: 'methodology_sv.html', lang: 'sv', project: 'methodology' }
+  { key: 'methodology_sv', path: 'methodology_sv.html', lang: 'sv', project: 'methodology' },
+  { key: 'mountaineering', path: 'mountaineering.html', lang: 'en', mountain: true },
+  { key: 'mountaineering_fr', path: 'mountaineering_fr.html', lang: 'fr', mountain: true },
+  { key: 'mountaineering_no', path: 'mountaineering_no.html', lang: 'nb', mountain: true },
+  { key: 'mountaineering_sv', path: 'mountaineering_sv.html', lang: 'sv', mountain: true }
 ];
 const problems = [];
 const fail = (msg) => problems.push(msg);
@@ -96,6 +100,18 @@ for (const page of PAGES) {
     const heading = pick(texts.heading, page.lang);
     if (heading && !body.includes(heading)) fail(`${page.path}: titre de la page projet ≠ site.json (republier depuis l'admin)`);
   }
+  if (site && page.mountain) {
+    const heading = pick((site.mountaineeringPage || {}).heading, page.lang);
+    if (heading && !body.includes(heading)) fail(`${page.path}: titre de la page Montagne ≠ site.json (republier depuis l'admin)`);
+    for (const outing of (data && data.outings) || []) {
+      // Reports not translated yet are shown in English.
+      const title = (outing.title || {})[page.lang] || pick(outing.title, 'en');
+      if (title && !body.includes(title)) fail(`${page.path}: récit « ${title} » absent du HTML (republier depuis l'admin)`);
+    }
+  }
+  if (page.key.startsWith('index') && !/id="nav-mountaineering"/.test(html)) {
+    fail(`${page.path}: lien « Mountaineering » absent du menu`);
+  }
   const htmlLang = (html.match(/<html lang="([^"]+)"/) || [])[1];
   if (htmlLang !== page.lang) fail(`${page.path}: <html lang="${htmlLang}"> au lieu de "${page.lang}"`);
 
@@ -115,6 +131,13 @@ if (site) {
   }
 }
 if (data) {
+  for (const outing of data.outings || []) {
+    for (const photo of outing.photos || []) {
+      for (const file of [photo.file, photo.thumb]) {
+        if (file && !existsSync(file)) fail(`data/portfolio.json: photo « ${file} » introuvable`);
+      }
+    }
+  }
   for (const proj of data.projects || []) {
     const href = proj.link && proj.link.type === 'internal' ? proj.link.href : null;
     if (href && !existsSync(href.split('#')[0])) fail(`data/portfolio.json: lien du projet « ${href} » introuvable`);

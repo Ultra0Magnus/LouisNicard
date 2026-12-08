@@ -356,6 +356,34 @@
       "ogTitle": "Solkraft längs Bangladeshs riksvägar | Louis Nicard",
       "ogDescription": "Gruppstudie för Världsbanken: solkraftspotential i vägområdena i Bangladesh, med rapport och interaktiv karta.",
       "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
+    },
+    "mountaineering": {
+      "title": "Mountaineering | Louis Nicard",
+      "description": "Reports from Louis Nicard’s mountain outings: routes, key facts and photos.",
+      "ogTitle": "Mountaineering | Louis Nicard",
+      "ogDescription": "Reports from my mountain outings: routes, key facts and photos.",
+      "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
+    },
+    "mountaineering_fr": {
+      "title": "Mountaineering | Louis Nicard",
+      "description": "Reports from Louis Nicard’s mountain outings: routes, key facts and photos.",
+      "ogTitle": "Mountaineering | Louis Nicard",
+      "ogDescription": "Reports from my mountain outings: routes, key facts and photos.",
+      "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
+    },
+    "mountaineering_no": {
+      "title": "Mountaineering | Louis Nicard",
+      "description": "Reports from Louis Nicard’s mountain outings: routes, key facts and photos.",
+      "ogTitle": "Mountaineering | Louis Nicard",
+      "ogDescription": "Reports from my mountain outings: routes, key facts and photos.",
+      "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
+    },
+    "mountaineering_sv": {
+      "title": "Mountaineering | Louis Nicard",
+      "description": "Reports from Louis Nicard’s mountain outings: routes, key facts and photos.",
+      "ogTitle": "Mountaineering | Louis Nicard",
+      "ogDescription": "Reports from my mountain outings: routes, key facts and photos.",
+      "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
     }
   },
   "theme": {
@@ -377,5 +405,87 @@
       "Imperial College London",
       "ESTP Paris"
     ]
+  },
+  "mountaineeringPage": {
+    "navLabel": {
+      "en": "Mountaineering",
+      "fr": "",
+      "nb": "",
+      "sv": ""
+    },
+    "heading": {
+      "en": "Mountaineering",
+      "fr": "",
+      "nb": "",
+      "sv": ""
+    },
+    "subheading": {
+      "en": "Reports from my mountain outings",
+      "fr": "",
+      "nb": "",
+      "sv": ""
+    },
+    "backLinkText": {
+      "en": "← Back to Home",
+      "fr": "",
+      "nb": "",
+      "sv": ""
+    },
+    "intro": {
+      "en": "Reports from my mountain outings: the route, the key facts and a few photos.",
+      "fr": "",
+      "nb": "",
+      "sv": ""
+    },
+    "tocLabel": {
+      "en": "All reports",
+      "fr": "",
+      "nb": "",
+      "sv": ""
+    },
+    "emptyText": {
+      "en": "The first reports are coming soon.",
+      "fr": "",
+      "nb": "",
+      "sv": ""
+    },
+    "labels": {
+      "date": {
+        "en": "Date",
+        "fr": "",
+        "nb": "",
+        "sv": ""
+      },
+      "summit": {
+        "en": "Summit",
+        "fr": "",
+        "nb": "",
+        "sv": ""
+      },
+      "area": {
+        "en": "Area",
+        "fr": "",
+        "nb": "",
+        "sv": ""
+      },
+      "elevationGain": {
+        "en": "Elevation gain",
+        "fr": "",
+        "nb": "",
+        "sv": ""
+      },
+      "duration": {
+        "en": "Duration",
+        "fr": "",
+        "nb": "",
+        "sv": ""
+      },
+      "difficulty": {
+        "en": "Difficulty",
+        "fr": "",
+        "nb": "",
+        "sv": ""
+      }
+    }
   }
 }
