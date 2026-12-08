@@ -365,24 +365,24 @@
       "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
     },
     "mountaineering_fr": {
-      "title": "Mountaineering | Louis Nicard",
-      "description": "Reports from Louis Nicard’s mountain outings: routes, key facts and photos.",
-      "ogTitle": "Mountaineering | Louis Nicard",
-      "ogDescription": "Reports from my mountain outings: routes, key facts and photos.",
+      "title": "Alpinisme | Louis Nicard",
+      "description": "Récits des sorties en montagne de Louis Nicard : itinéraires, informations clés et photos.",
+      "ogTitle": "Alpinisme | Louis Nicard",
+      "ogDescription": "Récits de mes sorties en montagne : itinéraires, informations clés et photos.",
       "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
     },
     "mountaineering_no": {
-      "title": "Mountaineering | Louis Nicard",
-      "description": "Reports from Louis Nicard’s mountain outings: routes, key facts and photos.",
-      "ogTitle": "Mountaineering | Louis Nicard",
-      "ogDescription": "Reports from my mountain outings: routes, key facts and photos.",
+      "title": "Fjellklatring | Louis Nicard",
+      "description": "Rapporter fra Louis Nicards fjellturer: ruter, nøkkelinformasjon og bilder.",
+      "ogTitle": "Fjellklatring | Louis Nicard",
+      "ogDescription": "Rapporter fra fjellturene mine: ruter, nøkkelinformasjon og bilder.",
       "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
     },
     "mountaineering_sv": {
-      "title": "Mountaineering | Louis Nicard",
-      "description": "Reports from Louis Nicard’s mountain outings: routes, key facts and photos.",
-      "ogTitle": "Mountaineering | Louis Nicard",
-      "ogDescription": "Reports from my mountain outings: routes, key facts and photos.",
+      "title": "Bergsbestigning | Louis Nicard",
+      "description": "Rapporter från Louis Nicards bergsturer: rutter, viktiga fakta och bilder.",
+      "ogTitle": "Bergsbestigning | Louis Nicard",
+      "ogDescription": "Rapporter från mina bergsturer: rutter, viktiga fakta och bilder.",
       "ogImage": "https://ultra0magnus.github.io/LouisNicard/photo_louis.jpg"
     }
   },
@@ -409,88 +409,88 @@
   "mountaineeringPage": {
     "navLabel": {
       "en": "Mountaineering",
-      "fr": "",
-      "nb": "",
-      "sv": ""
+      "fr": "Alpinisme",
+      "nb": "Fjellklatring",
+      "sv": "Bergsbestigning"
     },
     "heading": {
       "en": "Mountaineering",
-      "fr": "",
-      "nb": "",
-      "sv": ""
+      "fr": "Alpinisme",
+      "nb": "Fjellklatring",
+      "sv": "Bergsbestigning"
     },
     "subheading": {
       "en": "Reports from my mountain outings",
-      "fr": "",
-      "nb": "",
-      "sv": ""
+      "fr": "Récits de mes sorties en montagne",
+      "nb": "Rapporter fra fjellturene mine",
+      "sv": "Rapporter från mina bergsturer"
     },
     "backLinkText": {
       "en": "← Back to Home",
-      "fr": "",
-      "nb": "",
-      "sv": ""
+      "fr": "← Retour à l’accueil",
+      "nb": "← Tilbake til forsiden",
+      "sv": "← Tillbaka till startsidan"
     },
     "intro": {
       "en": "Reports from my mountain outings: the route, the key facts and a few photos.",
-      "fr": "",
-      "nb": "",
-      "sv": ""
+      "fr": "Les récits de mes sorties en montagne : l’itinéraire, les informations clés et quelques photos.",
+      "nb": "Rapporter fra fjellturene mine: ruten, nøkkelinformasjon og noen bilder.",
+      "sv": "Rapporter från mina bergsturer: rutten, de viktigaste fakta och några bilder."
     },
     "tocLabel": {
       "en": "All reports",
-      "fr": "",
-      "nb": "",
-      "sv": ""
+      "fr": "Tous les récits",
+      "nb": "Alle rapporter",
+      "sv": "Alla rapporter"
     },
     "emptyText": {
       "en": "The first reports are coming soon.",
-      "fr": "",
-      "nb": "",
-      "sv": ""
+      "fr": "Les premiers récits arrivent bientôt.",
+      "nb": "De første rapportene kommer snart.",
+      "sv": "De första rapporterna kommer snart."
     },
     "camptocampLinkText": {
       "en": "View this outing on Camptocamp",
-      "fr": "",
-      "nb": "",
-      "sv": ""
+      "fr": "Voir cette sortie sur Camptocamp",
+      "nb": "Se turen på Camptocamp",
+      "sv": "Se turen på Camptocamp"
     },
     "labels": {
       "date": {
         "en": "Date",
-        "fr": "",
-        "nb": "",
-        "sv": ""
+        "fr": "Date",
+        "nb": "Dato",
+        "sv": "Datum"
       },
       "summit": {
         "en": "Summit",
-        "fr": "",
-        "nb": "",
-        "sv": ""
+        "fr": "Sommet",
+        "nb": "Topp",
+        "sv": "Topp"
       },
       "area": {
         "en": "Area",
-        "fr": "",
-        "nb": "",
-        "sv": ""
+        "fr": "Secteur",
+        "nb": "Område",
+        "sv": "Område"
       },
       "elevationGain": {
         "en": "Elevation gain",
-        "fr": "",
-        "nb": "",
-        "sv": ""
+        "fr": "Dénivelé positif",
+        "nb": "Høydemeter",
+        "sv": "Höjdmeter"
       },
       "duration": {
         "en": "Duration",
-        "fr": "",
-        "nb": "",
-        "sv": ""
+        "fr": "Durée",
+        "nb": "Varighet",
+        "sv": "Tid"
       },
       "difficulty": {
         "en": "Difficulty",
-        "fr": "",
-        "nb": "",
-        "sv": ""
+        "fr": "Difficulté",
+        "nb": "Vanskelighetsgrad",
+        "sv": "Svårighetsgrad"
       }
     }
   }
