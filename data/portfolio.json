@@ -466,6 +466,7 @@
   "outings": [
     {
       "id": "94a61514-fbd9-45a3-b80b-005c99343219",
+      "slug": "aiguille-du-moine-south-face",
       "date": "2026-08-12",
       "title": {
         "en": "Aiguille du Moine – South Face",
@@ -604,6 +605,7 @@
     },
     {
       "id": "d6a518fa-0eae-443e-b473-662b676ecc9f",
+      "slug": "domes-de-miage-classic-traverse",
       "date": "2023-08-07",
       "title": {
         "en": "Dômes de Miage – Classic Traverse",
@@ -756,6 +758,7 @@
     },
     {
       "id": "ef1067f0-42f4-4a36-ade2-53453420f20f",
+      "slug": "aiguilles-crochues-crochues-traverse",
       "date": "2023-08-05",
       "title": {
         "en": "Aiguilles Crochues – Crochues Traverse",
@@ -810,6 +813,7 @@
     },
     {
       "id": "dc2d4342-55bd-44a8-8112-c4a46ed80057",
+      "slug": "aiguille-de-l-m-nne-ridge",
       "date": "2023-07-31",
       "title": {
         "en": "Aiguille de l'M – NNE Ridge",

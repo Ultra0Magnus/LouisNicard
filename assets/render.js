@@ -57,6 +57,8 @@
   }
   function localizeHref(href, lang) {
     var m = /^([^#?]*)(.*)$/.exec(href);
+    var outing = /^outing-([a-z0-9-]+?)(?:_fr|_no|_sv)?\.html$/.exec(m[1]);
+    if (outing) return 'outing-' + outing[1] + ({ fr: '_fr', nb: '_no', sv: '_sv' }[lang] || '') + '.html' + m[2];
     for (var i = 0; i < LOCALIZED_PAGES.length; i++) {
       var set = LOCALIZED_PAGES[i];
       for (var code in set) {
@@ -408,10 +410,6 @@
     return typeof path === 'string' && /^mountaineering\/[a-z0-9_-]+\.jpg$/i.test(path) ? path : '';
   }
 
-  function outingAnchor(outing, index) {
-    return 'outing-' + (String(outing.id || index).replace(/[^a-zA-Z0-9_-]/g, '') || index);
-  }
-
   // Newest first; reports without a date go last.
   function sortedOutings(list) {
     return (list || []).slice().sort(function (a, b) {
@@ -419,13 +417,74 @@
     });
   }
 
+  // ─── Outing pages: one file per outing and language ─────────────
+  // outing-<slug>.html, outing-<slug>_fr.html, _no, _sv. The slug is set
+  // once when the outing is created (from its English title) and never
+  // changes, so links to an outing keep working when its title is edited.
+  var LANG_SUFFIX = { en: '', fr: '_fr', nb: '_no', sv: '_sv' };
+  function slugify(text) {
+    return String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
+  }
+  function outingSlug(outing) {
+    var slug = slugify(outing && outing.slug);
+    return /^[a-z0-9][a-z0-9-]*$/.test(slug) ? slug : '';
+  }
+  function outingPageFile(outing, lang) {
+    var slug = outingSlug(outing);
+    return slug ? 'outing-' + slug + (LANG_SUFFIX[lang] || '') + '.html' : '';
+  }
+  function findOuting(data, id) {
+    var list = (data && data.outings) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  // Key facts of an outing, in the language it is shown in.
+  function outingFacts(outing, contentLang) {
+    var t = translator(contentLang);
+    var facts = [];
+    var summit = t(outing.summit);
+    var altitude = outing.altitude != null && outing.altitude !== '' ? formatMeters(outing.altitude, contentLang) : '';
+    if (summit || altitude) facts.push(['summit', summit && altitude ? summit + ' (' + altitude + ')' : (summit || altitude)]);
+    var area = t(outing.area);
+    if (area) facts.push(['area', area]);
+    if (outing.elevationGain != null && outing.elevationGain !== '') {
+      var gain = formatMeters(outing.elevationGain, contentLang);
+      if (gain) facts.push(['elevationGain', '+' + gain]);
+    }
+    var duration = t(outing.duration);
+    if (duration) facts.push(['duration', duration]);
+    var difficulty = String(outing.difficulty || '').trim();
+    if (difficulty) facts.push(['difficulty', difficulty]);
+    return facts;
+  }
+  // "Aiguille du Moine (3,412 m) · PD" — summit + altitude, grade.
+  function outingMeta(outing, contentLang) {
+    var parts = [];
+    outingFacts(outing, contentLang).forEach(function (f) {
+      if (f[0] === 'summit' || f[0] === 'difficulty') parts.push(f[1]);
+    });
+    return parts.join(' · ');
+  }
+
+  // A text field shown inside content written in contentLang: if it falls
+  // back to another language, the element says so (lang="…").
+  function textIn(el, tag, className, field, contentLang, fallback) {
+    var node = el(tag, className, translator(contentLang)(field) || fallback || '');
+    var used = fieldLang(field, contentLang);
+    if (field && used !== contentLang) node.setAttribute('lang', used);
+    return node;
+  }
+
+  // Mountaineering page: a grid of cards (cover photo, date, title,
+  // summit · grade), newest first, each linking to the outing's own page.
   function renderOutings(doc, lang, data, site) {
     var list = doc.getElementById('outings-list');
     if (!list) return;
     var el = makeEl(doc);
     var page = (site && site.mountaineeringPage) || {};
-    var labels = page.labels || {};
-    var outings = sortedOutings(data && data.outings);
+    var outings = sortedOutings(data && data.outings).filter(function (o) { return outingSlug(o); });
     clear(list);
 
     var empty = doc.getElementById('outings-empty');
@@ -434,126 +493,167 @@
       if (outings.length) empty.setAttribute('hidden', ''); else empty.removeAttribute('hidden');
     }
 
-    outings.forEach(function (outing, index) {
-      // A report is shown in the page language when its title is translated,
-      // otherwise entirely in English (or, failing that, the language it is
-      // written in), dates and numbers included.
-      var title = outing.title || {};
-      var contentLang = fieldLang(title, lang);
+    outings.forEach(function (outing) {
+      // Shown in the page language when the title is translated, otherwise
+      // in English (or the language it is written in), dates included.
+      var contentLang = fieldLang(outing.title || {}, lang);
       var t = translator(contentLang);
-      var anchor = outingAnchor(outing, index);
+      var card = el('article', 'outing-card');
+      if (contentLang !== lang) card.setAttribute('lang', contentLang);
+      var link = el('a', 'outing-card-link');
+      link.setAttribute('href', outingPageFile(outing, lang));
 
-      // Each report is a collapsible block (<details>): closed, it shows the
-      // date, the title and a one-line summary; open, the whole report.
-      // Native element: works without JavaScript, with the keyboard and
-      // screen readers, and photos of a closed report are not downloaded.
-      var article = el('article', 'outing');
-      article.id = anchor;
-      if (contentLang !== lang) article.setAttribute('lang', contentLang);
-      var headingId = anchor + '-title';
-      article.setAttribute('aria-labelledby', headingId);
+      var cover = (outing.photos || []).filter(function (p) { return photoPath(p.file); })[0];
+      var media = el('div', 'outing-card-media');
+      if (cover) {
+        var img = el('img');
+        img.setAttribute('src', photoPath(cover.thumb) || photoPath(cover.file));
+        img.setAttribute('alt', '');
+        img.setAttribute('loading', 'lazy');
+        img.setAttribute('decoding', 'async');
+        if (cover.thumbWidth && cover.thumbHeight) {
+          img.setAttribute('width', String(cover.thumbWidth));
+          img.setAttribute('height', String(cover.thumbHeight));
+        }
+        media.appendChild(img);
+      } else {
+        media.classList.add('is-empty');
+      }
+      link.appendChild(media);
 
-      var details = el('details', 'outing-details');
-      var head = el('summary', 'outing-head');
+      var body = el('div', 'outing-card-body');
       var date = formatDate(outing.date, contentLang);
-      if (date) head.appendChild(el('span', 'outing-date', date));
-      var h = el('h2', 'outing-title', t(outing.title));
-      h.id = headingId;
-      head.appendChild(h);
-      details.appendChild(head);
-      var body = el('div', 'outing-body');
-      details.appendChild(body);
-      article.appendChild(details);
-
-      var facts = [];
-      var summit = t(outing.summit);
-      var altitude = outing.altitude != null && outing.altitude !== '' ? formatMeters(outing.altitude, contentLang) : '';
-      if (summit || altitude) facts.push(['summit', summit && altitude ? summit + ' (' + altitude + ')' : (summit || altitude)]);
-      var area = t(outing.area);
-      if (area) facts.push(['area', area]);
-      if (outing.elevationGain != null && outing.elevationGain !== '') {
-        var gain = formatMeters(outing.elevationGain, contentLang);
-        if (gain) facts.push(['elevationGain', '+' + gain]);
-      }
-      var duration = t(outing.duration);
-      if (duration) facts.push(['duration', duration]);
-      var difficulty = String(outing.difficulty || '').trim();
-      if (difficulty) facts.push(['difficulty', difficulty]);
-      var meta = [];
-      if (facts.length && facts[0][0] === 'summit') meta.push(facts[0][1]);
-      facts.forEach(function (f) { if (f[0] === 'elevationGain' || f[0] === 'difficulty') meta.push(f[1]); });
-      if (meta.length) head.appendChild(el('span', 'outing-meta', meta.join(' · ')));
-
-      if (facts.length) {
-        var dl = el('dl', 'outing-facts');
-        facts.forEach(function (f) {
-          var item = el('div', 'outing-fact');
-          var dt = el('dt', null, t(labels[f[0]]) || f[0]);
-          var dtLang = fieldLang(labels[f[0]], contentLang);
-          if (dtLang !== contentLang) dt.setAttribute('lang', dtLang);
-          item.appendChild(dt);
-          item.appendChild(el('dd', null, f[1]));
-          dl.appendChild(item);
-        });
-        body.appendChild(dl);
-      }
-
-      var story = el('div', 'outing-story');
-      storyBlocks(doc, el, t(outing.story)).forEach(function (node) { story.appendChild(node); });
-      if (story.firstChild) body.appendChild(story);
-
-      var photos = (outing.photos || []).filter(function (p) { return photoPath(p.file); });
-      if (photos.length) {
-        var gallery = el('div', 'outing-gallery');
-        photos.forEach(function (photo, i) {
-          var fig = el('figure', 'outing-photo');
-          var a = el('a');
-          a.setAttribute('href', photoPath(photo.file));
-          a.setAttribute('target', '_blank');
-          a.setAttribute('rel', 'noopener');
-          var img = el('img');
-          img.setAttribute('src', photoPath(photo.thumb) || photoPath(photo.file));
-          var caption = t(photo.caption);
-          img.setAttribute('alt', caption || (t(outing.title) + ' — ' + (i + 1)));
-          img.setAttribute('loading', 'lazy');
-          img.setAttribute('decoding', 'async');
-          if (photo.thumbWidth && photo.thumbHeight) {
-            img.setAttribute('width', String(photo.thumbWidth));
-            img.setAttribute('height', String(photo.thumbHeight));
-          }
-          a.appendChild(img);
-          fig.appendChild(a);
-          if (caption) fig.appendChild(el('figcaption', null, caption));
-          gallery.appendChild(fig);
-        });
-        body.appendChild(gallery);
-      }
-
-      // Link to the same outing on Camptocamp (opens in a new tab).
-      var c2c = String(outing.camptocampUrl || '').trim();
-      if (c2c) {
-        var source = el('p', 'outing-source');
-        var sourceLink = el('a', null, (translator(contentLang)(page.camptocampLinkText) || 'Camptocamp') + ' ');
-        var arrow = el('span', null, '↗');
-        arrow.setAttribute('aria-hidden', 'true');
-        sourceLink.appendChild(arrow);
-        var linkLang = fieldLang(page.camptocampLinkText, contentLang);
-        if (linkLang !== contentLang) sourceLink.setAttribute('lang', linkLang);
-        sourceLink.setAttribute('href', externalHref(c2c));
-        sourceLink.setAttribute('target', '_blank');
-        sourceLink.setAttribute('rel', 'noopener noreferrer');
-        source.appendChild(sourceLink);
-        body.appendChild(source);
-      }
-
-      list.appendChild(article);
+      if (date) body.appendChild(el('span', 'outing-date', date));
+      body.appendChild(el('h2', 'outing-card-title', t(outing.title)));
+      var meta = outingMeta(outing, contentLang);
+      if (meta) body.appendChild(el('span', 'outing-meta', meta));
+      link.appendChild(body);
+      card.appendChild(link);
+      list.appendChild(card);
     });
+  }
+
+  // Outing page: <main data-outing="<id>"> holds the report; the header
+  // shows its title and date, the back link returns to the card grid.
+  function renderOutingPage(doc, lang, data, site) {
+    var host = doc.getElementById('outing-detail');
+    if (!host) return;
+    var outing = findOuting(data, host.getAttribute('data-outing'));
+    if (!outing) return;
+    var el = makeEl(doc);
+    var page = (site && site.mountaineeringPage) || {};
+    var labels = page.labels || {};
+    var contentLang = fieldLang(outing.title || {}, lang);
+    var t = translator(contentLang);
+
+    var heading = doc.getElementById('outing-page-heading');
+    if (heading) {
+      heading.textContent = t(outing.title);
+      if (contentLang !== lang) heading.setAttribute('lang', contentLang); else heading.removeAttribute('lang');
+    }
+    var sub = doc.getElementById('outing-page-subheading');
+    if (sub) {
+      sub.textContent = formatDate(outing.date, contentLang);
+      if (contentLang !== lang) sub.setAttribute('lang', contentLang); else sub.removeAttribute('lang');
+    }
+    setTextLang(doc, 'outing-page-back', page.allOutingsLinkText, lang);
+
+    clear(host);
+    if (contentLang !== lang) host.setAttribute('lang', contentLang); else host.removeAttribute('lang');
+    var article = el('article', 'outing-full');
+    article.setAttribute('aria-labelledby', 'outing-page-heading');
+
+    var facts = outingFacts(outing, contentLang);
+    if (facts.length) {
+      var dl = el('dl', 'outing-facts');
+      facts.forEach(function (f) {
+        var item = el('div', 'outing-fact');
+        item.appendChild(textIn(el, 'dt', null, labels[f[0]], contentLang, f[0]));
+        item.appendChild(el('dd', null, f[1]));
+        dl.appendChild(item);
+      });
+      article.appendChild(dl);
+    }
+
+    var story = el('div', 'outing-story');
+    storyBlocks(doc, el, t(outing.story)).forEach(function (node) { story.appendChild(node); });
+    if (story.firstChild) article.appendChild(story);
+
+    var photos = (outing.photos || []).filter(function (p) { return photoPath(p.file); });
+    if (photos.length) {
+      var gallery = el('div', 'outing-gallery');
+      photos.forEach(function (photo, i) {
+        var fig = el('figure', 'outing-photo');
+        var a = el('a');
+        a.setAttribute('href', photoPath(photo.file));
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener');
+        var img = el('img');
+        img.setAttribute('src', photoPath(photo.thumb) || photoPath(photo.file));
+        var caption = t(photo.caption);
+        img.setAttribute('alt', caption || (t(outing.title) + ' — ' + (i + 1)));
+        img.setAttribute('loading', 'lazy');
+        img.setAttribute('decoding', 'async');
+        if (photo.thumbWidth && photo.thumbHeight) {
+          img.setAttribute('width', String(photo.thumbWidth));
+          img.setAttribute('height', String(photo.thumbHeight));
+        }
+        a.appendChild(img);
+        fig.appendChild(a);
+        if (caption) fig.appendChild(el('figcaption', null, caption));
+        gallery.appendChild(fig);
+      });
+      article.appendChild(gallery);
+    }
+
+    // Link to the same outing on Camptocamp (opens in a new tab).
+    var c2c = String(outing.camptocampUrl || '').trim();
+    if (c2c) {
+      var source = el('p', 'outing-source');
+      var sourceLink = textIn(el, 'a', null, page.camptocampLinkText, contentLang, 'Camptocamp');
+      sourceLink.appendChild(doc.createTextNode(' '));
+      var arrow = el('span', null, '↗');
+      arrow.setAttribute('aria-hidden', 'true');
+      sourceLink.appendChild(arrow);
+      sourceLink.setAttribute('href', externalHref(c2c));
+      sourceLink.setAttribute('target', '_blank');
+      sourceLink.setAttribute('rel', 'noopener noreferrer');
+      source.appendChild(sourceLink);
+      article.appendChild(source);
+    }
+    host.appendChild(article);
+
+    // Previous (older) / next (more recent) outing.
+    var sorted = sortedOutings(data.outings).filter(function (o) { return outingSlug(o); });
+    var index = sorted.indexOf(outing);
+    var older = index >= 0 ? sorted[index + 1] : null;
+    var newer = index > 0 ? sorted[index - 1] : null;
+    if (older || newer) {
+      var pager = el('nav', 'outing-pager');
+      pager.setAttribute('aria-label', translator(lang)(page.allOutingsLinkText).replace(/^[←\s]+/, '') || 'Outings');
+      [[older, 'prevLabel', 'is-prev'], [newer, 'nextLabel', 'is-next']].forEach(function (row) {
+        var target = row[0];
+        if (!target) { pager.appendChild(el('span', 'outing-pager-spacer')); return; }
+        var a = el('a', 'outing-pager-link ' + row[2]);
+        a.setAttribute('href', outingPageFile(target, lang));
+        a.appendChild(textIn(el, 'span', 'outing-pager-label', page[row[1]], lang, row[1]));
+        var targetLang = fieldLang(target.title || {}, lang);
+        var name = el('span', 'outing-pager-title', translator(targetLang)(target.title));
+        if (targetLang !== lang) name.setAttribute('lang', targetLang);
+        a.appendChild(name);
+        pager.appendChild(a);
+      });
+      host.appendChild(pager);
+    }
   }
 
   function renderAll(doc, lang, data, site) {
     if (data) renderPortfolio(doc, lang, data);
     if (site) renderSite(doc, lang, site);
-    if (data && site) renderOutings(doc, lang, data, site);
+    if (data && site) {
+      renderOutings(doc, lang, data, site);
+      renderOutingPage(doc, lang, data, site);
+    }
   }
 
   root.SiteRender = {
@@ -564,6 +664,10 @@
     externalHref: externalHref,
     localizeHref: localizeHref,
     formatDate: formatDate,
+    slugify: slugify,
+    outingPageFile: outingPageFile,
+    outingMeta: outingMeta,
+    sortedOutings: sortedOutings,
     formatMeters: formatMeters
   };
 
@@ -575,7 +679,7 @@
   var lang = doc.documentElement.lang || 'en';
   var hasPortfolioTargets = !!doc.getElementById('experience-list') || !!doc.getElementById('projects-grid');
   var hasSiteTargets = hasPortfolioTargets || !!doc.getElementById('research-heading') || !!doc.getElementById('methodology-heading');
-  var hasOutings = !!doc.getElementById('outings-list');
+  var hasOutings = !!doc.getElementById('outings-list') || !!doc.getElementById('outing-detail');
 
   function fetchJson(url) {
     return fetch(url, { cache: 'no-cache' }).then(function (res) {
@@ -586,17 +690,8 @@
   // The static HTML already holds the content; on error keep it as-is.
   function report(err) { if (root.console && console.error) console.error(err); }
   if (hasOutings) {
-    // A link to one report (mountaineering.html#outing-…) opens it.
-    var openFromHash = function () {
-      var id = decodeURIComponent((root.location.hash || '').slice(1));
-      var target = id && doc.getElementById(id);
-      var details = target && target.querySelector('details.outing-details');
-      if (details && !details.open) { details.open = true; target.scrollIntoView(); }
-    };
-    root.addEventListener('hashchange', openFromHash);
-    openFromHash();
     Promise.all([fetchJson(DATA_URL), fetchJson(SITE_URL)])
-      .then(function (json) { renderAll(doc, lang, json[0], json[1]); openFromHash(); })
+      .then(function (json) { renderAll(doc, lang, json[0], json[1]); })
       .catch(report);
     return;
   }

@@ -449,6 +449,24 @@
       "nb": "Lenke til Camptocamp",
       "sv": "Länk till Camptocamp"
     },
+    "allOutingsLinkText": {
+      "en": "← All outings",
+      "fr": "← Toutes les sorties",
+      "nb": "← Alle turer",
+      "sv": "← Alla turer"
+    },
+    "prevLabel": {
+      "en": "Previous outing",
+      "fr": "Sortie précédente",
+      "nb": "Forrige tur",
+      "sv": "Föregående tur"
+    },
+    "nextLabel": {
+      "en": "Next outing",
+      "fr": "Sortie suivante",
+      "nb": "Neste tur",
+      "sv": "Nästa tur"
+    },
     "labels": {
       "date": {
         "en": "Date",

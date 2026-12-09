@@ -538,47 +538,89 @@ a:focus-visible, button:focus-visible {
   color: var(--muted);
 }
 .outings-list {
-  max-width: 56rem;
+  max-width: 72rem;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.5rem;
 }
 .outings-list:empty { display: none; }
-.outing {
+
+/* Card: the whole card is one link to the outing's page. */
+.outing-card {
   background: var(--bg);
   border: 1px solid var(--border);
   transition: border-color 0.15s;
 }
-.outing:hover { border-color: var(--navy); }
-/* Collapsible report: the summary is the clickable header. */
-.outing-head {
+.outing-card:hover { border-color: var(--navy); }
+.outing-card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+}
+.outing-card-link:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.outing-card-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+}
+.outing-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.outing-card-link:hover .outing-card-media img { transform: scale(1.03); }
+.outing-card-body { padding: 1.1rem 1.25rem 1.3rem; }
+.outing-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--navy);
+}
+.outing-card-link:hover .outing-card-title { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Outing page */
+.outing-full {
+  max-width: 56rem;
+  margin: 0 auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 2rem;
+}
+.outing-pager {
+  max-width: 56rem;
+  margin: 1.5rem auto 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 1.25rem;
-  padding: 1.5rem 2rem;
-  cursor: pointer;
-  list-style: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
 }
-.outing-head::-webkit-details-marker { display: none; }
-.outing-head > * { grid-column: 1; }
-.outing-head::after {
-  content: '';
-  grid-column: 2;
-  grid-row: 1 / span 3;
-  align-self: center;
-  width: 0.7rem;
-  height: 0.7rem;
-  margin-bottom: 0.35rem;
-  border-right: 2px solid var(--navy);
-  border-bottom: 2px solid var(--navy);
-  transform: rotate(45deg);
-  transition: transform 0.2s;
+.outing-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--navy);
+  transition: border-color 0.15s;
 }
-.outing-details[open] > .outing-head::after { transform: rotate(-135deg); margin: 0.35rem 0 0; }
-.outing-head:hover { background: var(--bg-alt); }
-.outing-head:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
-.outing-body { padding: 0.25rem 2rem 2rem; }
+.outing-pager-link:hover { border-color: var(--navy); }
+.outing-pager-link.is-next { text-align: right; grid-column: 2; }
+.outing-pager-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.outing-pager-link.is-prev .outing-pager-label::before { content: '← '; }
+.outing-pager-link.is-next .outing-pager-label::after { content: ' →'; }
+.outing-pager-title { font-family: var(--font-heading); line-height: 1.35; }
 .outing-date {
   display: block;
   font-size: 0.75rem;
@@ -587,13 +629,6 @@ a:focus-visible, button:focus-visible {
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 0.35rem;
-}
-.outing-title {
-  font-family: var(--font-heading);
-  font-size: 1.4rem;
-  font-weight: 400;
-  line-height: 1.3;
-  color: var(--navy);
 }
 .outing-meta {
   display: block;
@@ -731,9 +766,9 @@ a:focus-visible, button:focus-visible {
   .btn-secondary      { width: 100%; justify-content: center; }
   .project-header     { position: static; }
   .page-header-inner  { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
-  .outing-head        { padding: 1.1rem 1.25rem; }
-  .outing-body        { padding: 0.25rem 1.25rem 1.25rem; }
-  .outing-title       { font-size: 1.25rem; }
+  .outing-full        { padding: 1.25rem; }
+  .outing-pager       { grid-template-columns: 1fr; }
+  .outing-pager-link.is-next { grid-column: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

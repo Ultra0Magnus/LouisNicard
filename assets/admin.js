@@ -75,7 +75,10 @@
     ['intro', 'Phrase d’introduction', true],
     ['emptyText', 'Texte affiché tant qu’il n’y a aucun récit', false],
     ['camptocampLinkText', 'Texte du lien vers Camptocamp (en bas de chaque récit qui en a un)', false],
-    ['backLinkText', 'Texte du lien retour', false]
+    ['backLinkText', 'Texte du lien retour', false],
+    ['allOutingsLinkText', 'Page d’une sortie : lien retour vers toutes les sorties', false],
+    ['prevLabel', 'Page d’une sortie : libellé « sortie précédente »', false],
+    ['nextLabel', 'Page d’une sortie : libellé « sortie suivante »', false]
   ];
   var MOUNTAIN_LABEL_FIELDS = [
     ['date', 'Libellé « Date »'], ['summit', 'Libellé « Sommet »'], ['area', 'Libellé « Secteur »'],
@@ -505,12 +508,26 @@
       delete p.categoryClass;
     });
     d.outings = d.outings || [];
+    // Every outing needs a stable slug: it names its pages (outing-<slug>.html).
+    d.outings.forEach(function (o) { if (!o.slug) o.slug = uniqueSlug(d.outings, o); });
     d.outings.forEach(function (o) {
       ['title', 'summit', 'area', 'duration', 'story'].forEach(function (k) { o[k] = asLang(o[k]); });
       o.photos = (o.photos || []).filter(function (ph) { return ph && PHOTO_PATH_RE.test(ph.file || ''); });
       o.photos.forEach(function (ph) { ph.caption = asLang(ph.caption); });
     });
     return d;
+  }
+
+  // Slug from the English title (or any title, or the date), unique among
+  // the outings. Set once: editing the title later doesn't change the URL.
+  function uniqueSlug(outings, outing) {
+    var t = outing.title || {};
+    var base = window.SiteRender.slugify(t.en || firstLang(t) || outing.date || 'outing') || 'outing';
+    var taken = {};
+    (outings || []).forEach(function (o) { if (o !== outing && o.slug) taken[o.slug] = true; });
+    var slug = base, n = 2;
+    while (taken[slug]) { slug = base + '-' + n; n += 1; }
+    return slug;
   }
 
   // {en,fr,nb,sv}; an older plain string becomes the English text.
@@ -722,14 +739,133 @@
   // Builds the full list of files to write from a frozen snapshot, against the
   // files as they are at `ref`. Every page depends on both JSON files, so both
   // must be unchanged since loading (unless the user chose to overwrite).
+  // ─── Outing pages + sitemap ──────────────────────────────────
+  var SITEMAP_PATH = 'sitemap.xml';
+  var LANG_CODES = ['en', 'fr', 'nb', 'sv'];
+  function mountainKey(lang) { return { en: 'mountaineering', fr: 'mountaineering_fr', nb: 'mountaineering_no', sv: 'mountaineering_sv' }[lang]; }
+  function pageByKey(key) { return PAGES.filter(function (p) { return p.key === key; })[0]; }
+
+  // [{outing, lang, path}] for every outing with a slug, in the 4 languages.
+  function outingPageList(data) {
+    var out = [];
+    ((data && data.outings) || []).forEach(function (o) {
+      LANG_CODES.forEach(function (lang) {
+        var path = window.SiteRender.outingPageFile(o, lang);
+        if (path) out.push({ outing: o, lang: lang, path: path });
+      });
+    });
+    return out;
+  }
+
+  // An outing page = the Mountaineering page of the same language (header,
+  // footer, theme, scripts), with its own addresses, SEO tags and content.
+  function buildOutingPage(op, mountainHtml, data, site) {
+    if (!mountainHtml) throw new Error('Page Montagne introuvable pour la langue ' + op.lang + '.');
+    var outing = op.outing;
+    var files = {};
+    LANG_CODES.forEach(function (lang) { files[lang] = window.SiteRender.outingPageFile(outing, lang); });
+    var html = mountainHtml;
+    // Addresses (canonical, hreflang, og:url, language switcher).
+    LANG_CODES.forEach(function (lang) {
+      var mountainFile = pageByKey(mountainKey(lang)).path;
+      html = html.split('LouisNicard/' + mountainFile + '"').join('LouisNicard/' + files[lang] + '"');
+      html = html.split('href="' + mountainFile + '"').join('href="' + files[lang] + '"');
+    });
+    html = html.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">');
+
+    // SEO tags from the outing itself.
+    var contentLang = outing.title && outing.title[op.lang] ? op.lang : (outing.title && outing.title.en ? 'en' : op.lang);
+    var title = oneLine(firstLangIn(outing.title, contentLang)) + ' | Louis Nicard';
+    var description = oneLine([window.SiteRender.formatDate(outing.date, contentLang),
+      window.SiteRender.outingMeta(outing, contentLang)].filter(Boolean).join(' · '));
+    var cover = (outing.photos || []).filter(function (p) { return PHOTO_PATH_RE.test(p.file || ''); })[0];
+    var image = cover ? PAGES_BASE + cover.file : PAGES_BASE + 'photo_louis.jpg';
+    html = replaceSentinel(html, 'SEO:title', '<title>' + escapeHtml(title) + '</title>', op.path);
+    html = replaceSentinel(html, 'SEO:description', '<meta name="description" content="' + escapeHtml(description) + '">', op.path);
+    html = replaceSentinel(html, 'SEO:og-title', '<meta property="og:title" content="' + escapeHtml(title) + '">', op.path);
+    html = replaceSentinel(html, 'SEO:og-description', '<meta property="og:description" content="' + escapeHtml(description) + '">', op.path);
+    html = replaceSentinel(html, 'SEO:og-image', '<meta property="og:image" content="' + escapeHtml(image) + '">', op.path);
+
+    // Body: same skip link, header and footer; the header shows the outing,
+    // the back link returns to the cards; <main> holds the report.
+    var re = /(<!-- PAGE:body -->)[\s\S]*?(<!-- \/PAGE:body -->)/;
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var heading = doc.getElementById('mountaineering-heading');
+    var sub = doc.getElementById('mountaineering-subheading');
+    var back = doc.getElementById('mountaineering-back-link');
+    var main = doc.getElementById('main-content');
+    if (!heading || !sub || !back || !main) throw new Error('Structure inattendue de la page Montagne (' + op.lang + ').');
+    heading.id = 'outing-page-heading';
+    sub.id = 'outing-page-subheading';
+    back.id = 'outing-page-back';
+    back.setAttribute('href', pageByKey(mountainKey(op.lang)).path);
+    while (main.firstChild) main.removeChild(main.firstChild);
+    var detail = doc.createElement('div');
+    detail.id = 'outing-detail';
+    detail.className = 'outing-detail';
+    detail.setAttribute('data-outing', outing.id);
+    main.appendChild(detail);
+    window.SiteRender.renderAll(doc, op.lang, data, site);
+    var start = null, end = null;
+    Array.prototype.forEach.call(doc.body.childNodes, function (n) {
+      if (n.nodeType !== 8) return;
+      if (n.data.trim() === 'PAGE:body') start = n;
+      if (n.data.trim() === '/PAGE:body') end = n;
+    });
+    var out = '';
+    for (var n = start.nextSibling; n && n !== end; n = n.nextSibling) out += serializeNode(n);
+    return html.replace(re, function (all, open, close) { return open + out + close; });
+  }
+  function firstLangIn(field, lang) { return (field && (field[lang] || field.en)) || firstLang(field); }
+
+  // sitemap.xml: every page with its language alternates (x-default = EN).
+  function sitemapXml(outingPages) {
+    var groups = [];
+    var byBase = {};
+    PAGES.forEach(function (p) {
+      var base = p.key.replace(/_(fr|no|sv)$/, '');
+      if (!byBase[base]) { byBase[base] = {}; groups.push(byBase[base]); }
+      byBase[base][p.lang] = p.path;
+    });
+    var bySlug = {};
+    outingPages.forEach(function (op) {
+      if (!bySlug[op.outing.slug]) { bySlug[op.outing.slug] = {}; groups.push(bySlug[op.outing.slug]); }
+      bySlug[op.outing.slug][op.lang] = op.path;
+    });
+    var url = function (path) { return PAGES_BASE + (path === 'index.html' ? '' : path); };
+    var lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+      '        xmlns:xhtml="http://www.w3.org/1999/xhtml">'];
+    groups.forEach(function (g) {
+      LANG_CODES.forEach(function (lang) {
+        if (!g[lang]) return;
+        lines.push('  <url>', '    <loc>' + url(g[lang]) + '</loc>');
+        LANG_CODES.forEach(function (l2) {
+          if (g[l2]) lines.push('    <xhtml:link rel="alternate" hreflang="' + l2 + '" href="' + url(g[l2]) + '"/>');
+        });
+        lines.push('    <xhtml:link rel="alternate" hreflang="x-default" href="' + url(g.en || g[lang]) + '"/>', '  </url>');
+      });
+    });
+    lines.push('</urlset>');
+    return lines.join('\n') + '\n';
+  }
+
   // photos: { add: [{path, base64}], remove: [path] } (see photoPlan).
+  // Besides the 16 fixed pages, every outing has 4 pages of its own
+  // (outing-<slug>.html…), built from the Mountaineering page of the same
+  // language; pages of deleted outings are removed; sitemap.xml is rebuilt.
   function preparePublish(dataSnap, siteSnap, force, photos) {
     var dataText = stringifyJson(dataSnap);
     var siteText = stringifyJson(siteSnap);
     photos = photos || { add: [], remove: [] };
+    var outingPages = outingPageList(dataSnap);
+    var keep = {};
+    outingPages.forEach(function (op) { keep[op.path] = true; });
+    var stale = outingPageList(state.baseData ? JSON.parse(state.baseData) : { outings: [] })
+      .map(function (op) { return op.path; }).filter(function (path) { return !keep[path]; });
     return function (ref, progress) {
       progress('Lecture des fichiers actuels…');
-      var paths = [FILE_PATH, SITE_FILE_PATH].concat(PAGES.map(function (p) { return p.path; }));
+      var paths = [FILE_PATH, SITE_FILE_PATH].concat(PAGES.map(function (p) { return p.path; }))
+        .concat(outingPages.map(function (op) { return op.path; }), stale, [SITEMAP_PATH]);
       return Promise.all(paths.map(function (p) { return readRemoteFile(p, ref); })).then(function (remote) {
         var rp = remote[0], rs = remote[1];
         if (!rp || !rs) throw new Error('Les fichiers de données sont introuvables sur ' + BRANCH + '.');
@@ -741,12 +877,27 @@
         var files = [];
         if (rp.text !== dataText) files.push({ path: FILE_PATH, text: dataText });
         if (rs.text !== siteText) files.push({ path: SITE_FILE_PATH, text: siteText });
+        var builtByKey = {};
         PAGES.forEach(function (page, i) {
           var current = remote[2 + i];
           if (!current) throw new Error(page.path + ' est introuvable sur ' + BRANCH + '.');
           var built = buildPage(page, current.text, dataSnap, siteSnap);
+          builtByKey[page.key] = built;
           if (built !== current.text) files.push({ path: page.path, text: built });
         });
+        var offset = 2 + PAGES.length;
+        outingPages.forEach(function (op, i) {
+          var current = remote[offset + i];
+          var built = buildOutingPage(op, builtByKey[mountainKey(op.lang)], dataSnap, siteSnap);
+          if (!current || built !== current.text) files.push({ path: op.path, text: built });
+        });
+        offset += outingPages.length;
+        stale.forEach(function (path, i) {
+          if (remote[offset + i]) files.push({ path: path, remove: true });
+        });
+        var sitemap = sitemapXml(outingPages);
+        var currentSitemap = remote[offset + stale.length];
+        if (!currentSitemap || currentSitemap.text !== sitemap) files.push({ path: SITEMAP_PATH, text: sitemap });
         photos.add.forEach(function (ph) { files.push({ path: ph.path, base64: ph.base64 }); });
         if (!photos.remove.length) return files;
         // Only delete files that really are there (a tree entry deleting a
@@ -877,7 +1028,12 @@
   // ─── Preview (unpublished content, opened in a new tab) ──────
   function openPreview() {
     if (!state.data || state.busy) return;
-    var page = PAGES.filter(function (p) { return p.key === byId('preview-page').value; })[0] || PAGES[0];
+    var choice = byId('preview-page').value;
+    // "outing:<id>": the page of one outing (English version), built from
+    // the Mountaineering page like at publish time.
+    var outingChoice = /^outing:(.+)$/.exec(choice);
+    var outing = outingChoice ? state.data.outings.filter(function (o) { return o.id === outingChoice[1]; })[0] : null;
+    var page = outing ? pageByKey('mountaineering') : (PAGES.filter(function (p) { return p.key === choice; })[0] || PAGES[0]);
     // Open synchronously (inside the click) so the browser doesn't block it.
     var win = window.open('', '_blank');
     if (!win) {
@@ -887,7 +1043,12 @@
     win.document.write('<p style="font:16px sans-serif;padding:2rem">Préparation de l’aperçu…</p>');
     readRemoteFile(page.path, BRANCH).then(function (file) {
       if (!file) throw new Error(page.path + ' introuvable.');
-      var html = buildPage(page, file.text, clone(state.data), clone(state.site));
+      var dataCopy = clone(state.data), siteCopy = clone(state.site);
+      var html = buildPage(page, file.text, dataCopy, siteCopy);
+      if (outing) {
+        var copy = dataCopy.outings.filter(function (o) { return o.id === outing.id; })[0];
+        html = buildOutingPage({ outing: copy, lang: 'en', path: window.SiteRender.outingPageFile(copy, 'en') }, html, dataCopy, siteCopy);
+      }
       // Assets resolve against the live site. render.js is dropped: the
       // content is already in the HTML, and it would otherwise replace it
       // with the published (older) JSON.
@@ -1165,7 +1326,21 @@
   }
 
   // Outings are always shown newest first (on the site too): no ↑/↓.
+  // The "Aperçu" list also offers each outing's page.
+  function refreshOutingPreviewOptions() {
+    var select = byId('preview-page');
+    var current = select.value;
+    Array.prototype.slice.call(select.options).forEach(function (o) { if (/^outing:/.test(o.value)) select.removeChild(o); });
+    state.data.outings.forEach(function (o) {
+      var opt = el('option', null, 'Sortie : ' + (firstLang(o.title) || o.date || 'sans titre') + ' (EN)');
+      opt.value = 'outing:' + o.id;
+      select.appendChild(opt);
+    });
+    if (Array.prototype.some.call(select.options, function (o) { return o.value === current; })) select.value = current;
+  }
+
   function renderOutingsList() {
+    refreshOutingPreviewOptions();
     var host = byId('list-outings');
     clear(host);
     var list = state.data.outings;
@@ -1995,7 +2170,10 @@
       o.camptocampUrl = c2c ? normalizeExternalHref(c2c) : '';
       o.story = readLangGroup(form._story);
       o.photos = photos;
-      if (isNew) state.data.outings.push(o);
+      if (isNew) {
+        state.data.outings.push(o);
+        o.slug = uniqueSlug(state.data.outings, o);
+      }
       markDirty();
       renderOutingsList();
     });
