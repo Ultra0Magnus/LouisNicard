@@ -935,6 +935,206 @@
           }
         }
       ]
+    },
+    {
+      "id": "7d3ae4e1-adc2-48d7-994b-4c378ff9d78f",
+      "slug": "index-de-la-gliere-se-ridge",
+      "date": "2026-07-25",
+      "title": {
+        "en": "Index de la Glière – SE Ridge",
+        "fr": "Index de la Glière – Arête SE",
+        "nb": "Index de la Glière – SØ-eggen",
+        "sv": "Index de la Glière – SO-kammen"
+      },
+      "summit": {
+        "en": "Index de la Glière",
+        "fr": "Index de la Glière",
+        "nb": "Index de la Glière",
+        "sv": "Index de la Glière"
+      },
+      "altitude": 2595,
+      "area": {
+        "en": "Aiguilles Rouges",
+        "fr": "Aiguilles Rouges",
+        "nb": "Aiguilles Rouges",
+        "sv": "Aiguilles Rouges"
+      },
+      "elevationGain": null,
+      "duration": {
+        "en": "5 h 45",
+        "fr": "5 h 45",
+        "nb": "5 t 45",
+        "sv": "5 h 45"
+      },
+      "difficulty": "AD-, 4c > 4a, A0, I, P2",
+      "camptocampUrl": "https://www.camptocamp.org/routes/54725",
+      "story": {
+        "en": "Times\n8:55: Departure from L'Index\n9:15: Start of the route\n10:02: First pitch\n12:53: Summit\n14:05: Bottom of the abseils\n14:40: Back at L'Index",
+        "fr": "Horaires\n8h55 : Départ de l'Index\n9h15 : Bas de la voie\n10h02 : Première longueur\n12h53 : Sommet\n14h05 : Bas des rappels\n14h40 : Retour à l'Index",
+        "nb": "Tider\n08.55: Avgang fra L'Index\n09.15: Start på ruten\n10.02: Første taulengde\n12.53: Toppen\n14.05: Bunnen av rappellene\n14.40: Tilbake ved L'Index",
+        "sv": "Tider\n08.55: Avfärd från L'Index\n09.15: Start på rutten\n10.02: Första replängden\n12.53: Toppen\n14.05: Nedanför firningarna\n14.40: Tillbaka vid L'Index"
+      },
+      "photos": []
+    },
+    {
+      "id": "0aba5a7f-1184-42b8-8dc8-a25036da86ba",
+      "slug": "aiguille-du-belvedere-normal-route",
+      "date": "2026-07-29",
+      "title": {
+        "en": "Aiguille du Belvédère – Normal Route (S Ridge) from the Col des Montets",
+        "fr": "Aiguille du Belvédère – Voie normale (arête S) par le col des Montets",
+        "nb": "Aiguille du Belvédère – normalruten (S-eggen) fra Col des Montets",
+        "sv": "Aiguille du Belvédère – normalleden (S-kammen) från Col des Montets"
+      },
+      "summit": {
+        "en": "Aiguille du Belvédère",
+        "fr": "Aiguille du Belvédère",
+        "nb": "Aiguille du Belvédère",
+        "sv": "Aiguille du Belvédère"
+      },
+      "altitude": 2965,
+      "area": {
+        "en": "Aiguilles Rouges",
+        "fr": "Aiguilles Rouges",
+        "nb": "Aiguilles Rouges",
+        "sv": "Aiguilles Rouges"
+      },
+      "elevationGain": 1700,
+      "duration": {
+        "en": "9 h 30 (8 h 40 walking)",
+        "fr": "9 h 30 (dont 8 h 40 de marche)",
+        "nb": "9 t 30 (8 t 40 gange)",
+        "sv": "9 h 30 (varav 8 h 40 gång)"
+      },
+      "difficulty": "PD-, 3b > 2, P3",
+      "camptocampUrl": "https://www.camptocamp.org/routes/54691",
+      "story": {
+        "en": "Times\n8:26: Departure from the Col des Montets\n9:21: Aiguillette d'Argentière\n10:38: Lac Blanc\n12:12: Col des Dards\n13:27: Summit and picnic\n13:50: Leaving the summit\n15:39: Break at Lac Blanc\n17:57: Back at the car\n\nIn numbers\nWalking: 8 h 40 (4 h 50 up, 3 h 40 down)\nDistance: 15.82 km\nElevation gain: 1,700 m",
+        "fr": "Horaires\n8h26 : Départ du col des Montets\n9h21 : Aiguillette d'Argentière\n10h38 : Lac Blanc\n12h12 : Col des Dards\n13h27 : Sommet et pique-nique\n13h50 : Départ du sommet\n15h39 : Pause au Lac Blanc\n17h57 : Retour à la voiture\n\nEn chiffres\nMarche : 8 h 40 (4 h 50 de montée, 3 h 40 de descente)\nDistance : 15,82 km\nDénivelé positif : 1700 m",
+        "nb": "Tider\n08.26: Avgang fra Col des Montets\n09.21: Aiguillette d'Argentière\n10.38: Lac Blanc\n12.12: Col des Dards\n13.27: Toppen og niste\n13.50: Avgang fra toppen\n15.39: Pause ved Lac Blanc\n17.57: Tilbake ved bilen\n\nI tall\nGåtid: 8 t 40 (4 t 50 opp, 3 t 40 ned)\nDistanse: 15,82 km\nHøydemeter: 1 700 m",
+        "sv": "Tider\n08.26: Avfärd från Col des Montets\n09.21: Aiguillette d'Argentière\n10.38: Lac Blanc\n12.12: Col des Dards\n13.27: Toppen och picknick\n13.50: Avfärd från toppen\n15.39: Paus vid Lac Blanc\n17.57: Tillbaka vid bilen\n\nI siffror\nGångtid: 8 h 40 (4 h 50 upp, 3 h 40 ner)\nSträcka: 15,82 km\nHöjdmeter: 1 700 m"
+      },
+      "photos": []
+    },
+    {
+      "id": "bc2a66b2-ef6f-467a-8212-7874e6b240fa",
+      "slug": "rocher-des-mottets-caline-route",
+      "date": "2026-07-31",
+      "title": {
+        "en": "Rocher des Mottets – Câline Route",
+        "fr": "Rocher des Mottets – Voie Câline",
+        "nb": "Rocher des Mottets – Câline-ruten",
+        "sv": "Rocher des Mottets – Câline-leden"
+      },
+      "summit": {
+        "en": "Rocher des Mottets",
+        "fr": "Rocher des Mottets",
+        "nb": "Rocher des Mottets",
+        "sv": "Rocher des Mottets"
+      },
+      "altitude": 1638,
+      "area": {
+        "en": "Mont Blanc massif",
+        "fr": "Massif du Mont-Blanc",
+        "nb": "Mont Blanc-massivet",
+        "sv": "Mont Blanc-massivet"
+      },
+      "elevationGain": null,
+      "duration": {
+        "en": "2 h 16 of climbing",
+        "fr": "2 h 16 d'escalade",
+        "nb": "2 t 16 klatring",
+        "sv": "2 h 16 klättring"
+      },
+      "difficulty": "AD-, 4b",
+      "camptocampUrl": "https://www.camptocamp.org/routes/185704",
+      "story": {
+        "en": "Times\n10:26: Start of the route\n12:42: Top of the route",
+        "fr": "Horaires\n10h26 : Bas de la voie\n12h42 : Haut de la voie",
+        "nb": "Tider\n10.26: Start på ruten\n12.42: Toppen av ruten",
+        "sv": "Tider\n10.26: Start på rutten\n12.42: Toppen av rutten"
+      },
+      "photos": []
+    },
+    {
+      "id": "af97cbd6-bfda-4cda-b6e0-25636fbb4251",
+      "slug": "pointe-inferieure-de-tricot-via-the-ridge",
+      "date": "2026-08-06",
+      "title": {
+        "en": "Pointe Inférieure de Tricot – Via the Ridge",
+        "fr": "Pointe inférieure de Tricot – Par l'arête",
+        "nb": "Pointe Inférieure de Tricot – via eggen",
+        "sv": "Pointe Inférieure de Tricot – via kammen"
+      },
+      "summit": {
+        "en": "Pointe Inférieure de Tricot",
+        "fr": "Pointe inférieure de Tricot",
+        "nb": "Pointe Inférieure de Tricot",
+        "sv": "Pointe Inférieure de Tricot"
+      },
+      "altitude": 2830,
+      "area": {
+        "en": "Mont Blanc massif",
+        "fr": "Massif du Mont-Blanc",
+        "nb": "Mont Blanc-massivet",
+        "sv": "Mont Blanc-massivet"
+      },
+      "elevationGain": null,
+      "duration": {
+        "en": "7 h 25",
+        "fr": "7 h 25",
+        "nb": "7 t 25",
+        "sv": "7 h 25"
+      },
+      "difficulty": "",
+      "camptocampUrl": "https://www.camptocamp.org/routes/179190",
+      "story": {
+        "en": "Times\n8:50: Departure from Le Crozat\n10:26 – 10:30: Col de Tricot (break)\n10:50 – 10:56: Sunscreen break (2,310 m)\n12:12 – 12:25: Summit, lunch break\n13:38 – 13:46: Back on the Plan Glacier path\n14:42 – 14:48: Col de Tricot (break)\n16:14: Back at Le Crozat",
+        "fr": "Horaires\n8h50 : Départ du Crozat\n10h26 - 10h30 : Col de Tricot (pause)\n10h50 - 10h56 : Pause crème solaire (2310 m)\n12h12 - 12h25 : Sommet, pause déjeuner\n13h38 - 13h46 : Retour sur le sentier du Plan Glacier\n14h42 - 14h48 : Col de Tricot (pause)\n16h14 : Retour au Crozat",
+        "nb": "Tider\n08.50: Avgang fra Le Crozat\n10.26–10.30: Col de Tricot (pause)\n10.50–10.56: Solkrempause (2 310 moh.)\n12.12–12.25: Toppen, lunsjpause\n13.38–13.46: Tilbake på stien ved Plan Glacier\n14.42–14.48: Col de Tricot (pause)\n16.14: Tilbake i Le Crozat",
+        "sv": "Tider\n08.50: Avfärd från Le Crozat\n10.26–10.30: Col de Tricot (paus)\n10.50–10.56: Solkrämspaus (2 310 m ö.h.)\n12.12–12.25: Toppen, lunchpaus\n13.38–13.46: Tillbaka på stigen vid Plan Glacier\n14.42–14.48: Col de Tricot (paus)\n16.14: Tillbaka i Le Crozat"
+      },
+      "photos": []
+    },
+    {
+      "id": "c5775930-9093-4f9c-bee2-07242078d592",
+      "slug": "le-brevent-frison-roche-route",
+      "date": "2026-08-18",
+      "title": {
+        "en": "Le Brévent – Frison-Roche Route",
+        "fr": "Le Brévent – Voie Frison-Roche",
+        "nb": "Le Brévent – Frison-Roche-ruten",
+        "sv": "Le Brévent – Frison-Roche-leden"
+      },
+      "summit": {
+        "en": "Le Brévent",
+        "fr": "Le Brévent",
+        "nb": "Le Brévent",
+        "sv": "Le Brévent"
+      },
+      "altitude": 2525,
+      "area": {
+        "en": "Aiguilles Rouges",
+        "fr": "Aiguilles Rouges",
+        "nb": "Aiguilles Rouges",
+        "sv": "Aiguilles Rouges"
+      },
+      "elevationGain": null,
+      "duration": {
+        "en": "3 h 50 of climbing",
+        "fr": "3 h 50 d'escalade",
+        "nb": "3 t 50 klatring",
+        "sv": "3 h 50 klättring"
+      },
+      "difficulty": "TD-, 6a+ (6b?)",
+      "camptocampUrl": "https://www.camptocamp.org/routes/54206",
+      "story": {
+        "en": "Times\n10:40: Start of the climb\n14:30: Top of the last pitch",
+        "fr": "Horaires\n10h40 : Attaque de la voie\n14h30 : Fin de la dernière longueur",
+        "nb": "Tider\n10.40: Start på klatringen\n14.30: Toppen av siste taulengde",
+        "sv": "Tider\n10.40: Start på klättringen\n14.30: Toppen av sista replängden"
+      },
+      "photos": []
     }
   ]
 }

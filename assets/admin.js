@@ -2046,11 +2046,11 @@
       form.appendChild(form._duration);
       form._difficulty = plainField('Difficulté (non traduite, ex. « PD+ » ou « AD, IV »)', o.difficulty);
       form.appendChild(form._difficulty);
-      form._c2c = plainField('Lien vers la sortie sur Camptocamp (facultatif)', o.camptocampUrl, {
-        placeholder: 'https://www.camptocamp.org/outings/…',
+      form._c2c = plainField('Lien Camptocamp : votre sortie ou le topo de l’itinéraire (facultatif)', o.camptocampUrl, {
+        placeholder: 'https://www.camptocamp.org/outings/… ou /routes/…',
         check: function (v) {
           if (!v) return '';
-          return /^(https:\/\/)?(www\.)?camptocamp\.org\/outings\/\d+/i.test(v) ? '' : 'Collez l’adresse de la sortie, ex. https://www.camptocamp.org/outings/1939761';
+          return /^(https:\/\/)?(www\.)?camptocamp\.org\/(outings|routes)\/\d+/i.test(v) ? '' : 'Collez l’adresse d’une sortie ou d’un topo, ex. https://www.camptocamp.org/routes/54725';
         }
       });
       form.appendChild(form._c2c);
