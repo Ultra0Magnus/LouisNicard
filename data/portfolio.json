@@ -974,7 +974,78 @@
         "nb": "Tider\n08.55: Avgang fra L'Index\n09.15: Start på ruten\n10.02: Første taulengde\n12.53: Toppen\n14.05: Bunnen av rappellene\n14.40: Tilbake ved L'Index",
         "sv": "Tider\n08.55: Avfärd från L'Index\n09.15: Start på rutten\n10.02: Första replängden\n12.53: Toppen\n14.05: Nedanför firningarna\n14.40: Tillbaka vid L'Index"
       },
-      "photos": []
+      "photos": [
+        {
+          "file": "mountaineering/7d3ae4e1-30701459.jpg",
+          "thumb": "mountaineering/7d3ae4e1-30701459-sm.jpg",
+          "width": 1350,
+          "height": 1800,
+          "thumbWidth": 540,
+          "thumbHeight": 720,
+          "caption": {
+            "en": "",
+            "fr": "",
+            "nb": "",
+            "sv": ""
+          }
+        },
+        {
+          "file": "mountaineering/7d3ae4e1-e95400fb.jpg",
+          "thumb": "mountaineering/7d3ae4e1-e95400fb-sm.jpg",
+          "width": 1350,
+          "height": 1800,
+          "thumbWidth": 540,
+          "thumbHeight": 720,
+          "caption": {
+            "en": "",
+            "fr": "",
+            "nb": "",
+            "sv": ""
+          }
+        },
+        {
+          "file": "mountaineering/7d3ae4e1-93330383.jpg",
+          "thumb": "mountaineering/7d3ae4e1-93330383-sm.jpg",
+          "width": 1800,
+          "height": 1350,
+          "thumbWidth": 720,
+          "thumbHeight": 540,
+          "caption": {
+            "en": "",
+            "fr": "",
+            "nb": "",
+            "sv": ""
+          }
+        },
+        {
+          "file": "mountaineering/7d3ae4e1-9ee753d0.jpg",
+          "thumb": "mountaineering/7d3ae4e1-9ee753d0-sm.jpg",
+          "width": 1800,
+          "height": 1350,
+          "thumbWidth": 720,
+          "thumbHeight": 540,
+          "caption": {
+            "en": "",
+            "fr": "",
+            "nb": "",
+            "sv": ""
+          }
+        },
+        {
+          "file": "mountaineering/7d3ae4e1-1063ed3f.jpg",
+          "thumb": "mountaineering/7d3ae4e1-1063ed3f-sm.jpg",
+          "width": 1800,
+          "height": 1350,
+          "thumbWidth": 720,
+          "thumbHeight": 540,
+          "caption": {
+            "en": "",
+            "fr": "",
+            "nb": "",
+            "sv": ""
+          }
+        }
+      ]
     },
     {
       "id": "0aba5a7f-1184-42b8-8dc8-a25036da86ba",
