@@ -1611,7 +1611,50 @@
         "nb": "Tider\n09.40: Toppen av Planpraz-gondolen\n10.00: Utstyr på\n10.10: Start på klatringen\n12.50: Toppen av ruten",
         "sv": "Tider\n09.40: Toppen av Planpraz-kabinbanan\n10.00: Utrustning på\n10.10: Start på klättringen\n12.50: Toppen av rutten"
       },
-      "photos": []
+      "photos": [
+        {
+          "file": "mountaineering/2b0d3644-335b895f.jpg",
+          "thumb": "mountaineering/2b0d3644-335b895f-sm.jpg",
+          "width": 1800,
+          "height": 830,
+          "thumbWidth": 720,
+          "thumbHeight": 332,
+          "caption": {
+            "en": "",
+            "fr": "",
+            "nb": "",
+            "sv": ""
+          }
+        },
+        {
+          "file": "mountaineering/2b0d3644-1512c51e.jpg",
+          "thumb": "mountaineering/2b0d3644-1512c51e-sm.jpg",
+          "width": 1800,
+          "height": 830,
+          "thumbWidth": 720,
+          "thumbHeight": 332,
+          "caption": {
+            "en": "",
+            "fr": "",
+            "nb": "",
+            "sv": ""
+          }
+        },
+        {
+          "file": "mountaineering/2b0d3644-fffb5188.jpg",
+          "thumb": "mountaineering/2b0d3644-fffb5188-sm.jpg",
+          "width": 1800,
+          "height": 829,
+          "thumbWidth": 720,
+          "thumbHeight": 332,
+          "caption": {
+            "en": "",
+            "fr": "",
+            "nb": "",
+            "sv": ""
+          }
+        }
+      ]
     },
     {
       "id": "f5d1fcfa-0987-442a-a781-51df4b5abd2f",
@@ -1651,7 +1694,106 @@
         "nb": "Tider\n06.10: Taubanen til Aiguille du Midi\n06.40: Utstyr på\n07.15: Foten av ruten\n14.45: Nedstigning, foten av rappellene\n~16.00: Tilbake på Aiguille du Midi",
         "sv": "Tider\n06.10: Linbanan till Aiguille du Midi\n06.40: Utrustning på\n07.15: Foten av rutten\n14.45: Nedstigning, foten av firningarna\n~16.00: Tillbaka vid Aiguille du Midi"
       },
-      "photos": []
+      "photos": [
+        {
+          "file": "mountaineering/f5d1fcfa-14ee77c8.jpg",
+          "thumb": "mountaineering/f5d1fcfa-14ee77c8-sm.jpg",
+          "width": 830,
+          "height": 1800,
+          "thumbWidth": 332,
+          "thumbHeight": 720,
+          "caption": {
+            "en": "",
+            "fr": "",
+            "nb": "",
+            "sv": ""
+          }
+        },
+        {
+          "file": "mountaineering/f5d1fcfa-016399ff.jpg",
+          "thumb": "mountaineering/f5d1fcfa-016399ff-sm.jpg",
+          "width": 1800,
+          "height": 829,
+          "thumbWidth": 720,
+          "thumbHeight": 332,
+          "caption": {
+            "en": "",
+            "fr": "",
+            "nb": "",
+            "sv": ""
+          }
+        },
+        {
+          "file": "mountaineering/f5d1fcfa-6ebdeec1.jpg",
+          "thumb": "mountaineering/f5d1fcfa-6ebdeec1-sm.jpg",
+          "width": 830,
+          "height": 1800,
+          "thumbWidth": 332,
+          "thumbHeight": 720,
+          "caption": {
+            "en": "",
+            "fr": "",
+            "nb": "",
+            "sv": ""
+          }
+        },
+        {
+          "file": "mountaineering/f5d1fcfa-c8876879.jpg",
+          "thumb": "mountaineering/f5d1fcfa-c8876879-sm.jpg",
+          "width": 830,
+          "height": 1800,
+          "thumbWidth": 332,
+          "thumbHeight": 720,
+          "caption": {
+            "en": "",
+            "fr": "",
+            "nb": "",
+            "sv": ""
+          }
+        },
+        {
+          "file": "mountaineering/f5d1fcfa-ce46b036.jpg",
+          "thumb": "mountaineering/f5d1fcfa-ce46b036-sm.jpg",
+          "width": 1800,
+          "height": 830,
+          "thumbWidth": 720,
+          "thumbHeight": 332,
+          "caption": {
+            "en": "",
+            "fr": "",
+            "nb": "",
+            "sv": ""
+          }
+        },
+        {
+          "file": "mountaineering/f5d1fcfa-8c09135d.jpg",
+          "thumb": "mountaineering/f5d1fcfa-8c09135d-sm.jpg",
+          "width": 1800,
+          "height": 829,
+          "thumbWidth": 720,
+          "thumbHeight": 332,
+          "caption": {
+            "en": "",
+            "fr": "",
+            "nb": "",
+            "sv": ""
+          }
+        },
+        {
+          "file": "mountaineering/f5d1fcfa-c76271de.jpg",
+          "thumb": "mountaineering/f5d1fcfa-c76271de-sm.jpg",
+          "width": 1800,
+          "height": 830,
+          "thumbWidth": 720,
+          "thumbHeight": 332,
+          "caption": {
+            "en": "",
+            "fr": "",
+            "nb": "",
+            "sv": ""
+          }
+        }
+      ]
     }
   ]
 }
