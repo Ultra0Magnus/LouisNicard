@@ -1389,6 +1389,86 @@
         "sv": "Tider\n10.40: Start på klättringen\n14.30: Toppen av sista replängden"
       },
       "photos": []
+    },
+    {
+      "id": "2b0d3644-2620-4b86-a5cc-f842abadfc11",
+      "slug": "le-brevent-spitomaniak",
+      "date": "2024-07-08",
+      "title": {
+        "en": "Le Brévent – Spitomaniak",
+        "fr": "Le Brévent – Spitomaniak",
+        "nb": "Le Brévent – Spitomaniak",
+        "sv": "Le Brévent – Spitomaniak"
+      },
+      "summit": {
+        "en": "Le Brévent",
+        "fr": "Le Brévent",
+        "nb": "Le Brévent",
+        "sv": "Le Brévent"
+      },
+      "altitude": 2080,
+      "area": {
+        "en": "Aiguilles Rouges",
+        "fr": "Aiguilles Rouges",
+        "nb": "Aiguilles Rouges",
+        "sv": "Aiguilles Rouges"
+      },
+      "elevationGain": null,
+      "duration": {
+        "en": "2 h 40 of climbing",
+        "fr": "2 h 40 d'escalade",
+        "nb": "2 t 40 klatring",
+        "sv": "2 h 40 klättring"
+      },
+      "difficulty": "D+, 5c",
+      "camptocampUrl": "https://www.camptocamp.org/routes/467074",
+      "story": {
+        "en": "Times\n09:40: Top of the Planpraz gondola\n10:00: Gearing up\n10:10: Start of the climb\n12:50: Top of the route",
+        "fr": "Horaires\n9h40 : Arrivée en haut de la télécabine de Planpraz\n10h00 : Équipement\n10h10 : Début de l'escalade\n12h50 : Haut de la voie",
+        "nb": "Tider\n09.40: Toppen av Planpraz-gondolen\n10.00: Utstyr på\n10.10: Start på klatringen\n12.50: Toppen av ruten",
+        "sv": "Tider\n09.40: Toppen av Planpraz-kabinbanan\n10.00: Utrustning på\n10.10: Start på klättringen\n12.50: Toppen av rutten"
+      },
+      "photos": []
+    },
+    {
+      "id": "f5d1fcfa-0987-442a-a781-51df4b5abd2f",
+      "slug": "eperon-des-cosmiques-rebuffat-route",
+      "date": "2024-07-09",
+      "title": {
+        "en": "Éperon des Cosmiques – Rébuffat Route",
+        "fr": "Éperon des Cosmiques – Voie Rébuffat",
+        "nb": "Éperon des Cosmiques – Rébuffat-ruten",
+        "sv": "Éperon des Cosmiques – Rébuffat-leden"
+      },
+      "summit": {
+        "en": "Éperon des Cosmiques",
+        "fr": "Éperon des Cosmiques",
+        "nb": "Éperon des Cosmiques",
+        "sv": "Éperon des Cosmiques"
+      },
+      "altitude": 3715,
+      "area": {
+        "en": "Mont Blanc massif",
+        "fr": "Massif du Mont-Blanc",
+        "nb": "Mont Blanc-massivet",
+        "sv": "Mont Blanc-massivet"
+      },
+      "elevationGain": null,
+      "duration": {
+        "en": "About 9 h 50 in total",
+        "fr": "Environ 9 h 50 au total",
+        "nb": "Omtrent 9 t 50 totalt",
+        "sv": "Cirka 9 h 50 totalt"
+      },
+      "difficulty": "D+, 6a",
+      "camptocampUrl": "https://www.camptocamp.org/routes/54331",
+      "story": {
+        "en": "Times\n06:10: Aiguille du Midi cable car\n06:40: Gearing up\n07:15: Foot of the route\n14:45: Descent, foot of the abseils\n~16:00: Back at the Aiguille du Midi",
+        "fr": "Horaires\n6h10 : Téléphérique de l'Aiguille du Midi\n6h40 : Équipement\n7h15 : Pied de la voie\n14h45 : Descente, arrivée au pied des rappels\n~16h00 : Retour à l'Aiguille du Midi",
+        "nb": "Tider\n06.10: Taubanen til Aiguille du Midi\n06.40: Utstyr på\n07.15: Foten av ruten\n14.45: Nedstigning, foten av rappellene\n~16.00: Tilbake på Aiguille du Midi",
+        "sv": "Tider\n06.10: Linbanan till Aiguille du Midi\n06.40: Utrustning på\n07.15: Foten av rutten\n14.45: Nedstigning, foten av firningarna\n~16.00: Tillbaka vid Aiguille du Midi"
+      },
+      "photos": []
     }
   ]
 }
