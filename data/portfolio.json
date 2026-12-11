@@ -1388,7 +1388,50 @@
         "nb": "Tider\n10.40: Start på klatringen\n14.30: Toppen av siste taulengde",
         "sv": "Tider\n10.40: Start på klättringen\n14.30: Toppen av sista replängden"
       },
-      "photos": []
+      "photos": [
+        {
+          "file": "mountaineering/c5775930-b4459428.jpg",
+          "thumb": "mountaineering/c5775930-b4459428-sm.jpg",
+          "width": 952,
+          "height": 1269,
+          "thumbWidth": 540,
+          "thumbHeight": 720,
+          "caption": {
+            "en": "",
+            "fr": "",
+            "nb": "",
+            "sv": ""
+          }
+        },
+        {
+          "file": "mountaineering/c5775930-b171be03.jpg",
+          "thumb": "mountaineering/c5775930-b171be03-sm.jpg",
+          "width": 819,
+          "height": 1456,
+          "thumbWidth": 405,
+          "thumbHeight": 720,
+          "caption": {
+            "en": "",
+            "fr": "",
+            "nb": "",
+            "sv": ""
+          }
+        },
+        {
+          "file": "mountaineering/c5775930-373f7c07.jpg",
+          "thumb": "mountaineering/c5775930-373f7c07-sm.jpg",
+          "width": 952,
+          "height": 1269,
+          "thumbWidth": 540,
+          "thumbHeight": 720,
+          "caption": {
+            "en": "",
+            "fr": "",
+            "nb": "",
+            "sv": ""
+          }
+        }
+      ]
     },
     {
       "id": "2b0d3644-2620-4b86-a5cc-f842abadfc11",
